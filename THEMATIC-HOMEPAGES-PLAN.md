@@ -209,3 +209,17 @@ The site already loads Google Analytics 4 through `assets/js/measure.js`, at no 
 3. Whether Green City, Amacor belongs on this page while unbuilt.
 4. The footer and home links to the expressions (section 4).
 5. Not creating `/sustainable-architecture/`, and expanding the service page instead (section 1).
+
+## 10. Voice (learned from Studio Saxe, Instinto and Studio Octava, 2026-12-06)
+
+The three studios' copy was read in English and, where it exists, in Spanish. Instinto has no Spanish version. Saxe and Octava have one, but it reads as a sentence-by-sentence translation. Nothing was copied; what CAVA takes from them:
+
+- **Luxury is shown, not named.** None of the three uses "luxury" in its own body copy. Their luxury lives in the site, the materials and the access to the architects. CAVA keeps the approved word in the title and the lead, and lets the facts do the rest ("a house earns that word by fitting one family and one site, not by its finishes").
+- **Two registers.** The frame lines are short and evocative: the hero, the headings, the closing. The body is concrete: metres, materials, the stage of the work, who did it.
+- **Climate as a plain cause.** "So the house stays cool", never "sustainable" as an adjective. CAVA only states what is documented.
+- **Materials named and tied to what they do.** No "premium".
+- **Nature as a site condition to listen to,** not a backdrop.
+- **No hype:** no superlatives, no exclamation marks.
+- **Spanish written first, as people speak in Costa Rica, not translated.** *Usted* for the reader, *nosotros* for the studio. Words that sound like a person and not a brochure: *le calza*, *dónde pega el sol*, *la mamá del dueño*, *Hablemos de su casa*, *Fotos de*. Avoid calques such as "pertenece a este lugar" or "del primer boceto a las llaves".
+
+**The hero text runs to about four lines,** like the home page's own (about 150 characters). Spanish title proposal: "Arquitectos para casas de lujo a medida en Costa Rica | CAVA".

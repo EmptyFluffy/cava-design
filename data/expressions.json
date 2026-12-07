@@ -10,11 +10,11 @@
       },
       "title": {
         "en": "Luxury & Bespoke Residential Architects in Costa Rica | CAVA",
-        "es": "Arquitectos residenciales de lujo y a medida en Costa Rica | CAVA"
+        "es": "Arquitectos para casas de lujo a medida en Costa Rica | CAVA"
       },
       "description": {
         "en": "Boutique architecture studio designing bespoke luxury homes, private villas and contemporary residences across Guanacaste and Costa Rica.",
-        "es": "Estudio boutique de arquitectura que diseña residencias de lujo a medida, villas privadas y casas contemporáneas en Guanacaste y todo Costa Rica."
+        "es": "Somos un estudio boutique de arquitectura. Diseñamos casas a medida, villas privadas y residencias contemporáneas en Guanacaste y en todo Costa Rica."
       },
       "kicker": {
         "en": "(Luxury and bespoke)",
@@ -22,12 +22,12 @@
       },
       "h1": {
         "en": [
-          "Exceptional homes.",
-          "Individually conceived."
+          "Exceptional homes, individually conceived:",
+          "private residences and villas in Costa Rica, drawn for one family, one site and the way the light falls on it."
         ],
         "es": [
-          "Casas excepcionales.",
-          "Concebidas una a una."
+          "Casas excepcionales, pensadas una por una.",
+          "Residencias y villas privadas en Costa Rica, dibujadas para una familia, un terreno y la forma en que le entra la luz."
         ]
       },
       "hero": [
@@ -62,8 +62,8 @@
         "papagayo-404/8"
       ],
       "lead": {
-        "en": "Bespoke residences, private villas and contemporary luxury architecture in Costa Rica.",
-        "es": "Residencias a medida, villas privadas y arquitectura contemporánea de lujo en Costa Rica."
+        "en": "Bespoke residences, private villas and contemporary luxury architecture in Costa Rica. A house earns that word by fitting one family and one site, not by its finishes.",
+        "es": "Residencias a medida, villas privadas y arquitectura contemporánea de lujo en Costa Rica. Una casa se gana esa palabra cuando le calza a una familia y a un lugar, no por sus acabados."
       },
       "about": {
         "label": {
@@ -86,12 +86,12 @@
         },
         "text": {
           "en": [
-            "A private house is drawn for one family and one piece of land. We begin on the lot, in the morning and again in the afternoon, noting where the sun lands, where the breeze comes from and where the views open, before a single line is drawn.",
-            "Two or three ways of placing the house follow, each tested against the sun, the wind and the views, each with a first cost range. The one you choose is developed with its structure and services, then drawn in full with the structural, electrical and mechanical engineers, down to the construction details and specifications."
+            "Every house starts with a walk. We visit the lot in the morning and again in the afternoon, and note where the sun lands, where the breeze comes from and where the views open, before anything is drawn.",
+            "Then come two or three ways to set the house on the land, each tested against the sun, the wind and the views, each with a first cost. The one you choose is developed with its structure and services, and drawn in full with the engineers, down to the last detail and specification."
           ],
           "es": [
-            "Una casa privada se dibuja para una familia y un terreno. Empezamos en el lote, en la mañana y otra vez en la tarde, anotando dónde cae el sol, de dónde viene la brisa y hacia dónde se abren las vistas, antes de trazar una sola línea.",
-            "Después vienen dos o tres maneras de ubicar la casa, cada una probada contra el sol, el viento y las vistas, cada una con un primer rango de costo. La que usted elige se desarrolla con su estructura y sus instalaciones, y luego se dibuja completa con los ingenieros estructural, eléctrico y mecánico, hasta los detalles constructivos y las especificaciones."
+            "Toda casa empieza con una caminata. Vamos al lote en la mañana y otra vez en la tarde, y anotamos dónde pega el sol, de dónde viene la brisa y hacia dónde se abren las vistas, antes de dibujar nada.",
+            "Después le proponemos dos o tres maneras de poner la casa en el terreno, cada una probada con el sol, el viento y las vistas, y cada una con un primer costo. La que usted escoja la desarrollamos con su estructura y sus instalaciones, y la dibujamos completa con los ingenieros, hasta el último detalle."
           ]
         }
       },
@@ -114,29 +114,29 @@
           "slug": "papagayo-404",
           "image": 2,
           "r": 1.33,
-          "en": "A 1,100 m² extension to a house raised on slanted steel columns over the dry forest of the Papagayo Peninsula: an infinity pool, timber decks, a sunken terrace around a fire pit and a double-height living room. Photographs by John Abrams.",
-          "es": "Una ampliación de 1100 m² de una casa levantada sobre columnas inclinadas de acero, sobre el bosque seco de la Península Papagayo: piscina infinita, decks de madera, una terraza baja alrededor de un fogón y una sala de doble altura. Fotografías de John Abrams."
+          "en": "A house on slanted steel columns above the dry forest of the Papagayo Peninsula. We designed its 1,100 m² extension: an infinity pool, timber decks, a sunken terrace around a fire pit and a double-height living room. Photographs by John Abrams.",
+          "es": "Una casa sobre columnas inclinadas de acero, encima del bosque seco de la Península Papagayo. Diseñamos su ampliación de 1100 m²: piscina infinita, decks de madera, una terraza hundida alrededor de un fogón y una sala de doble altura. Fotos de John Abrams."
         },
         {
           "slug": "kauhane-house",
           "image": 6,
           "r": 1.5,
-          "en": "A house in Playa Grande named for the client's mother and shaped by Hawaiian culture: a long wing and a two-storey volume under timber roofs, opening onto a lanai, a pool and the garden. Photographs by Ronald Gonzalez.",
-          "es": "Una casa en Playa Grande que lleva el nombre de la madre del cliente y está hecha desde la cultura de Hawái: un ala larga y un volumen de dos pisos bajo techos de madera, abiertos a un lanai, una piscina y el jardín. Fotografías de Ronald Gonzalez."
+          "en": "Named for the owner's mother and shaped by Hawaiian culture. A long wing and a two-storey volume under timber roofs, opening onto a lanai, the pool and the garden. Photographs by Ronald Gonzalez.",
+          "es": "Lleva el nombre de la mamá del dueño y nace de la cultura de Hawái. Un ala larga y un volumen de dos pisos bajo techos de madera, abiertos a un lanai, a la piscina y al jardín. Fotos de Ronald Gonzalez."
         },
         {
           "slug": "rancho-cartagena",
           "image": 1,
           "r": 1.78,
-          "en": "213 m² in Guanacaste around a central living, dining and kitchen block, opening through full-height glass, with decks and catwalks out to an infinity pool and a gazebo.",
-          "es": "213 m² en Guanacaste alrededor de un bloque central de sala, comedor y cocina, abierto con vidrio de piso a cielo, con decks y pasarelas hacia una piscina infinita y un gazebo."
+          "en": "213 m² around a central living room, dining room and kitchen, glazed from floor to ceiling, with decks and catwalks out to an infinity pool and a gazebo.",
+          "es": "213 m² alrededor de una sala, un comedor y una cocina centrales, con vidrio de piso a techo, y decks y pasarelas que llevan a una piscina infinita y a un gazebo."
         },
         {
           "slug": "green-city-amacor",
           "image": 1,
           "r": 1.33,
-          "en": "A 656 m² house in San Rafael, Alajuela, around a double-height living room with a stair, a timber kitchen and the light of a courtyard.",
-          "es": "Una casa de 656 m² en San Rafael de Alajuela, alrededor de una sala de doble altura con escalera, una cocina de madera y la luz de un patio."
+          "en": "656 m² in San Rafael, Alajuela, around a double-height living room, a timber kitchen and the light of a courtyard.",
+          "es": "656 m² en San Rafael de Alajuela, alrededor de una sala de doble altura, una cocina de madera y la luz de un patio."
         }
       ],
       "detail": {
@@ -149,15 +149,15 @@
           "image": 7
         },
         "text": {
-          "en": "Detail is where a bespoke house shows itself. The inside comes from the same drawings as the roof: kitchens, built-in joinery, bathrooms, lighting and priced finishes, so the same timber and stone run from the facade to the shelves. At Papagayo 404 the living room rises to a double height behind full-height glass, beside a wall of timber.",
-          "es": "En el detalle es donde se nota una casa a medida. El interior sale de los mismos planos que el techo: cocinas, muebles empotrados, baños, iluminación y acabados presupuestados, para que la misma madera y la misma piedra vayan de la fachada a los estantes. En Papagayo 404 la sala sube a doble altura detrás de vidrio de piso a cielo, junto a un muro de madera."
+          "en": "Detail is where a bespoke house shows. The inside comes from the same drawings as the roof: kitchens, joinery, bathrooms, lighting and priced finishes, so the same timber and stone run from the facade to the shelves. At Papagayo 404 the living room rises to a double height behind full-height glass, beside a wall of timber.",
+          "es": "En el detalle es donde se nota una casa a medida. El interior sale de los mismos planos que el techo: cocinas, muebles empotrados, baños, iluminación y acabados con precio, para que la misma madera y la misma piedra vayan de la fachada hasta los estantes. En Papagayo 404 la sala sube a doble altura detrás de vidrio de piso a techo, junto a una pared de madera."
         },
         "right": {
           "project": "kauhane-house",
           "image": 2,
           "caption": {
-            "en": "(Privacy) A slatted screen on the arrival side",
-            "es": "(Privacidad) Una celosía del lado de la llegada"
+            "en": "(Privacy) A slatted screen between the house and the approach",
+            "es": "(Privacidad) Una celosía entre la casa y la entrada"
           }
         }
       },
@@ -193,18 +193,18 @@
             "private residence"
           ],
           "es": [
-            "Conversemos sobre",
-            "su residencia privada"
+            "Hablemos de",
+            "su casa"
           ]
         },
         "button": {
           "en": "Discuss your private residence",
-          "es": "Conversemos sobre su residencia"
+          "es": "Hablemos de su residencia"
         }
       },
       "projectLink": {
         "en": "Luxury and bespoke residences",
-        "es": "Residencias de lujo y a medida"
+        "es": "Casas de lujo a medida"
       }
     }
   ]
