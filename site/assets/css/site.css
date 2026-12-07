@@ -534,6 +534,9 @@ textarea.input.enq__brief { height: 6rem; }
 .proj__cover img { width: 100%; max-height: 92vh; max-height: 92svh; object-fit: cover; }
 .proj__body { padding: var(--s-3) var(--margin) var(--pad-v); row-gap: 1rem; align-items: start; }
 .proj__text { padding: var(--s-3) var(--margin) 0; row-gap: 1rem; align-items: start; }   /* a project's own words, between its cover and its sheet */
+/* a project's words as rows: a quiet note in the label column beside each paragraph (data: text items {note, p}) */
+.proj__note { grid-column: 1 / span 4; padding-top: 0.5em; }
+.proj__para { grid-column: 5 / -1; max-width: 46rem; }
 .sheet__label { grid-column: 1 / span 4; grid-row: 1; }
 /* the label sits on its own row, so the map and the sheet start on one line: the map's top edge on the sheet's top rule */
 .sheet { grid-column: 5 / span 8; grid-row: 2 / span 3; border-top: 1px solid var(--black); }
@@ -1426,6 +1429,8 @@ button.bk__day[aria-pressed="true"] { background: var(--black); color: var(--whi
 
 /* Tablet */
 @media (max-width: 991px) {
+  .proj__note { grid-column: 1 / span 3; }
+  .proj__para { grid-column: 4 / -1; }
   .nav__links, .bar__links { grid-column: 7 / span 3; }
   .pr { grid-template-columns: 1fr; }
   .pr__form { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
@@ -1467,6 +1472,8 @@ button.bk__day[aria-pressed="true"] { background: var(--black); color: var(--whi
 
 /* Phone */
 @media (max-width: 767px) {
+  .proj__note, .proj__para { grid-column: 1 / -1; }
+  .proj__note { padding-top: 0.75rem; }
   .nav { display: flex; align-items: center; gap: 1rem; }
   .nav__brand { margin-right: auto; font-size: 1.55rem; }
   .nav__cta, .nav__sec { display: none; }
