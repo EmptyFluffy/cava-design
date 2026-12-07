@@ -1902,7 +1902,7 @@ ${(Array.isArray(G.sources) ? G.sources : g[G.sources].sources).map((s, k) => so
       <ul class="tw__aside guide__links">
 ${guides.filter((o) => o !== g).map((o) => `        <li><a class="ulink" href="${up}${guidePath(lang, o)}">${esc(o[lang].link)} →</a></li>`).join('\n')}
 ${towns.filter((t) => t.extra).map((t) => `        <li><a class="ulink" href="${up}${townPath(lang, t.slug)}">${esc(t.extra[lang].title)} →</a></li>`).join('\n')}
-${costs ? `        <li><a class="ulink" href="${up}${estimatorPath(lang)}">${esc(ET[lang].name)} →</a></li>\n` : ''}${permitGuide ? `        <li><a class="ulink" href="${up}${permitPath(lang)}">${esc(PR[lang].name)} →</a></li>\n` : ''}        <li><a class="ulink" href="${up}${townsPath(lang)}">${lang === 'en' ? 'Rain, sun, wind and permits, town by town' : 'Lluvia, sol, viento y permisos, pueblo por pueblo'} →</a></li>
+${costs ? `        <li><a class="ulink" href="${up}${estimatorPath(lang)}">${esc(ET[lang].name)} →</a></li>\n` : ''}${permitGuide ? `        <li><a class="ulink" href="${up}${permitPath(lang)}">${esc(PR[lang].name)} →</a></li>\n` : ''}${serviceLink(lang, up, 'permits', { en: 'Building permits, filed for you', es: 'Permisos de construcción, tramitados por nosotros' })}        <li><a class="ulink" href="${up}${townsPath(lang)}">${lang === 'en' ? 'Rain, sun, wind and permits, town by town' : 'Lluvia, sol, viento y permisos, pueblo por pueblo'} →</a></li>
       </ul>
     </nav>
   </article>
@@ -2389,6 +2389,8 @@ const svcData = existsSync(SERVICES_PATH) ? JSON.parse(readFileSync(SERVICES_PAT
 const services = svcData?.services ?? [];
 const servicesPath = (lang) => (lang === 'en' ? 'services/' : 'es/servicios/');
 const servicePath = (lang, s) => `${servicesPath(lang)}${s.slug[lang]}/`;
+// a contextual link from a tool or a guide to the service that does that work for you (nothing if the service is gone)
+const serviceLink = (lang, up, slug, text) => ((sv) => (sv ? `        <li><a class="ulink" href="${up}${servicePath(lang, sv)}">${esc(text[lang])} →</a></li>\n` : ''))(services.find((x) => x.slug.en === slug));
 const SVT = {
   en: {
     link: 'Services', label: '(Services)', service: '(Service)', h1: ['Our', 'services'],
@@ -2746,7 +2748,7 @@ ${rows}
     <nav class="tw__sec grid" aria-labelledby="lt-more">
       <h2 class="label tw__label" id="lt-more">${E.more}</h2>
       <ul class="tw__aside guide__links">
-${costs ? `        <li><a class="ulink" href="${up}${estimatorPath(lang)}">${esc(ET[lang].name)} →</a></li>\n` : ''}${guides.map((g) => `        <li><a class="ulink" href="${up}${guidePath(lang, g)}">${esc(g[lang].link)} →</a></li>`).join('\n')}
+${serviceLink(lang, up, 'lot-study', { en: 'A lot study before you buy', es: 'Un estudio de lote antes de comprar' })}${costs ? `        <li><a class="ulink" href="${up}${estimatorPath(lang)}">${esc(ET[lang].name)} →</a></li>\n` : ''}${guides.map((g) => `        <li><a class="ulink" href="${up}${guidePath(lang, g)}">${esc(g[lang].link)} →</a></li>`).join('\n')}
         <li><a class="ulink" href="${up}${townsPath(lang)}">${lang === 'en' ? 'Rain, sun, wind and permits, town by town' : 'Lluvia, sol, viento y permisos, pueblo por pueblo'} →</a></li>
       </ul>
     </nav>
@@ -2900,7 +2902,7 @@ ${Q.map(([q, a]) => faqItem(q, esc(a))).join('\n')}
       <h2 class="label tw__label" id="tc-more">${C.more}</h2>
       <ul class="tw__aside guide__links">
         <li><a class="ulink" href="${up}${townPath(lang, t.slug)}">${esc(C.arch(t.name))} →</a></li>
-${land ? `        <li><a class="ulink" href="${up}${landTownPath(lang, t.slug)}">${esc(C.landLink(t.name))} →</a></li>\n` : ''}${services.length ? `        <li><a class="ulink" href="${up}${servicePath(lang, services.find((x) => x.slug.en === 'lot-study') ?? services[0])}">${esc(services.find((x) => x.slug.en === 'lot-study')?.[lang].name ?? '')} →</a></li>\n` : ''}      </ul>
+${land?.towns[t.slug] ? `        <li><a class="ulink" href="${up}${landTownPath(lang, t.slug)}">${esc(C.landLink(t.name))} →</a></li>\n` : ''}${services.length ? `        <li><a class="ulink" href="${up}${servicePath(lang, services.find((x) => x.slug.en === 'lot-study') ?? services[0])}">${esc(services.find((x) => x.slug.en === 'lot-study')?.[lang].name ?? '')} →</a></li>\n` : ''}      </ul>
     </nav>
 `;
   const ld = {
@@ -4026,6 +4028,13 @@ ${press.length || publications().length ? L(pressPath('en'), 'Press and publicat
 `.replace(/\n{3,}/g, '\n\n');
 }
 
+// mailto links, then an address written as plain text (the printed estimate's footer); scripts and blocks already
+// wrapped are left alone
+const emailOff = (html) => html
+  .replace(/(<!--email_off-->)?(<a\b[^>]*href="mailto:[^"]*"[^>]*>[\s\S]*?<\/a>)/g, (m, done, a) => (done ? m : `<!--email_off-->${a}<!--/email_off-->`))
+  .split(/(<!--email_off-->[\s\S]*?<!--\/email_off-->|<script\b[\s\S]*?<\/script>)/)
+  .map((part, i) => (i % 2 ? part : part.replace(/(?<=[\s>(])([\w.+-]+@[\w-]+\.[a-z]{2,})(?=[\s<).,])/g, '<!--email_off-->$1<!--/email_off-->')))
+  .join('');
 const write = (path, html) => {
   // every page carries the floating WhatsApp button, but the client portal (Carlos: it covered the email box;
   // the portal's own footer has WhatsApp)
@@ -4034,6 +4043,10 @@ const write = (path, html) => {
     const lang = /<html lang="es"/.test(html) ? 'es' : 'en';
     html = html.replace('</body>', `${waButton(lang, UI[lang].wa.general)}</body>`);
   }
+  // Cloudflare's email obfuscation turns every mailto link into /cdn-cgi/l/email-protection#..., a URL that answers
+  // 404 to crawlers that do not run its script, and shows them "[email protected]" instead of the studio's address
+  // (the address is public anyway: in the structured data and llms.txt). email_off is Cloudflare's documented opt-out.
+  if (path.endsWith('.html')) html = emailOff(html);
   mkdirSync(join(SITE, dirname(path)), { recursive: true });
   writeFileSync(join(SITE, path), html);
 };
