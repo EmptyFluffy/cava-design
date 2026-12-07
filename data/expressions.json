@@ -1,5 +1,5 @@
 {
-  "_note": "Thematic expressions of the home page: one design system, several architectural narratives. Each entry builds one page per language (scripts/build.mjs, expressionPage) from the home page itself: the same hero (full screen, navigation over it, featured-project row), with its own words (`h1`), its own slides (`hero`, the first one opens the page; diptychs as on the home) and its own sections between the hero and the map, built from the home's components. Every fact comes from data/projects.json, data/services.json or what Carlos confirmed; a project shown here keeps its own credits and stage. English title and description: approved brief (2026-12-06). Spanish copy: proposed, waiting for approval. `projects`: slug, image number, the line beside it; `detail`: the two images of the detail block; `services`, `towns`, `scenarios`: the existing pages it links to.",
+  "_note": "Thematic expressions of the home page: one design system, several architectural narratives. Each entry builds one page per language (scripts/build.mjs, expressionPage) from the home page itself: the same hero (full screen, navigation over it, featured-project row), with its own words (`h1`), its own slides (`hero`, the first one opens the page; diptychs as on the home) and its own sections between the hero and the map, built from the home's components. Every fact comes from data/projects.json, data/services.json or what Carlos confirmed; a project shown here keeps its own credits and stage. English title and description: approved brief (2026-12-06). Spanish copy: proposed, waiting for approval. `projects`: slug, image number, the line beside it; `detail`: the two images of the detail block; `services`, `towns`, `scenarios`: the existing pages it links to. `linkFrom`: the existing lists that link to the expression (guides' Related, the land-price tool's More, a service page's other-services list); the footer is not touched (it is fitted to the image above the wordmark).",
   "expressions": [
     {
       "key": "luxury",
@@ -206,10 +206,10 @@
         "en": "Luxury and bespoke residences",
         "es": "Casas de lujo a medida"
       },
-      "footer": {
-        "en": "Luxury and bespoke",
-        "es": "Lujo y a medida"
-      }
+      "linkFrom": [
+        "service:architecture",
+        "service:interiors"
+      ]
     },
     {
       "key": "tropical",
@@ -422,10 +422,10 @@
         "en": "Contemporary tropical houses",
         "es": "Casas tropicales contemporáneas"
       },
-      "footer": {
-        "en": "Contemporary tropical",
-        "es": "Tropical contemporánea"
-      }
+      "linkFrom": [
+        "service:sustainable-design",
+        "service:architecture"
+      ]
     },
     {
       "key": "hospitality",
@@ -629,11 +629,10 @@
         "en": "Boutique hospitality",
         "es": "Hotelería boutique"
       },
-      "footer": {
-        "en": "Boutique hospitality",
-        "es": "Hotelería boutique"
-      },
-      "footerAfter": "sustainable"
+      "linkFrom": [
+        "service:master-planning",
+        "service:architecture"
+      ]
     },
     {
       "key": "international",
@@ -869,10 +868,13 @@
         "en": "Building from abroad",
         "es": "Construir desde afuera"
       },
-      "footer": {
-        "en": "International clients",
-        "es": "Clientes internacionales"
-      }
+      "linkFrom": [
+        "guides",
+        "land",
+        "service:permits",
+        "service:lot-study",
+        "service:construction-supervision"
+      ]
     }
   ]
 }

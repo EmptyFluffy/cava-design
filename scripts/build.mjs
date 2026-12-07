@@ -42,6 +42,8 @@ for (const t of towns) t.specialty = SEO.townSpecialty?.[t.slug];
 const EXPR_PATH = join(ROOT, 'data', 'expressions.json');
 const expressions = existsSync(EXPR_PATH) ? JSON.parse(readFileSync(EXPR_PATH, 'utf8')).expressions : [];
 const exprPath = (lang, x) => x.paths[lang];
+// the pages that link to an expression from a list they already have (`linkFrom`: "guides", "land" or "service:<slug>")
+const exprLinks = (lang, up, where) => expressions.filter((x) => (x.linkFrom ?? []).includes(where)).map((x) => `        <li><a class="ulink" href="${up}${exprPath(lang, x)}">${esc(x.projectLink[lang])} →</a></li>\n`).join('');
 // the project pages that link to an expression: every project the expression shows
 const exprFor = (slug) => expressions.filter((x) => x.projects.some((o) => o.slug === slug));
 // a project's place for its structured data, from its row in data/index.json (only as precise as that row: a site
@@ -293,7 +295,6 @@ ${services.length ? `      <a class="footer__link" href="${up}${servicesPath(lan
       <img class="footer__mark" src="${up}assets/mark.svg" width="56" height="56" alt="">
     </div>
     <div class="footer__more">
-      ${expertiseGroup(lang, up)}
 ${costs || land || permitGuide ? `      <div class="footer__group"><span class="label">${t.tools}</span>
 ${costs ? `        <a class="ulink" href="${up}${estimatorPath(lang)}">${ET[lang].link}</a>
 ` : ''}${land ? `        <a class="ulink" href="${up}${landPath(lang)}">${LT[lang].link}</a>
@@ -1026,18 +1027,6 @@ const elsewhereGroup = (lang, up = '') => {
 ${outletsShown.map((x) => `        <a class="ulink" href="${href}#${featId(x.outlet)}">${esc(x.outlet)}</a>
 `).join('')}${ig ? `        <a class="ulink" href="${esc(ig.url)}" target="_blank" rel="noopener">Instagram ↗</a>
 ` : ''}      </div><!-- /elsewhere -->`;
-};
-// The thematic pages in the footer (data/expressions.json `footer`), with Sustainable design (the service page) in its
-// place among them; between <!-- expertise --> markers, the home's hand-written footer included
-const expertiseGroup = (lang, up = '') => {
-  if (!expressions.length) return '<!-- expertise --><!-- /expertise -->';
-  const sus = services.find((x) => x.slug.en === 'sustainable-design');
-  const items = expressions.map((x) => ({ href: exprPath(lang, x), text: x.footer[lang], after: x.footerAfter }));
-  const at = items.findIndex((i) => i.after === 'sustainable');
-  if (sus) items.splice(at < 0 ? items.length : at, 0, { href: servicePath(lang, sus), text: lang === 'en' ? 'Sustainable design' : 'Diseño sostenible' });
-  return `<!-- expertise --><div class="footer__group"><span class="label">${lang === 'en' ? '(Expertise)' : '(Especialidades)'}</span>
-${items.map((i) => `        <a class="ulink" href="${up}${i.href}">${esc(i.text)}</a>`).join('\n')}
-      </div><!-- /expertise -->`;
 };
 const profilesSection = (lang) => (profiles.length ? `  <section class="tw__sec grid" aria-labelledby="elsewhere-title">
     <h2 class="label tw__label" id="elsewhere-title">${lang === 'en' ? '(Elsewhere)' : '(En otros sitios)'}</h2>
@@ -1924,7 +1913,7 @@ ${(Array.isArray(G.sources) ? G.sources : g[G.sources].sources).map((s, k) => so
       <ul class="tw__aside guide__links">
 ${guides.filter((o) => o !== g).map((o) => `        <li><a class="ulink" href="${up}${guidePath(lang, o)}">${esc(o[lang].link)} →</a></li>`).join('\n')}
 ${towns.filter((t) => t.extra).map((t) => `        <li><a class="ulink" href="${up}${townPath(lang, t.slug)}">${esc(t.extra[lang].title)} →</a></li>`).join('\n')}
-${costs ? `        <li><a class="ulink" href="${up}${estimatorPath(lang)}">${esc(ET[lang].name)} →</a></li>\n` : ''}${permitGuide ? `        <li><a class="ulink" href="${up}${permitPath(lang)}">${esc(PR[lang].name)} →</a></li>\n` : ''}${serviceLink(lang, up, 'permits', { en: 'Building permits, filed for you', es: 'Permisos de construcción, tramitados por nosotros' })}        <li><a class="ulink" href="${up}${townsPath(lang)}">${lang === 'en' ? 'Rain, sun, wind and permits, town by town' : 'Lluvia, sol, viento y permisos, pueblo por pueblo'} →</a></li>
+${costs ? `        <li><a class="ulink" href="${up}${estimatorPath(lang)}">${esc(ET[lang].name)} →</a></li>\n` : ''}${permitGuide ? `        <li><a class="ulink" href="${up}${permitPath(lang)}">${esc(PR[lang].name)} →</a></li>\n` : ''}${serviceLink(lang, up, 'permits', { en: 'Building permits, filed for you', es: 'Permisos de construcción, tramitados por nosotros' })}${exprLinks(lang, up, 'guides')}        <li><a class="ulink" href="${up}${townsPath(lang)}">${lang === 'en' ? 'Rain, sun, wind and permits, town by town' : 'Lluvia, sol, viento y permisos, pueblo por pueblo'} →</a></li>
       </ul>
     </nav>
   </article>
@@ -2612,7 +2601,7 @@ ${order.map((k, n) => sourceItem(lang, svcData.sources[k], n, '        ')).join(
       <h2 class="label tw__label" id="svc-others">${S.others}</h2>
       <ul class="tw__aside guide__links">
 ${services.filter((o) => o !== s).map((o) => `        <li><a class="ulink" href="${up}${servicePath(lang, o)}">${esc(o[lang].name)} →</a></li>`).join('\n')}
-      </ul>
+${exprLinks(lang, up, `service:${s.slug.en}`)}      </ul>
     </nav>
 `;
   const ld = {
@@ -2770,7 +2759,7 @@ ${rows}
     <nav class="tw__sec grid" aria-labelledby="lt-more">
       <h2 class="label tw__label" id="lt-more">${E.more}</h2>
       <ul class="tw__aside guide__links">
-${serviceLink(lang, up, 'lot-study', { en: 'A lot study before you buy', es: 'Un estudio de lote antes de comprar' })}${costs ? `        <li><a class="ulink" href="${up}${estimatorPath(lang)}">${esc(ET[lang].name)} →</a></li>\n` : ''}${guides.map((g) => `        <li><a class="ulink" href="${up}${guidePath(lang, g)}">${esc(g[lang].link)} →</a></li>`).join('\n')}
+${serviceLink(lang, up, 'lot-study', { en: 'A lot study before you buy', es: 'Un estudio de lote antes de comprar' })}${exprLinks(lang, up, 'land')}${costs ? `        <li><a class="ulink" href="${up}${estimatorPath(lang)}">${esc(ET[lang].name)} →</a></li>\n` : ''}${guides.map((g) => `        <li><a class="ulink" href="${up}${guidePath(lang, g)}">${esc(g[lang].link)} →</a></li>`).join('\n')}
         <li><a class="ulink" href="${up}${townsPath(lang)}">${lang === 'en' ? 'Rain, sun, wind and permits, town by town' : 'Lluvia, sol, viento y permisos, pueblo por pueblo'} →</a></li>
       </ul>
     </nav>
@@ -3635,7 +3624,6 @@ function homeCounts() {
     .replace(/<!-- ld -->[\s\S]*?<!-- \/ld -->/, () => studioLd('en'))
     .replace(/<!-- measure -->[\s\S]*?<!-- \/measure -->\n?|(?=<\/head>)/, () => `<!-- measure -->\n${measureTags('')}<!-- /measure -->\n`)
     .replace(/<!-- elsewhere -->[\s\S]*?<!-- \/elsewhere -->/, () => elsewhereGroup('en'))
-    .replace(/<!-- expertise -->[\s\S]*?<!-- \/expertise -->|(?<=<div class="footer__more">\n)(?=      <div class="footer__group")/, (m) => (m ? expertiseGroup('en') : `      ${expertiseGroup('en')}\n`))
     .replace(/<!-- press -->[\s\S]*?<!-- \/press -->\n\n/, '')   // no press band on the home (Carlos, 2026-10-14): /press/ holds it
     .replace(/<!-- process-fig -->[\s\S]*?<!-- \/process-fig -->/, () => (proc ? processFigure('en', '') : ''))
     // the featured works as a mosaic: between its markers, or in place of the old two-column cards
@@ -3682,7 +3670,6 @@ function homeEs() {
     const v = /srcset$/.test(attr) ? val.split(',').map((part) => { const [u, ...rest] = part.trim().split(/\s+/); return [fix(u), ...rest].join(' '); }).join(', ') : fix(val);
     return ` ${attr}="${v}"`;
   });
-  html = html.replace(/<!-- expertise -->[\s\S]*?<!-- \/expertise -->/, () => expertiseGroup('es', '../'));
   // the services list is written from data in each language, not translated pair by pair
   html = html.replace(/(assets\/js\/renders\.es\.js)\?v=[0-9a-f]+/, (m, url) => `${url}?v=${assetVer(url)}`);
   if (services.length) html = html.replace(/<!-- services -->[\s\S]*?<!-- \/services -->/, servicesHome('es', '../', 'servicios/'));
