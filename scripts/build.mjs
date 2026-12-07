@@ -38,6 +38,12 @@ const guides = existsSync(GUIDE_DIR) ? readdirSync(GUIDE_DIR).filter((f) => f.en
 // Approved search titles and descriptions, by path in either language (data/seo.json): head() applies them as written.
 const SEO = JSON.parse(readFileSync(join(ROOT, 'data', 'seo.json'), 'utf8'));
 for (const t of towns) t.specialty = SEO.townSpecialty?.[t.slug];
+// Thematic expressions of the home page (data/expressions.json; expressionPage below)
+const EXPR_PATH = join(ROOT, 'data', 'expressions.json');
+const expressions = existsSync(EXPR_PATH) ? JSON.parse(readFileSync(EXPR_PATH, 'utf8')).expressions : [];
+const exprPath = (lang, x) => x.paths[lang];
+// the project pages that link to an expression: every project the expression shows
+const exprFor = (slug) => expressions.filter((x) => x.projects.some((o) => o.slug === slug));
 // a project's place for its structured data, from its row in data/index.json (only as precise as that row: a site
 // still to be confirmed there stays at the country), the location on its sheet otherwise
 const INDEX_ROWS = existsSync(join(ROOT, 'data', 'index.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'index.json'), 'utf8')).items : [];
@@ -398,7 +404,7 @@ function mapFigure(lang, p) {
   return `      <figure class="pmap" data-pmap data-lng="${lng}" data-lat="${lat}" data-label="${esc(label)}" data-pin="${p.pin}">
         <div class="pmap__canvas" role="img" aria-label="${esc(p.pin === 'placeholder' ? t.ariaPlaceholder(p.name) : t.aria(p.name, place))}"></div>
         <figcaption class="pmap__cap label"><span>${t.label}</span><span>${esc(label)}</span>${p.pin === 'approximate' ? `<span class="pmap__note">${t.approximate}</span>` : ''}</figcaption>
-${p.pin === 'placeholder' ? `        <p class="note pmap__ph">${t.placeholderNote}</p>\n` : ''}${townLink(lang, p)}      </figure>
+${p.pin === 'placeholder' ? `        <p class="note pmap__ph">${t.placeholderNote}</p>\n` : ''}${townLink(lang, p)}${exprFor(p.slug).map((x) => `        <p class="label pmap__town"><a class="ulink" href="../../${lang === 'es' ? '../' : ''}${exprPath(lang, x)}">${esc(x.projectLink[lang])} →</a></p>\n`).join('')}      </figure>
 `;
 }
 
@@ -3466,6 +3472,7 @@ function sitemap() {
     ...(permitGuide ? [{ en: permitPath('en'), es: permitPath('es') }] : []),
     { en: privacyPath('en'), es: privacyPath('es') },
     ...(press.length || publications().length ? [{ en: pressPath('en'), es: pressPath('es') }] : []),
+    ...expressions.map((x) => ({ en: exprPath('en', x), es: exprPath('es', x) })),
   ];
   const alt = (pr) => ['en', 'es'].map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}/${pr[l]}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pr.en}"/>`;
   const pics = (pr) => (pr.imgs ?? []).map((u) => `\n    <image:image><image:loc>${u}</image:loc></image:image>`).join('');
@@ -4081,6 +4088,7 @@ for (const lang of ['en', 'es']) {
   if (permitGuide) write(`${permitPath(lang)}index.html`, permitPage(lang));
   write(`${privacyPath(lang)}index.html`, privacyPage(lang));
   if (press.length || publications().length) write(`${pressPath(lang)}index.html`, pressPage(lang));
+  expressions.forEach((x) => write(`${exprPath(lang, x)}index.html`, expressionPage(lang, x)));
   if (services.length) {
     write(`${servicesPath(lang)}index.html`, servicesIndex(lang));
     services.forEach((x, i) => write(`${servicePath(lang, x)}index.html`, servicePage(lang, x, i)));
@@ -4090,6 +4098,123 @@ if (costs) write('assets/data/costs.json', JSON.stringify(costsData()));
 write('sitemap.xml', sitemap());
 if (pindex) write('llms.txt', llmsTxt());
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+
+// ---------- Thematic expressions of the home page (data/expressions.json) ----------
+// One design system, several narratives: each page is built from the components the site already has (the project
+// head and cover, the home's about block, mosaic, services list, interiors block and closing statement, the contact
+// block), from the studio's own data. Projects keep their credits and stage; nothing here is invented.
+function expressionPage(lang, x) {
+  const paths = { en: exprPath('en', x), es: exprPath('es', x) };
+  const up = upFrom(paths[lang]);
+  const t = (o) => o[lang];
+  const proj = (slug) => projects.find((o) => o.slug === slug);
+  const pLink = (slug) => `${up}${projectPath(lang, slug)}`;
+  const place = (pr) => shortPlace(lang, pr).split(', ')[0];
+  // the stage from the project index where it is finer than the sheet ("Construction documents" rather than "In progress")
+  const IDX_STAGES = existsSync(INDEX_PATH) ? JSON.parse(readFileSync(INDEX_PATH, 'utf8')).statuses : {};
+  const stage = (pr) => ((r) => (r && IDX_STAGES[r.status] ? IDX_STAGES[r.status][lang] : tr(lang, pr, 'status')))(INDEX_ROWS.find((r) => r.slug === pr.slug));
+  const cover = proj(x.cover.project);
+  const h2 = (a, cls = '') => `<span>${esc(a[0])}</span> <span class="right${cls}">${esc(a[1])}</span>`;
+  const shown = x.projects.map((o) => ({ ...o, p: proj(o.slug) }));
+  const rows = [shown.slice(0, 2), shown.slice(2)].filter((r) => r.length);
+  const tile = (o) => `        <li class="mtile" style="--r: ${o.r}">
+          <a class="mtile__link" href="${pLink(o.slug)}">
+            ${picture(up, o.slug, o.image, altOf(lang, o.p, o.image), `(min-width: 768px) ${Math.round((o.r / rows.find((r) => r.includes(o)).reduce((a, b) => a + b.r, 0)) * 96)}vw, 92vw`)}
+            <span class="mtile__cap label"><span class="mtile__name">${esc(o.p.name)}</span><span class="mtile__meta"><span class="card__meta">${esc(tr(lang, o.p, 'type'))}</span><span aria-hidden="true">, </span><span class="mtile__place">${esc(place(o.p))}</span></span></span>
+          </a>
+        </li>`;
+  const svc = x.services.map((slug) => services.find((o) => o.slug.en === slug)).filter(Boolean);
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': `${ORIGIN}/${paths[lang]}`, url: `${ORIGIN}/${paths[lang]}`, name: t(x.title), description: t(x.description), inLanguage: UI[lang].lang,
+        isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#studio` },
+        mainEntity: { '@type': 'ItemList', itemListElement: shown.map((o, i) => ({ '@type': 'ListItem', position: i + 1, url: `${ORIGIN}/${projectPath(lang, o.slug)}`, name: o.p.name })) } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Studio CAVA', item: `${ORIGIN}/${UI[lang].dir}` },
+        { '@type': 'ListItem', position: 2, name: t(x.title).replace(/ \| .*$/, ''), item: `${ORIGIN}/${paths[lang]}` } ] },
+    ],
+  };
+  const left = proj(x.detail.left.project), right = proj(x.detail.right.project), ab = proj(x.about.image.project);
+  return head(lang, { title: t(x.title), description: t(x.description), paths, image: `${imgBase(cover.slug, x.cover.image)}-1600.webp`, up, jsonld: ld }) + `<div id="top"></div>
+${bar(lang, up, paths, '')}
+<main class="page xp" data-expression="${x.key}">
+  <header class="proj__head cq">
+    <p class="label proj__crumb"><a class="ulink" href="${up}${UI[lang].dir}">Studio CAVA</a><span>${esc(t(x.kicker))}</span></p>
+    <h1 class="display proj__title" id="xp-title">${h2(t(x.h1))}</h1>
+  </header>
+  <figure class="proj__cover">${picture(up, cover.slug, x.cover.image, altOf(lang, cover, x.cover.image), '100vw', { eager: true })}</figure>
+  <section class="proj__text grid" aria-labelledby="xp-title">
+    <p class="label tw__label"><a class="ulink" href="${pLink(cover.slug)}">${esc(cover.name)}</a>, ${esc(place(cover))}</p>
+    <div class="tw__text"><p class="h3">${esc(t(x.lead))}</p></div>
+  </section>
+
+  <section class="about" aria-labelledby="xp-about">
+    <h2 class="display" id="xp-about">${h2(t(x.about.h2))}</h2>
+    <div class="grid about__body">
+      <figure class="about__img">${picture(up, ab.slug, x.about.image.image, altOf(lang, ab, x.about.image.image), '(min-width: 768px) 32vw, 75vw')}</figure>
+      <div class="about__text">
+${t(x.about.text).map((q) => `        <p class="large">${esc(q)}</p>`).join('\n')}
+        <a class="btn btn--dark" href="${up}${servicePath(lang, services.find((o) => o.slug.en === 'architecture'))}">${esc(services.find((o) => o.slug.en === 'architecture')[lang].name)} <span class="btn__dot" aria-hidden="true"></span></a>
+      </div>
+      <span class="label about__label">${esc(t(x.about.label))}</span>
+    </div>
+  </section>
+
+  <section class="works" aria-labelledby="xp-works">
+    <div class="works__head cq">
+      <h2 class="display works__title" id="xp-works"><span>${esc(t(x.projectsTitle)[0])}</span><span class="indent-2">${esc(t(x.projectsTitle)[1])}</span></h2>
+      <span class="display works__count" aria-hidden="true">(${pad(shown.length)})</span>
+    </div>
+    <div class="mosaic">
+${rows.map((r) => `      <ol class="mosaic__row">\n${r.map(tile).join('\n')}\n      </ol>`).join('\n')}
+    </div>
+  </section>
+  <section class="svc-home grid" aria-labelledby="xp-list">
+    <span class="label svc-home__label" id="xp-list">${esc(t(x.projectsLabel))}</span>
+    <ol class="svc-home__list">
+${shown.map((o, i) => `      <li><a class="svc-home__row" href="${pLink(o.slug)}"><span class="label">(${pad(i + 1)})</span><span class="svc-home__name">${esc(o.p.name)}</span><span class="svc-home__card">${esc(o[lang])}</span><span class="svc-home__meta label">${esc(place(o.p))} · ${esc(stage(o.p))}${o.p.year ? ` · ${o.p.year}` : ''}</span><span class="svc-home__go" aria-hidden="true">→</span></a></li>`).join('\n')}
+    </ol>
+  </section>
+
+  <section class="interiors grid" aria-labelledby="xp-detail">
+    <span class="label interiors__label" id="xp-detail">${esc(t(x.detail.label))}</span>
+    <div class="interiors__left">
+      <a class="work__media interiors__media" href="${pLink(left.slug)}">${picture(up, left.slug, x.detail.left.image, altOf(lang, left, x.detail.left.image), '(min-width: 768px) 40vw, 92vw')}</a>
+      <p class="large">${esc(t(x.detail.text))}</p>
+      <p class="label interiors__sig"><a class="ulink" href="${pLink(left.slug)}">${esc(left.name)}</a><br>${esc(place(left))}</p>
+    </div>
+    <figure class="work interiors__right">
+      <a class="work__media" href="${pLink(right.slug)}">${picture(up, right.slug, x.detail.right.image, altOf(lang, right, x.detail.right.image), '(min-width: 768px) 40vw, 92vw')}</a>
+      <figcaption class="work__cap label"><span>${esc(t(x.detail.right.caption))}</span><a class="ulink" href="${pLink(right.slug)}">${esc(right.name)}</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="svc-home grid" aria-labelledby="xp-svc">
+    <span class="label svc-home__label" id="xp-svc">${esc(t(x.servicesLabel))}</span>
+    <ol class="svc-home__list">
+${svc.map((o, i) => `      <li><a class="svc-home__row" href="${up}${servicePath(lang, o)}"><span class="label">(${pad(i + 1)})</span><span class="svc-home__name">${esc(o[lang].name)}</span><span class="svc-home__card">${esc(o[lang].card)}</span><span class="svc-home__go" aria-hidden="true">→</span></a></li>`).join('\n')}
+    </ol>
+  </section>
+
+  <nav class="tw__sec grid" aria-labelledby="xp-towns">
+    <h2 class="label tw__label" id="xp-towns">${esc(t(x.townsLabel))}</h2>
+    <ul class="tw__aside guide__links">
+${x.towns.map((slug) => towns.find((o) => o.slug === slug)).filter(Boolean).map((o) => `      <li><a class="ulink" href="${up}${townPath(lang, o.slug)}">${TT[lang].kicker} ${esc(townArea(lang, o))} →</a></li>`).join('\n')}
+${x.scenarios.map((slug) => scenarios.find((o) => o.slug.en === slug)).filter(Boolean).map((sc) => `      <li><a class="ulink" href="${up}${scenarioPath(lang, sc)}">${lang === 'en' ? 'What it costs to build' : 'Cuánto cuesta construir'}: ${esc(sc[lang].name.charAt(0).toLowerCase() + sc[lang].name.slice(1))} →</a></li>`).join('\n')}
+      <li><a class="ulink" href="${up}${townsPath(lang)}">${lang === 'en' ? 'Every town where we work' : 'Todos los pueblos donde trabajamos'} →</a></li>
+    </ul>
+  </nav>
+
+  <section class="cta cq" aria-labelledby="xp-cta">
+    <h2 class="display" id="xp-cta">${h2(t(x.cta.h2))}</h2>
+    <div class="center">
+      <a class="btn btn--dark" href="${up}${booking ? bookPath(lang) : `${UI[lang].dir}#contact`}">${esc(t(x.cta.button))} <span class="btn__dot" aria-hidden="true"></span></a>
+    </div>
+  </section>
+${contact(lang, UI[lang].wa.general, up)}</main>
+${footer(lang, up, paths)}${end}`;
+}
 
 // ---------- 404.html: served for any missing path, so its links start at the root ----------
 // Without it Cloudflare Pages would answer every unknown address with the home page (and a 200).

@@ -246,6 +246,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* About */
 .about { padding: var(--s-3) var(--margin) var(--pad-v-lg); }
+/* thematic expressions (data/expressions.json): the detail images link to their project instead of opening the viewer */
+.xp a.work__media { cursor: pointer; }
+.xp .svc-home__row .svc-home__name { max-width: 17rem; }
+.xp .works { padding-bottom: 0; }
+/* the expression's headline can carry long words ("excepcionales"): never wider than the screen */
+.xp .proj__title, .xp .display { font-size: min(var(--f-display), 10.4vw); overflow-wrap: break-word; }
+@media (max-width: 767px) {
+  .xp .display:has(> .right) { display: block; font-size: min(var(--f-display), 9.4vw); }
+  .xp .display:has(> .right) > .right { text-align: right; margin-left: 0; }
+}
 .about .display { margin-bottom: var(--s-2); }
 .about__body { row-gap: var(--s-2); }
 .about__img { grid-column: 5 / span 4; grid-row: 1; }
