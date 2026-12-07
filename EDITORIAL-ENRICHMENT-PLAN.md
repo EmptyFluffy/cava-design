@@ -56,13 +56,15 @@ The project page already has the place for this: the **"(The project)"** block b
 
 **Where to see it:** `editorial-kauhane` branch → `/projects/kauhane-house/` and `/es/proyectos/kauhane-house/`. To preview: `python3 -m http.server 8765 -d site`.
 
-**Length:** about 350 words in English and 380 in Spanish. That is the text in `<main>` going from 160 words to about 520.
+**Length:** about 470 words in English and 500 in Spanish. That is the text in `<main>` going from 160 words to about 520.
 
 ### Proposed narrative (English)
 
 > Kauhane House stands on a sloping lot of 706 m² in Playa Grande, on the Guanacaste coast, where the beach belongs to Las Baulas National Marine Park. The house answers the slope in two parts: a long single-storey wing that follows the ground, and a two-storey volume that rises over the kitchen and dining room. Each carries its own timber roof.
 >
-> *(The plan)* The ground floor reads as one sequence along the garden. A garage, a pantry and the stair close the arrival end; the kitchen and dining room, the living room and a guest bedroom follow in a line, each opening through sliding glass doors onto a covered terrace. Beyond it, a pool and a plunge pool are set in a shallow arc, divided by a narrow catwalk, with an outdoor shower at the edge of the deck. Indoor-outdoor living here is a matter of section rather than gesture: the terrace sits under the upper floor and its balcony, so the line between the living room and the water is a pane of glass and a strip of shade.
+> *(The name)* The house carries the name of Ka'uhane, our client's mother. He is from Hawaii and lives in the United States, and over the years of the project he taught us much of what we now know about the islands: their landscape, their culture, and the lanai, the covered porch where so much of island life is lived. He told us, too, that he only began drinking coffee after his mother died, and that small ritual has stayed with him since. The house is quietly shaped by all of this: by Hawaiian culture, by his family, and by the way he spends his days, with yoga and meditation, painting, and the gardens he designs himself.
+>
+> *(The plan)* The ground floor reads as one sequence along the garden. A garage, a pantry and the stair close the arrival end; the kitchen and dining room, the living room and a guest bedroom follow in a line, each opening through sliding glass doors onto a covered terrace, the house's lanai. Beyond it, a pool and a plunge pool are set in a shallow arc, divided by a narrow catwalk, with an outdoor shower at the edge of the deck. Indoor-outdoor living here is a matter of section rather than gesture: the terrace sits under the upper floor and its balcony, so the line between the living room and the water is a pane of glass and a strip of shade.
 >
 > *(Upstairs)* Upstairs there is a single room. The main bedroom has its closet and bathroom, a balcony over the pool that looks into the treetops, and a planted terrace beside it. From there the roof of the living room stays in view.
 >
@@ -72,7 +74,7 @@ The project page already has the place for this: the **"(The project)"** block b
 >
 > *(Credits)* Architecture by Carlos Vinocour and Melissa Araya. The house is built; the photographs are by Ronald Gonzalez.
 
-The Spanish version is in `data/projects.json` on the branch, with the notes *(La planta)*, *(Arriba)*, *(Materiales)*, *(Clima)* and *(Créditos)*.
+The Spanish version is in `data/projects.json` on the branch, with the notes *(El nombre)*, *(La planta)*, *(Arriba)*, *(Materiales)*, *(Clima)* and *(Créditos)*.
 
 ### Where each statement comes from
 
@@ -95,15 +97,18 @@ The Spanish version is in `data/projects.json` on the branch, with the notes *(L
 | Dry December to April, 1,726 mm a year | Playa Grande town page (CHIRPS climatology) | Verified |
 | "Drawn for that rhythm: open ... sheltered ..." | An interpretation of the plan and section | **Confirm** that this matches the design intent |
 | Architecture by Carlos Vinocour and Melissa Araya; built; photographs by Ronald Gonzalez | Sheet | Verified |
+| Named for Ka'uhane, the client's mother; the client is from Hawaii and lives in the US; he taught the studio about Hawaiian landscape, culture and the lanai; he began drinking coffee after his mother's death; the house is informed by Hawaiian culture, his family and his life (yoga, meditation, painting, designing his gardens) | Carlos, 2026-12-06 | Confirmed by Carlos |
+| "The covered terrace, the house's lanai" | Carlos (the lanai) + photographs of the covered terrace | Confirmed + visible |
 
 **Deliberately left out until confirmed**
 - **Orientation:** where north is and where the prevailing breeze comes from. That would support stating cross ventilation through the living room, which is glazed on both long sides in the plan.
 - **The planted terrace:** whether it was conceived as a cooling strategy.
 - **Structure and construction system.**
 - **Timber species**, and whether the screens are teak, which the Sustainable design page uses as a general example.
-- **The meaning of "Kauhane".**
 - **The completion year:** the sheet says 2022, while `index.json` says 2022 to 2023.
 - **Interior items** (the carved panels, the furniture): whether they are part of the design or the owners' own.
+
+**Privacy:** the client's first name is left out, following the site's rule that project names never carry a client's name (`data/index.json`). Because the paragraph mentions his mother's death, it is worth a quick yes from him before it goes live.
 
 ### Questions for Carlos about Kauhane
 
@@ -111,7 +116,7 @@ The Spanish version is in `data/projects.json` on the branch, with the notes *(L
 2. Which way does the garden side face, and did the plan respond to the prevailing breeze?
 3. What is the structure (concrete, steel, timber roof framing), and which timber is used?
 4. Was the planted terrace a deliberate climate or water strategy?
-5. Does "Kauhane" mean something worth one line?
+5. ~~Does "Kauhane" mean something?~~ Answered: Ka'uhane, the client's mother.
 6. Was it completed in 2022 or in 2023?
 
 ---
