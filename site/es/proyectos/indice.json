@@ -522,8 +522,8 @@
   },
   {
    "no": 38,
-   "name": "Hangars B",
-   "type": "Hangares",
+   "name": "Zeitgeist Hangars",
+   "type": "Aviación privada y residencial",
    "place": "Huacas",
    "region": "Guanacaste",
    "country": "Costa Rica",
@@ -531,7 +531,7 @@
    "site_area_m2": 5379,
    "year_start": 2024,
    "year_end": 2024,
-   "stage": "Construido",
+   "stage": "En construcción",
    "url": "https://cava.design/es/proyectos/hangars-b/"
   },
   {

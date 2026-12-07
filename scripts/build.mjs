@@ -56,6 +56,12 @@ const ldPlace = (lang, p) => {
   return [tr(lang, row, 'place'), region, ['Guanacaste', 'Alajuela', 'San José', 'Puntarenas', 'Limón', 'Heredia', 'Cartago'].includes(region) ? 'Costa Rica' : null].filter(Boolean).join(', ');
 };
 
+// the place as schema.org wants it: the name, and the town, province and country from the index
+const ldLocation = (lang, p) => {
+  const row = INDEX_ROWS.find((r) => r.slug === p.slug);
+  return { '@type': 'Place', name: ldPlace(lang, p), ...(row ? { address: { '@type': 'PostalAddress', addressLocality: tr(lang, row, 'place'), addressRegion: tr(lang, row, 'region'), addressCountry: 'CR' } } : {}) };
+};
+
 const ORIGIN = 'https://cava.design';
 const WHATSAPP = '50671737336';
 const WHATSAPP_SHOWN = '+506 7173 7336';
@@ -730,8 +736,11 @@ ${insp.photos.map((ph) => `        <figure class="pinsp__fig">${picture(up, p.sl
         { '@type': 'ListItem', position: 2, name: s.crumb, item: `${ORIGIN}/${projectsPath(lang)}` },
         { '@type': 'ListItem', position: 3, name: p.name, item: url } ] },
       { '@type': 'CreativeWork', '@id': `${url}#project`, name: p.name, url, description, inLanguage: t.lang,
-        image: `${ORIGIN}/${imgBase(p.slug, 1)}-1600.webp`, genre: type,
-        locationCreated: { '@type': 'Place', name: ldPlace(lang, p) },
+        ...(p.alternateName ? { alternateName: p.alternateName } : {}),
+        image: `${ORIGIN}/${imgBase(p.slug, 1)}-1600.webp`, genre: p.genre?.[lang] ?? type,
+        ...(p.keywords ? { keywords: p.keywords[lang] } : {}),
+        locationCreated: ldLocation(lang, p),
+        contentLocation: ldLocation(lang, p),
         ...(p.year ? { dateCreated: String(p.year) } : {}),
         ...(p.status ? { creativeWorkStatus: tr(lang, p, 'status') } : {}),
         ...(p.team?.architecture ? { creator: p.team.architecture.map(person) } : {}),
@@ -754,10 +763,10 @@ ${bar(lang, up, paths, 'projects')}
     <header class="proj__head cq">
       <p class="label proj__crumb"><a class="ulink" href="../">${s.crumb}</a><span aria-hidden="true">(${pad(i + 1)}/${pad(projects.length)})</span></p>
       <h1 class="display proj__title" id="proj-title">${esc(p.name)}</h1>
-    </header>
+${p.subtitle ? `      <p class="large proj__sub">${esc(p.subtitle[lang])}</p>\n` : ''}    </header>
     ${p.analysis ? coverMatrix(lang, up, p) : `<figure class="proj__cover">${picture(up, p.slug, 1, altOf(lang, p, 1), '100vw', { eager: true })}</figure>`}
 ${p.text ? `    <section class="proj__text grid" aria-labelledby="about-title">
-      <h2 class="label tw__label" id="about-title">${s.about}</h2>
+      <h2 class="label tw__label" id="about-title">${p.h2 ? `(${esc(p.h2[lang])})` : s.about}</h2>
 ${p.text[lang].some((x) => typeof x === 'object')
     // rows: each paragraph in the text column, its note (if any) beside it in the label column
     ? p.text[lang].map((x) => (typeof x === 'object' ? x : { p: x })).map((x) => `${x.note ? `      <p class="label proj__note">(${esc(x.note)})</p>\n` : ''}      <p class="large proj__para">${esc(x.p)}</p>`).join('\n')
@@ -3823,9 +3832,9 @@ const pindex = existsSync(INDEX_PATH) ? JSON.parse(readFileSync(INDEX_PATH, 'utf
 const idxPath = (lang) => (lang === 'en' ? 'projects/index/' : 'es/proyectos/indice/');
 const idxFile = (lang, ext) => (lang === 'en' ? `projects/index.${ext}` : `es/proyectos/indice.${ext}`);
 // the filter by stage folds the design phases together; the studies, competitions and master plans never reach a permit
-const STAGE_OF = { built: 'built', permit: 'permit', cd: 'cd', dd: 'design', sd: 'design', design: 'design', concept: 'design', masterplan: 'study', competition: 'study', study: 'study' };
+const STAGE_OF = { built: 'built', construction: 'construction', permit: 'permit', cd: 'cd', dd: 'design', sd: 'design', design: 'design', concept: 'design', masterplan: 'study', competition: 'study', study: 'study' };
 const STAGES = {
-  built: { en: 'Built', es: 'Construidos' }, permit: { en: 'Permit approved', es: 'Con permiso aprobado' }, cd: { en: 'Construction documents', es: 'Planos constructivos' },
+  built: { en: 'Built', es: 'Construidos' }, construction: { en: 'Under construction', es: 'En construcción' }, permit: { en: 'Permit approved', es: 'Con permiso aprobado' }, cd: { en: 'Construction documents', es: 'Planos constructivos' },
   design: { en: 'Design', es: 'Diseño' }, study: { en: 'Studies', es: 'Estudios' },
 };
 const IDX_ELSE = { guanacaste: { en: 'Elsewhere in Guanacaste', es: 'Otros lugares de Guanacaste' }, elsewhere: { en: 'Outside Guanacaste', es: 'Fuera de Guanacaste' } };

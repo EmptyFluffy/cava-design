@@ -12,6 +12,7 @@
   },
   "statuses": {
     "built": { "en": "Built", "es": "Construido", "rank": 1 },
+    "construction": { "en": "Under construction", "es": "En construcción", "rank": 2 },
     "permit": { "en": "Permit approved", "es": "Permiso aprobado", "rank": 2 },
     "cd": { "en": "Construction documents", "es": "Planos constructivos", "rank": 3 },
     "dd": { "en": "Design development", "es": "Desarrollo de diseño", "rank": 4 },
@@ -65,7 +66,7 @@
     { "no": 36, "name": "Casita", "name_es": "Casita", "type": "House", "type_es": "Casa", "group": "house", "town": "playa-grande", "place": "Playa Grande", "region": "Guanacaste", "area": 175, "years": [2023, 2024], "status": "cd", "src": "01. ACTIVOS/32 (permit set at CFIA)" },
     { "no": 37, "name": "Mata Caña eco-resort", "name_es": "Ecoresort Mata Caña", "type": "Resort master plan", "type_es": "Plan maestro de resort", "group": "plan", "place": "Mata Caña", "region": "Guanacaste", "area": null, "site": 200000, "years": [2023, 2024], "status": "masterplan", "src": "02. POTENCIALES/33 (concept master plan, invoiced)" },
 
-    { "no": 38, "slug": "hangars-b", "group": "hangar", "place": "Huacas", "region": "Guanacaste", "years": [2024, 2024], "status": "built" },
+    { "no": 38, "slug": "hangars-b", "group": "hangar", "place": "Huacas", "region": "Guanacaste", "years": [2024, 2024], "status": "construction" },
     { "no": 39, "name": "Casa La Garita", "name_es": "Casa La Garita", "type": "House", "type_es": "Casa", "group": "house", "place": "Huacas", "region": "Guanacaste", "area": 249, "years": [2024, 2024], "status": "built", "src": "03. TERMINADOS/03 (permit 852-2024, Aug 2024)", "check": "design or permits only" },
     { "no": 40, "slug": "tree-house", "group": "house", "town": "playa-grande", "place": "Las Ventanas", "region": "Guanacaste", "years": [2024, 2024], "status": "design", "check": "the 2020 tree house (72 m2) or Casa 77 (2023)" },
 

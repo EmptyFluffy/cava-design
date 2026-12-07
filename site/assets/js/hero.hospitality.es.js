@@ -130,15 +130,15 @@ window.CAVA_RENDERS = [
   "id": "hangars-b-1",
   "src": "../../assets/img/projects/hangars-b/1",
   "v": "e401786e",
-  "title": "Hangars B",
-  "alt": "Edificio de hangares de dos pisos marcado 01, con un techo profundo sobre naves abiertas. Hangars B, Huacas, Guanacaste"
+  "title": "Zeitgeist Hangars",
+  "alt": "Edificio de hangares de dos pisos marcado 01, con un techo profundo sobre naves abiertas. Zeitgeist Hangars, Huacas, Guanacaste"
  },
  {
   "id": "hangars-b-2",
   "src": "../../assets/img/projects/hangars-b/2",
   "v": "1bc15c57",
-  "title": "Hangars B",
-  "alt": "Fachada de celosía oscura perforada con una escalera exterior bajo un techo que parece flotar. Hangars B, Huacas, Guanacaste"
+  "title": "Zeitgeist Hangars",
+  "alt": "Fachada de celosía oscura perforada con una escalera exterior bajo un techo que parece flotar. Zeitgeist Hangars, Huacas, Guanacaste"
  },
  {
   "id": "tragaluz-retreat-1",

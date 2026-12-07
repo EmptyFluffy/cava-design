@@ -44,8 +44,8 @@
       "description": "Casa Alcaraván, a built single-storey house in Playa Grande, Guanacaste, in natural materials: a timber facade and eave, high louvred windows and polished concrete bathrooms. Architecture by Melissa Araya."
     },
     "projects/hangars-b/": {
-      "title": "Hangars B: Contemporary Aviation Architecture in Huacas | CAVA",
-      "description": "Hangars B, a built 1,048 m² aviation and mixed-use building in Huacas, Guanacaste: open hangar bays under a deep roof and a perforated screen facade. Architecture by Carlos Vinocour and Melissa Araya; engineering by Pattoni Ingenieros."
+      "title": "Zeitgeist Hangars: Luxury Aviation Residence in Costa Rica | CAVA",
+      "description": "A bespoke private aviation retreat in Guanacaste, Costa Rica, combining aircraft hangars, luxury residential interiors, an aviation lounge and a rooftop entertaining terrace."
     },
     "projects/tragaluz-retreat/": {
       "title": "Tragaluz Retreat: Boutique Hotel Architecture in Playa Negra | CAVA",
@@ -247,7 +247,8 @@
       "title": "Casa Alcaraván: diseño de casa tropical en Playa Grande | CAVA"
     },
     "es/proyectos/hangars-b/": {
-      "title": "Hangars B: arquitectura aeronáutica contemporánea en Huacas | CAVA"
+      "title": "Zeitgeist Hangars: residencia de aviación de lujo en Costa Rica | CAVA",
+      "description": "Un refugio privado de aviación a la medida en Guanacaste, Costa Rica, con hangares para aviones, interiores residenciales de lujo, un salón de aviación y una terraza en el techo para recibir."
     },
     "es/proyectos/tragaluz-retreat/": {
       "title": "Tragaluz Retreat: arquitectura de hotel boutique en Playa Negra | CAVA"
