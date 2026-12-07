@@ -4236,6 +4236,8 @@ ${(x.links ?? []).map((l) => `      <li><a class="ulink" href="${up}${l.href[lan
         { '@type': 'ListItem', position: 2, name: t(x.title).replace(/ \| .*$/, ''), item: `${ORIGIN}/${paths[lang]}` } ] },
     ],
   };
+  // the English home brought up to date first (homeCounts writes its generated blocks), so one build is enough
+  if (lang === 'en') homeCounts();
   let html = lang === 'en' ? readFileSync(join(SITE, 'index.html'), 'utf8') : homeEs();
   // one folder further down: every relative address takes one more ../
   const down = (u) => (!u || /^(https?:|mailto:|tel:|data:|#|\/)/.test(u) ? u : `../${u}`);
