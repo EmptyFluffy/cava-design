@@ -1262,6 +1262,14 @@ ${st.strip?.length ? `        ${procStrip(lang, up, st.strip, 'stage__strip')}\n
       worksFor: { '@type': 'ProfessionalService', '@id': `${ORIGIN}/#studio`, name: 'Studio CAVA', url: `${ORIGIN}/` },
       hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: en ? 'Architect, CFIA registration A-31886' : 'Arquitecto, registro CFIA A-31886', recognizedBy: { '@type': 'Organization', name: 'Colegio Federado de Ingenieros y de Arquitectos de Costa Rica', url: 'https://cfia.or.cr/' } },
       knowsLanguage: ['en', 'es'],
+      description: A.bio[0],
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Universidad Veritas', address: { '@type': 'PostalAddress', addressLocality: 'San José', addressCountry: 'CR' } },
+        { '@type': 'CollegeOrUniversity', name: 'Escuela Técnica Superior de Arquitectura de Madrid (ETSAM), Universidad Politécnica de Madrid', address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' } },
+      ],
+      knowsAbout: en
+        ? ['Residential architecture', 'Bespoke homes', 'Tropical architecture', 'Boutique hospitality', 'Climate-responsive design', 'Solar and climate analysis', 'Architect of record in Costa Rica']
+        : ['Arquitectura residencial', 'Casas a la medida', 'Arquitectura tropical', 'Hospitalidad boutique', 'Diseño bioclimático', 'Análisis solar y climático', 'Arquitecto de registro en Costa Rica'],
     },
   };
   return head(lang, {
@@ -4035,7 +4043,7 @@ ${permitGuide ? L(permitPath('en'), 'Permit route') : ''}
 
 ## Studio
 
-${L(studioPath('en'), 'Studio')}
+${L(studioPath('en'), 'Studio')}: founded in 2020 by architect Carlos Vinocour with architect Melissa Araya. ${studio.en.architect.bio.slice(1, 3).join(' ')}
 ${press.length || publications().length ? L(pressPath('en'), 'Press and publications') : ''}
 `.replace(/\n{3,}/g, '\n\n');
 }
