@@ -1,10 +1,13 @@
 {
-  "_note": "Thematic expressions of the home page: one design system, several architectural narratives. Each entry builds one page per language (scripts/build.mjs, expressionPage) from the studio's existing components (project head and cover, about block, mosaic, the services list, interiors block, closing statement, contact). Every fact comes from data/projects.json, data/services.json or what Carlos confirmed; a project shown here keeps its own credits and stage. English title and description: approved brief (2026-12-06). Spanish copy: proposed, waiting for approval. `projects`: slug, image number, the line beside it; `detail`: the two images of the detail block; `services`, `towns`, `scenarios`: the existing pages it links to.",
+  "_note": "Thematic expressions of the home page: one design system, several architectural narratives. Each entry builds one page per language (scripts/build.mjs, expressionPage) from the home page itself: the same hero (full screen, navigation over it, featured-project row), with its own words (`h1`), its own slides (`hero`, the first one opens the page; diptychs as on the home) and its own sections between the hero and the map, built from the home's components. Every fact comes from data/projects.json, data/services.json or what Carlos confirmed; a project shown here keeps its own credits and stage. English title and description: approved brief (2026-12-06). Spanish copy: proposed, waiting for approval. `projects`: slug, image number, the line beside it; `detail`: the two images of the detail block; `services`, `towns`, `scenarios`: the existing pages it links to.",
   "expressions": [
     {
       "key": "luxury",
       "status": "pilot",
-      "paths": { "en": "luxury-architecture/", "es": "es/arquitectura-de-lujo/" },
+      "paths": {
+        "en": "luxury-architecture/",
+        "es": "es/arquitectura-de-lujo/"
+      },
       "title": {
         "en": "Luxury & Bespoke Residential Architects in Costa Rica | CAVA",
         "es": "Arquitectos residenciales de lujo y a medida en Costa Rica | CAVA"
@@ -13,20 +16,74 @@
         "en": "Boutique architecture studio designing bespoke luxury homes, private villas and contemporary residences across Guanacaste and Costa Rica.",
         "es": "Estudio boutique de arquitectura que diseña residencias de lujo a medida, villas privadas y casas contemporáneas en Guanacaste y todo Costa Rica."
       },
-      "kicker": { "en": "(Luxury and bespoke)", "es": "(Lujo y a medida)" },
-      "h1": {
-        "en": ["Exceptional homes.", "Individually conceived."],
-        "es": ["Casas excepcionales.", "Concebidas una a una."]
+      "kicker": {
+        "en": "(Luxury and bespoke)",
+        "es": "(Lujo y a medida)"
       },
+      "h1": {
+        "en": [
+          "Exceptional homes.",
+          "Individually conceived."
+        ],
+        "es": [
+          "Casas excepcionales.",
+          "Concebidas una a una."
+        ]
+      },
+      "hero": [
+        "papagayo-404/1",
+        "kauhane-house/1",
+        "papagayo-404/3",
+        "rancho-cartagena/1",
+        {
+          "mix": [
+            "kauhane-house/7",
+            "kauhane-house/22"
+          ],
+          "fy": [
+            0.45,
+            0.62
+          ]
+        },
+        "papagayo-404/6",
+        "kauhane-house/6",
+        "papagayo-404/7",
+        {
+          "mix": [
+            "kauhane-house/3",
+            "kauhane-house/4"
+          ],
+          "fy": [
+            0.5,
+            0.5
+          ]
+        },
+        "kauhane-house/13",
+        "papagayo-404/8"
+      ],
       "lead": {
         "en": "Bespoke residences, private villas and contemporary luxury architecture in Costa Rica.",
         "es": "Residencias a medida, villas privadas y arquitectura contemporánea de lujo en Costa Rica."
       },
-      "cover": { "project": "papagayo-404", "image": 1 },
       "about": {
-        "label": { "en": "(One house, one family)", "es": "(Una casa, una familia)" },
-        "h2": { "en": ["Drawn for", "one place"], "es": ["Dibujada para", "un lugar"] },
-        "image": { "project": "kauhane-house", "image": 13 },
+        "label": {
+          "en": "(One house, one family)",
+          "es": "(Una casa, una familia)"
+        },
+        "h2": {
+          "en": [
+            "Drawn for",
+            "one place"
+          ],
+          "es": [
+            "Dibujada para",
+            "un lugar"
+          ]
+        },
+        "image": {
+          "project": "kauhane-house",
+          "image": 13
+        },
         "text": {
           "en": [
             "A private house is drawn for one family and one piece of land. We begin on the lot, in the morning and again in the afternoon, noting where the sun lands, where the breeze comes from and where the views open, before a single line is drawn.",
@@ -38,42 +95,117 @@
           ]
         }
       },
-      "projectsLabel": { "en": "(Private residences)", "es": "(Residencias privadas)" },
-      "projectsTitle": { "en": ["Selected", "residences"], "es": ["Residencias", "seleccionadas"] },
+      "projectsLabel": {
+        "en": "(Private residences)",
+        "es": "(Residencias privadas)"
+      },
+      "projectsTitle": {
+        "en": [
+          "Selected",
+          "residences"
+        ],
+        "es": [
+          "Residencias",
+          "seleccionadas"
+        ]
+      },
       "projects": [
-        { "slug": "papagayo-404", "image": 2, "r": 1.33,
+        {
+          "slug": "papagayo-404",
+          "image": 2,
+          "r": 1.33,
           "en": "A 1,100 m² extension to a house raised on slanted steel columns over the dry forest of the Papagayo Peninsula: an infinity pool, timber decks, a sunken terrace around a fire pit and a double-height living room. Photographs by John Abrams.",
-          "es": "Una ampliación de 1100 m² de una casa levantada sobre columnas inclinadas de acero, sobre el bosque seco de la Península Papagayo: piscina infinita, decks de madera, una terraza baja alrededor de un fogón y una sala de doble altura. Fotografías de John Abrams." },
-        { "slug": "kauhane-house", "image": 6, "r": 1.5,
+          "es": "Una ampliación de 1100 m² de una casa levantada sobre columnas inclinadas de acero, sobre el bosque seco de la Península Papagayo: piscina infinita, decks de madera, una terraza baja alrededor de un fogón y una sala de doble altura. Fotografías de John Abrams."
+        },
+        {
+          "slug": "kauhane-house",
+          "image": 6,
+          "r": 1.5,
           "en": "A house in Playa Grande named for the client's mother and shaped by Hawaiian culture: a long wing and a two-storey volume under timber roofs, opening onto a lanai, a pool and the garden. Photographs by Ronald Gonzalez.",
-          "es": "Una casa en Playa Grande que lleva el nombre de la madre del cliente y está hecha desde la cultura de Hawái: un ala larga y un volumen de dos pisos bajo techos de madera, abiertos a un lanai, una piscina y el jardín. Fotografías de Ronald Gonzalez." },
-        { "slug": "rancho-cartagena", "image": 1, "r": 1.78,
+          "es": "Una casa en Playa Grande que lleva el nombre de la madre del cliente y está hecha desde la cultura de Hawái: un ala larga y un volumen de dos pisos bajo techos de madera, abiertos a un lanai, una piscina y el jardín. Fotografías de Ronald Gonzalez."
+        },
+        {
+          "slug": "rancho-cartagena",
+          "image": 1,
+          "r": 1.78,
           "en": "213 m² in Guanacaste around a central living, dining and kitchen block, opening through full-height glass, with decks and catwalks out to an infinity pool and a gazebo.",
-          "es": "213 m² en Guanacaste alrededor de un bloque central de sala, comedor y cocina, abierto con vidrio de piso a cielo, con decks y pasarelas hacia una piscina infinita y un gazebo." },
-        { "slug": "green-city-amacor", "image": 1, "r": 1.33,
+          "es": "213 m² en Guanacaste alrededor de un bloque central de sala, comedor y cocina, abierto con vidrio de piso a cielo, con decks y pasarelas hacia una piscina infinita y un gazebo."
+        },
+        {
+          "slug": "green-city-amacor",
+          "image": 1,
+          "r": 1.33,
           "en": "A 656 m² house in San Rafael, Alajuela, around a double-height living room with a stair, a timber kitchen and the light of a courtyard.",
-          "es": "Una casa de 656 m² en San Rafael de Alajuela, alrededor de una sala de doble altura con escalera, una cocina de madera y la luz de un patio." }
+          "es": "Una casa de 656 m² en San Rafael de Alajuela, alrededor de una sala de doble altura con escalera, una cocina de madera y la luz de un patio."
+        }
       ],
       "detail": {
-        "label": { "en": "(Detail and interiors)", "es": "(Detalle e interiores)" },
-        "left": { "project": "papagayo-404", "image": 7 },
+        "label": {
+          "en": "(Detail and interiors)",
+          "es": "(Detalle e interiores)"
+        },
+        "left": {
+          "project": "papagayo-404",
+          "image": 7
+        },
         "text": {
           "en": "Detail is where a bespoke house shows itself. The inside comes from the same drawings as the roof: kitchens, built-in joinery, bathrooms, lighting and priced finishes, so the same timber and stone run from the facade to the shelves. At Papagayo 404 the living room rises to a double height behind full-height glass, beside a wall of timber.",
           "es": "En el detalle es donde se nota una casa a medida. El interior sale de los mismos planos que el techo: cocinas, muebles empotrados, baños, iluminación y acabados presupuestados, para que la misma madera y la misma piedra vayan de la fachada a los estantes. En Papagayo 404 la sala sube a doble altura detrás de vidrio de piso a cielo, junto a un muro de madera."
         },
-        "right": { "project": "kauhane-house", "image": 2,
-          "caption": { "en": "(Privacy) A slatted screen on the arrival side", "es": "(Privacidad) Una celosía del lado de la llegada" } }
+        "right": {
+          "project": "kauhane-house",
+          "image": 2,
+          "caption": {
+            "en": "(Privacy) A slatted screen on the arrival side",
+            "es": "(Privacidad) Una celosía del lado de la llegada"
+          }
+        }
       },
-      "servicesLabel": { "en": "(How we work with you)", "es": "(Cómo trabajamos con usted)" },
-      "services": ["lot-study", "architecture", "interiors", "construction-supervision"],
-      "towns": ["papagayo", "playa-grande", "flamingo", "tamarindo", "santa-teresa", "santa-ana"],
-      "townsLabel": { "en": "(Where we design private homes)", "es": "(Dónde diseñamos casas privadas)" },
-      "scenarios": ["luxury-house-papagayo"],
+      "servicesLabel": {
+        "en": "(How we work with you)",
+        "es": "(Cómo trabajamos con usted)"
+      },
+      "services": [
+        "lot-study",
+        "architecture",
+        "interiors",
+        "construction-supervision"
+      ],
+      "towns": [
+        "papagayo",
+        "playa-grande",
+        "flamingo",
+        "tamarindo",
+        "santa-teresa",
+        "santa-ana"
+      ],
+      "townsLabel": {
+        "en": "(Where we design private homes)",
+        "es": "(Dónde diseñamos casas privadas)"
+      },
+      "scenarios": [
+        "luxury-house-papagayo"
+      ],
       "cta": {
-        "h2": { "en": ["Discuss your", "private residence"], "es": ["Conversemos sobre", "su residencia privada"] },
-        "button": { "en": "Discuss your private residence", "es": "Conversemos sobre su residencia" }
+        "h2": {
+          "en": [
+            "Discuss your",
+            "private residence"
+          ],
+          "es": [
+            "Conversemos sobre",
+            "su residencia privada"
+          ]
+        },
+        "button": {
+          "en": "Discuss your private residence",
+          "es": "Conversemos sobre su residencia"
+        }
       },
-      "projectLink": { "en": "Luxury and bespoke residences", "es": "Residencias de lujo y a medida" }
+      "projectLink": {
+        "en": "Luxury and bespoke residences",
+        "es": "Residencias de lujo y a medida"
+      }
     }
   ]
 }

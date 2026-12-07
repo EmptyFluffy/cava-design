@@ -30,13 +30,22 @@ None of the 41 non-indexed URLs is assumed to be a problem until their exclusion
 
 ## 2. Reusable components
 
-Every expression is one entry in **`data/expressions.json`**, rendered by **`expressionPage()`** in `scripts/build.mjs`. Nothing is copied from the home page by hand. The page reuses:
+Every expression is one entry in **`data/expressions.json`**, rendered by **`expressionPage()`** in `scripts/build.mjs`.
+
+**The page is the home page itself, one folder down.** The build takes the English home (or `/es/` as `homeEs()` makes it), moves its relative addresses one level, and changes only:
+- the `<head>`: title, description, canonical, `hreflang`, the sharing card and structured data;
+- **the hero's configuration:**
+  - its words, bottom left;
+  - its opening photo;
+  - its slides, generated as `assets/js/hero.<key>.<lang>.js` with the same carousel script and the same diptych combinations as the home.
+
+  The hero's format never changes: full screen, the navigation over it, the "Featured project" row and "(Scroll down)". The only difference from the home is that the sea video, which is the home's own opening, is left out;
+- the sections between the hero and the map.
+
+The map, the footer, the menu and the enquiry sheet are the home's own. Nothing is copied by hand. The sections between the hero and the map reuse:
 
 | Part of the page | Existing component |
 |---|---|
-| Header | `bar()`, the sub-page navigation |
-| Kicker and two-line display headline | The project page header (`proj__head`, `proj__title`) |
-| Full-width image | The project cover (`proj__cover`) |
 | Lead sentence | The label and text block (`proj__text`) |
 | Narrative | The home page's about block (`about`, `about__img`, `about__text`, `about__label`) |
 | Selected projects | The home page's mosaic (`mosaic`, `mtile`) |
@@ -44,7 +53,7 @@ Every expression is one entry in **`data/expressions.json`**, rendered by **`exp
 | Detail and privacy images | The home page's interiors block (`interiors`, `work__media`, `work__cap`) |
 | Places and cost scenario | The aside list (`tw__aside guide__links`) |
 | Closing statement | The home page's closing statement (`cta`) |
-| Contact and footer | `contact()` and `footer()` |
+| Map, contact and footer | The home page's own |
 
 **New CSS:** 7 rules, all scoped to `.xp`:
 - the detail images link to their project instead of opening the viewer;
@@ -67,12 +76,14 @@ Every expression is one entry in **`data/expressions.json`**, rendered by **`exp
 
 ## 3. Project selection and media (paths under `site/assets/img/projects/`)
 
+**Images are flexible (Carlos, 2026-12-06).** The slides and project images of an expression need not come only from projects of that type. A hospitality page can open on a strong house photograph. What changes from one expression to another is the text and the positioning. The facts in that text still belong to the project they describe, and the stated stages stay honest.
+
 | Expression | Projects (image) | Why these |
 |---|---|---|
 | Luxury & Bespoke (pilot) | Cover `papagayo-404/1`. Mosaic and list: `papagayo-404/2`, `kauhane-house/6`, `rancho-cartagena/1`, `green-city-amacor/1`. About `kauhane-house/13`. Detail `papagayo-404/7` and `kauhane-house/2`. | The three built residences with the strongest documented features (infinity pools, double heights, decks, timber), plus the largest house in design, shown with its stage. |
 | Contemporary Tropical | `kauhane-house/1`, `/6`, `/12`; `casa-alcaravan/1`, `/3`; `s3-houses/1`; `rancho-cartagena/3` | The lanai, deep timber eaves, louvres, terraces, indoor-outdoor living |
 | Sustainable (on the service page) | `kauhane-house/1` (planted terrace); the La Perla analysis images | Only strategies that are documented |
-| Boutique Hospitality | `tragaluz-retreat/1`, `/2`, `/4` (site plan); `dawn-patrol-bakery/1`, `/3`; `lean-and-green/1`; `la-perla` collage | Each one with its stage stated |
+| Boutique Hospitality | Slides free to mix the strongest images (houses included). Text and the project list lead with `tragaluz-retreat` (site plan `/4`), `dawn-patrol-bakery`, `lean-and-green` and `la-perla`. | The writing carries the hospitality positioning; each hospitality project's stage is stated |
 | International Clients | `kauhane-house/23` (the gate); a process image `assets/img/process/construction-12` | The remote process; Kauhane as the documented example of a client abroad |
 
 ## 4. Internal linking
@@ -154,9 +165,9 @@ The site already loads Google Analytics 4 through `assets/js/measure.js`, at no 
 - `/es/arquitectura-de-lujo/`
 
 **Order of the page:**
-1. Kicker: (Luxury and bespoke).
-2. Headline: "Exceptional homes. / Individually conceived."
-3. Papagayo 404 cover, with the approved lead below.
+1. **The home's hero, unchanged in format.** It opens on Papagayo 404 and then turns through 11 slides of Papagayo 404, Kauhane House and Rancho Cartagena, including two of the home's diptychs. The words bottom left read "Exceptional homes. Individually conceived."
+2. Spanish hero: "Casas excepcionales. Concebidas una a una."
+3. Lead, below the hero: (Luxury and bespoke) — the approved supporting copy.
 4. About block: "Drawn for one place" (one house, one family). Two paragraphs on the site visit and the design phases, from the Architecture service.
 5. "Selected residences (04)" mosaic.
 6. The four residences, each with one factual line, place, stage and year.
@@ -183,7 +194,7 @@ The site already loads Google Analytics 4 through `assets/js/measure.js`, at no 
 | H1 | "Exceptional homes. Individually conceived." |
 | Sitemap | Both URLs, with alternates |
 | Site-wide | 0 broken links; 0 duplicate titles or descriptions among 234 indexable pages; the 126 approved routes unchanged |
-| Desktop (1440 px) | Checked |
+| Desktop (1440 px) | Checked: the hero matches the home page |
 | Mobile | Checked at Chrome's narrowest headless width, about 500 px. The Spanish headline overflowed and was fixed: the two lines stack on phones and the size is capped to the screen. **Please also check it on a real phone.** |
 
 **Attribution:**
