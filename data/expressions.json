@@ -3,7 +3,7 @@
   "expressions": [
     {
       "key": "luxury",
-      "status": "pilot",
+      "status": "live",
       "paths": {
         "en": "luxury-architecture/",
         "es": "es/arquitectura-de-lujo/"
@@ -205,11 +205,15 @@
       "projectLink": {
         "en": "Luxury and bespoke residences",
         "es": "Casas de lujo a medida"
+      },
+      "footer": {
+        "en": "Luxury and bespoke",
+        "es": "Lujo y a medida"
       }
     },
     {
       "key": "tropical",
-      "status": "draft",
+      "status": "live",
       "paths": {
         "en": "tropical-architecture/",
         "es": "es/arquitectura-tropical/"
@@ -417,11 +421,15 @@
       "projectLink": {
         "en": "Contemporary tropical houses",
         "es": "Casas tropicales contemporáneas"
+      },
+      "footer": {
+        "en": "Contemporary tropical",
+        "es": "Tropical contemporánea"
       }
     },
     {
       "key": "hospitality",
-      "status": "draft",
+      "status": "live",
       "paths": {
         "en": "boutique-hospitality/",
         "es": "es/hoteleria-boutique/"
@@ -620,11 +628,16 @@
       "projectLink": {
         "en": "Boutique hospitality",
         "es": "Hotelería boutique"
-      }
+      },
+      "footer": {
+        "en": "Boutique hospitality",
+        "es": "Hotelería boutique"
+      },
+      "footerAfter": "sustainable"
     },
     {
       "key": "international",
-      "status": "draft",
+      "status": "live",
       "paths": {
         "en": "international-clients/",
         "es": "es/clientes-internacionales/"
@@ -855,6 +868,10 @@
       "projectLink": {
         "en": "Building from abroad",
         "es": "Construir desde afuera"
+      },
+      "footer": {
+        "en": "International clients",
+        "es": "Clientes internacionales"
       }
     }
   ]

@@ -293,6 +293,7 @@ ${services.length ? `      <a class="footer__link" href="${up}${servicesPath(lan
       <img class="footer__mark" src="${up}assets/mark.svg" width="56" height="56" alt="">
     </div>
     <div class="footer__more">
+      ${expertiseGroup(lang, up)}
 ${costs || land || permitGuide ? `      <div class="footer__group"><span class="label">${t.tools}</span>
 ${costs ? `        <a class="ulink" href="${up}${estimatorPath(lang)}">${ET[lang].link}</a>
 ` : ''}${land ? `        <a class="ulink" href="${up}${landPath(lang)}">${LT[lang].link}</a>
@@ -1025,6 +1026,18 @@ const elsewhereGroup = (lang, up = '') => {
 ${outletsShown.map((x) => `        <a class="ulink" href="${href}#${featId(x.outlet)}">${esc(x.outlet)}</a>
 `).join('')}${ig ? `        <a class="ulink" href="${esc(ig.url)}" target="_blank" rel="noopener">Instagram ↗</a>
 ` : ''}      </div><!-- /elsewhere -->`;
+};
+// The thematic pages in the footer (data/expressions.json `footer`), with Sustainable design (the service page) in its
+// place among them; between <!-- expertise --> markers, the home's hand-written footer included
+const expertiseGroup = (lang, up = '') => {
+  if (!expressions.length) return '<!-- expertise --><!-- /expertise -->';
+  const sus = services.find((x) => x.slug.en === 'sustainable-design');
+  const items = expressions.map((x) => ({ href: exprPath(lang, x), text: x.footer[lang], after: x.footerAfter }));
+  const at = items.findIndex((i) => i.after === 'sustainable');
+  if (sus) items.splice(at < 0 ? items.length : at, 0, { href: servicePath(lang, sus), text: lang === 'en' ? 'Sustainable design' : 'Diseño sostenible' });
+  return `<!-- expertise --><div class="footer__group"><span class="label">${lang === 'en' ? '(Expertise)' : '(Especialidades)'}</span>
+${items.map((i) => `        <a class="ulink" href="${up}${i.href}">${esc(i.text)}</a>`).join('\n')}
+      </div><!-- /expertise -->`;
 };
 const profilesSection = (lang) => (profiles.length ? `  <section class="tw__sec grid" aria-labelledby="elsewhere-title">
     <h2 class="label tw__label" id="elsewhere-title">${lang === 'en' ? '(Elsewhere)' : '(En otros sitios)'}</h2>
@@ -3622,6 +3635,7 @@ function homeCounts() {
     .replace(/<!-- ld -->[\s\S]*?<!-- \/ld -->/, () => studioLd('en'))
     .replace(/<!-- measure -->[\s\S]*?<!-- \/measure -->\n?|(?=<\/head>)/, () => `<!-- measure -->\n${measureTags('')}<!-- /measure -->\n`)
     .replace(/<!-- elsewhere -->[\s\S]*?<!-- \/elsewhere -->/, () => elsewhereGroup('en'))
+    .replace(/<!-- expertise -->[\s\S]*?<!-- \/expertise -->|(?<=<div class="footer__more">\n)(?=      <div class="footer__group")/, (m) => (m ? expertiseGroup('en') : `      ${expertiseGroup('en')}\n`))
     .replace(/<!-- press -->[\s\S]*?<!-- \/press -->\n\n/, '')   // no press band on the home (Carlos, 2026-10-14): /press/ holds it
     .replace(/<!-- process-fig -->[\s\S]*?<!-- \/process-fig -->/, () => (proc ? processFigure('en', '') : ''))
     // the featured works as a mosaic: between its markers, or in place of the old two-column cards
@@ -3668,6 +3682,7 @@ function homeEs() {
     const v = /srcset$/.test(attr) ? val.split(',').map((part) => { const [u, ...rest] = part.trim().split(/\s+/); return [fix(u), ...rest].join(' '); }).join(', ') : fix(val);
     return ` ${attr}="${v}"`;
   });
+  html = html.replace(/<!-- expertise -->[\s\S]*?<!-- \/expertise -->/, () => expertiseGroup('es', '../'));
   // the services list is written from data in each language, not translated pair by pair
   html = html.replace(/(assets\/js\/renders\.es\.js)\?v=[0-9a-f]+/, (m, url) => `${url}?v=${assetVer(url)}`);
   if (services.length) html = html.replace(/<!-- services -->[\s\S]*?<!-- \/services -->/, servicesHome('es', '../', 'servicios/'));
