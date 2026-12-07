@@ -4250,9 +4250,18 @@ ${x.scenarios.map((slug) => scenarios.find((o) => o.slug.en === slug)).filter(Bo
   swap(/<a class="nav__brand" href="#top">/, `<a class="nav__brand" href="${home}">`);
   const other = lang === 'en' ? 'es' : 'en';
   html = html.replace(new RegExp(`href="[^"]*" hreflang="${other}"`, 'g'), `href="${up}${paths[other]}" hreflang="${other}"`);
-  // between the hero and the map: this expression's sections
+  // the home's own sections stay as they are (the services, the process, the closing statement, the map of Costa
+  // Rica); this expression's sections take the place of the home's studio text, featured works and interiors
+  const cut = (from, to) => sections.slice(sections.indexOf(from), to ? sections.indexOf(to) : undefined);
+  const intro = cut('  <section class="proj__text', '  <section class="works"');
+  const works = cut('  <section class="works"', '  <section class="interiors');
+  const detail = cut('  <section class="interiors', '  <section class="svc-home grid" aria-labelledby="xp-svc">') + cut('  <nav class="tw__sec grid" aria-labelledby="xp-towns">', '  <section class="cta');
   swap(/<main class="page">/, `<main class="page xp" data-expression="${x.key}">`);
-  swap(/  <section class="about"[\s\S]*?(?=\n\s*<section class="map")/, sections);
+  swap(/  <section class="about"[\s\S]*?<\/section>\n/, intro);
+  swap(/  <section class="works"[\s\S]*?<\/section>\n/, works);
+  swap(/  <section class="interiors[\s\S]*?<\/section>\n/, detail);
+  // the closing statement keeps its words; its button carries this expression's call to action
+  swap(/(<section class="cta[\s\S]*?<button class="btn btn--dark" type="button" data-open="enquiry">)[^<]*/, `$1${esc(t(x.cta.button))} `);
   return html;
 }
 

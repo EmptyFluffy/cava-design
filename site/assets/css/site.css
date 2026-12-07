@@ -246,15 +246,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* About */
 .about { padding: var(--s-3) var(--margin) var(--pad-v-lg); }
-/* thematic expressions (data/expressions.json): the detail images link to their project instead of opening the viewer */
+/* thematic expressions (data/expressions.json): the home page with its own sections; the home's sections keep
+   exactly the home's styles. Only the expression's own pieces are adjusted here. */
 .xp a.work__media { cursor: pointer; }
-.xp .svc-home__row .svc-home__name { max-width: 17rem; }
 .xp .works { padding-bottom: 0; }
-/* the expression's headline can carry long words ("excepcionales"): never wider than the screen */
-.xp .proj__title, .xp .display { font-size: min(var(--f-display), 10.4vw); overflow-wrap: break-word; }
+/* its headlines can carry long words ("seleccionadas"): never wider than the screen */
+#xp-about, #xp-works { font-size: min(var(--f-display), 10.4vw); overflow-wrap: break-word; }
 @media (max-width: 767px) {
-  .xp .display:has(> .right) { display: block; font-size: min(var(--f-display), 9.4vw); }
-  .xp .display:has(> .right) > .right { text-align: right; margin-left: 0; }
+  #xp-about:has(> .right) { display: block; font-size: min(var(--f-display), 9.4vw); }
+  #xp-about:has(> .right) > .right { text-align: right; margin-left: 0; }
 }
 .about .display { margin-bottom: var(--s-2); }
 .about__body { row-gap: var(--s-2); }
