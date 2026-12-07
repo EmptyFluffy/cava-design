@@ -314,3 +314,27 @@ For each project:
 4. **Projects blocked on answers:** Negra, Green City, Tree House, Lean & Green, Military Museum. Written once the answers arrive.
 
 **After the pilot:** the Multi-Expression Homepage phase starts with Luxury & Bespoke. It will draw its project evidence from these narratives rather than repeat the same facts on two pages.
+
+---
+
+## Part 4. Status on 2026-12-06: all 14 projects have a narrative (branch `editorial-portfolio`, not deployed)
+
+Kauhane House is live. The other 13 are written in both languages with the same margin-note layout. Each text holds only what the sheet, the plan keys, the drawing descriptions and the images show; the Spanish was written first, with the vocabulary the site's plans already use.
+
+| Project | Words EN / ES | What the text covers | Left out until Carlos confirms |
+|---|---|---|---|
+| Papagayo 404 | 208 / 216 | Its existing text, unchanged, now with notes | The brief, materials, completion year |
+| La Perla | 244 / 247 | Reading the land, the road, the 33 houses by type, the four shared buildings; says it is not built | Design principles of the house types |
+| Tragaluz Retreat | 178 / 186 | The sequence from the road, the Welcome House, the five rounds of May 2022; says construction documents | What the porous wall does, cabin sizes, current status |
+| Casa Alcaraván | 149 / 165 | The roof and louvres, the interiors; credited to Melissa Araya, built 2015 | How to phrase the credit (studio or earlier practice), whether the louvres ventilate, photographer |
+| S3 Houses | 148 / 165 | The four houses down the slope, how A differs from B, C and D; says schematic design | Site area |
+| Rancho Cartagena | 145 / 156 | The plinth and the view, the three-part plan, the decks and pool, the roof | Site area, structure, photographs or renders |
+| Lean & Green | 123 / 140 | The open-air bar, the grocery and grab-and-go walls; says design development | The brief, whether it was built |
+| Dawn Patrol Bakery | 98 / 108 | The diagonal wall, the plan, the interior; says construction documents | Whether it was built |
+| Military Museum | 97 / 109 | The sails, the four yacht photographs, the canopy; says "in Italy" only | The site (Isola della Maddalena is a placeholder), the competition's name, where it was done |
+| Hangars B | 95 / 95 | The two-storey buildings, the open bay, the screens; built 2024 | The program, structure, photographs or renders |
+| Green City, Amacor | 70 / 69 | What the image shows; says construction documents | The program, the courtyard concept |
+| Tree House | 63 / 64 | What the image shows; says "in design", gives no year | Which tree house it is (2020 or Casa 77, 2023) |
+| Negra Mixed Use | 56 / 62 | What the image shows; says schematic design | The program and the concept |
+
+The five shortest (Hangars B, Green City, Tree House, Negra, and Dawn Patrol to a degree) are short because the data is short. They grow when the answers arrive.
