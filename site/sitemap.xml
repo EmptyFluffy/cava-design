@@ -1556,4 +1556,40 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://cava.design/es/arquitectura-de-lujo/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cava.design/luxury-architecture/"/>
   </url>
+  <url>
+    <loc>https://cava.design/tropical-architecture/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cava.design/tropical-architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cava.design/es/arquitectura-tropical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cava.design/tropical-architecture/"/>
+  </url>
+  <url>
+    <loc>https://cava.design/es/arquitectura-tropical/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cava.design/tropical-architecture/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cava.design/es/arquitectura-tropical/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cava.design/tropical-architecture/"/>
+  </url>
+  <url>
+    <loc>https://cava.design/boutique-hospitality/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cava.design/boutique-hospitality/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cava.design/es/hoteleria-boutique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cava.design/boutique-hospitality/"/>
+  </url>
+  <url>
+    <loc>https://cava.design/es/hoteleria-boutique/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cava.design/boutique-hospitality/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cava.design/es/hoteleria-boutique/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cava.design/boutique-hospitality/"/>
+  </url>
+  <url>
+    <loc>https://cava.design/international-clients/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cava.design/international-clients/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cava.design/es/clientes-internacionales/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cava.design/international-clients/"/>
+  </url>
+  <url>
+    <loc>https://cava.design/es/clientes-internacionales/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cava.design/international-clients/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://cava.design/es/clientes-internacionales/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cava.design/international-clients/"/>
+  </url>
 </urlset>

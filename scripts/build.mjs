@@ -4121,7 +4121,8 @@ function expressionPage(lang, x) {
   // the stage from the project index where it is finer than the sheet ("Construction documents" rather than "In progress")
   const stage = (pr) => ((r) => (r && IDX_STAGES[r.status] ? IDX_STAGES[r.status][lang] : tr(lang, pr, 'status')))(INDEX_ROWS.find((r) => r.slug === pr.slug));
   const h2 = (a) => `<span>${esc(a[0])}</span> <span class="right">${esc(a[1])}</span>`;
-  const shown = x.projects.map((o) => ({ ...o, p: proj(o.slug) }));
+  // a tile's proportion: as set, or the photo's own
+  const shown = x.projects.map((o) => ({ ...o, p: proj(o.slug), r: o.r ?? +(sizes[`${o.slug}/${o.image}`][0] / sizes[`${o.slug}/${o.image}`][1]).toFixed(2) }));
   const rows = [shown.slice(0, 2), shown.slice(2)].filter((r) => r.length);
   const tile = (o) => `        <li class="mtile" style="--r: ${o.r}">
           <a class="mtile__link" href="${pLink(o.slug)}">
@@ -4130,7 +4131,7 @@ function expressionPage(lang, x) {
           </a>
         </li>`;
   const svc = x.services.map((slug) => services.find((o) => o.slug.en === slug)).filter(Boolean);
-  const arch = services.find((o) => o.slug.en === 'architecture');
+  const arch = services.find((o) => o.slug.en === (x.aboutService ?? 'architecture'));
   const left = proj(x.detail.left.project), right = proj(x.detail.right.project), ab = proj(x.about.image.project);
   const sections = `  <section class="proj__text grid" id="studio" aria-label="${esc(t(x.kicker))}">
     <p class="label tw__label">${esc(t(x.kicker))}</p>
@@ -4189,6 +4190,7 @@ ${svc.map((o, i) => `      <li><a class="svc-home__row" href="${up}${servicePath
     <ul class="tw__aside guide__links">
 ${x.towns.map((slug) => towns.find((o) => o.slug === slug)).filter(Boolean).map((o) => `      <li><a class="ulink" href="${up}${townPath(lang, o.slug)}">${TT[lang].kicker} ${esc(townArea(lang, o))} →</a></li>`).join('\n')}
 ${x.scenarios.map((slug) => scenarios.find((o) => o.slug.en === slug)).filter(Boolean).map((sc) => `      <li><a class="ulink" href="${up}${scenarioPath(lang, sc)}">${lang === 'en' ? 'What it costs to build' : 'Cuánto cuesta construir'}: ${esc(sc[lang].name.charAt(0).toLowerCase() + sc[lang].name.slice(1))} →</a></li>`).join('\n')}
+${(x.links ?? []).map((l) => `      <li><a class="ulink" href="${up}${l.href[lang]}">${esc(l[lang])} →</a></li>`).join('\n')}
       <li><a class="ulink" href="${up}${townsPath(lang)}">${lang === 'en' ? 'Every town where we work' : 'Todos los pueblos donde trabajamos'} →</a></li>
     </ul>
   </nav>
@@ -4226,7 +4228,7 @@ ${x.scenarios.map((slug) => scenarios.find((o) => o.slug.en === slug)).filter(Bo
     const v = /srcset$/.test(attr) ? val.split(',').map((part) => { const [u, ...rest] = part.trim().split(/\s+/); return [down(u), ...rest].join(' '); }).join(', ') : down(val);
     return ` ${attr}="${v}"`;
   });
-  const swap = (re, to) => { const before = html; html = html.replace(re, to); if (html === before) throw new Error(`expressionPage(${x.key}, ${lang}): no match for ${re}`); };
+  const swap = (re, to) => { if (!re.test(html)) throw new Error(`expressionPage(${x.key}, ${lang}): no match for ${re}`); html = html.replace(re, to); };
   // head: this page's title, description, canonical, languages, sharing card and structured data
   swap(/<title>[^<]*<\/title>/, `<title>${esc(t(x.title))}</title>`);
   swap(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(t(x.description))}">`);

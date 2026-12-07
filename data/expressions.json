@@ -206,6 +206,656 @@
         "en": "Luxury and bespoke residences",
         "es": "Casas de lujo a medida"
       }
+    },
+    {
+      "key": "tropical",
+      "status": "draft",
+      "paths": {
+        "en": "tropical-architecture/",
+        "es": "es/arquitectura-tropical/"
+      },
+      "title": {
+        "en": "Contemporary Tropical Architecture in Costa Rica | Studio CAVA",
+        "es": "Arquitectura tropical contemporánea en Costa Rica | Studio CAVA"
+      },
+      "description": {
+        "en": "Contemporary tropical homes designed around landscape, climate, natural materials and indoor-outdoor living in Costa Rica.",
+        "es": "Casas tropicales contemporáneas pensadas desde el paisaje, el clima, los materiales naturales y la vida entre adentro y afuera, en Costa Rica."
+      },
+      "kicker": {
+        "en": "(Contemporary tropical)",
+        "es": "(Tropical contemporánea)"
+      },
+      "h1": {
+        "en": [
+          "A contemporary way to live in the tropics:",
+          "houses shaped by the climate and the land, where inside and outside are separated by little more than a deep roof."
+        ],
+        "es": [
+          "Una manera contemporánea de vivir en el trópico:",
+          "casas hechas desde el clima y el terreno, donde entre adentro y afuera casi solo hay un alero profundo."
+        ]
+      },
+      "hero": [
+        "casa-alcaravan/1",
+        "kauhane-house/12",
+        {
+          "mix": [
+            "kauhane-house/8",
+            "kauhane-house/10"
+          ],
+          "fy": [
+            0.55,
+            0.5
+          ]
+        },
+        "s3-houses/1",
+        "casa-alcaravan/2",
+        {
+          "mix": [
+            "kauhane-house/3",
+            "kauhane-house/4"
+          ],
+          "fy": [
+            0.5,
+            0.5
+          ]
+        },
+        "rancho-cartagena/3",
+        "kauhane-house/20",
+        "tree-house/1",
+        "kauhane-house/9",
+        "casa-alcaravan/3"
+      ],
+      "lead": {
+        "en": "Architecture shaped by climate, landscape and the relationship between inside and outside. In the tropics the room people use most is often outdoors: a terrace under a deep roof, in the shade and in the breeze.",
+        "es": "Arquitectura hecha desde el clima, el paisaje y la relación entre adentro y afuera. En el trópico, el espacio que más se usa muchas veces está afuera: una terraza bajo un alero profundo, a la sombra y con brisa."
+      },
+      "about": {
+        "label": {
+          "en": "(Climate first)",
+          "es": "(Primero el clima)"
+        },
+        "h2": {
+          "en": [
+            "Shade first,",
+            "then walls"
+          ],
+          "es": [
+            "Primero la sombra,",
+            "después las paredes"
+          ]
+        },
+        "image": {
+          "project": "casa-alcaravan",
+          "image": 2
+        },
+        "text": {
+          "en": [
+            "Every project starts on the lot, in the morning and again in the afternoon: where the sun lands, where the breeze comes from, where the rain runs. Deep roofs keep the afternoon sun off the glass, and rooms open on two sides so the breeze does the cooling.",
+            "Materials are chosen for salt air and humidity, and for the way they age: timber, board-formed concrete, local stone. In Playa Grande the dry season runs from December to April and the rains take the rest of the year. A tropical house is drawn for both."
+          ],
+          "es": [
+            "Todo proyecto empieza en el lote, en la mañana y otra vez en la tarde: dónde pega el sol, de dónde viene la brisa, por dónde corre el agua. Los aleros profundos le quitan el sol de la tarde al vidrio, y los espacios se abren por dos lados para que la brisa refresque.",
+            "Los materiales se escogen para el salitre y la humedad, y por cómo envejecen: madera, concreto con formaleta de tabla, piedra del lugar. En Playa Grande la época seca va de diciembre a abril y el resto del año es de lluvias. Una casa tropical se dibuja para las dos."
+          ]
+        }
+      },
+      "projectsLabel": {
+        "en": "(Tropical houses)",
+        "es": "(Casas tropicales)"
+      },
+      "projectsTitle": {
+        "en": [
+          "Living",
+          "outside"
+        ],
+        "es": [
+          "Vivir",
+          "afuera"
+        ]
+      },
+      "projects": [
+        {
+          "slug": "kauhane-house",
+          "image": 12,
+          "en": "A covered terrace under the upper floor, the house's lanai, opens the living room to the pool and the garden. Timber eaves, slatted screens and a planted terrace upstairs.",
+          "es": "Una terraza techada bajo la planta alta, el lanai de la casa, abre la sala a la piscina y al jardín. Aleros de madera, celosías y una terraza sembrada arriba."
+        },
+        {
+          "slug": "casa-alcaravan",
+          "image": 1,
+          "en": "A single-storey house with a timber facade and a long, low roof. High louvred windows over the kitchen, a solid wood desk facing the pool, bathrooms in polished concrete.",
+          "es": "Una casa de un piso con fachada de madera y un techo largo y bajo. Ventanas altas con celosías sobre la cocina, un escritorio de madera maciza frente a la piscina y baños de concreto pulido."
+        },
+        {
+          "slug": "s3-houses",
+          "image": 1,
+          "en": "Four houses in a row down a narrow, sloping lot in Playa Langosta, each on two levels with its own pool and terrace, reached from a shared entrance at the top.",
+          "es": "Cuatro casas en fila sobre un lote angosto y en pendiente en Playa Langosta, cada una en dos niveles con su piscina y su terraza, y una entrada compartida arriba."
+        },
+        {
+          "slug": "rancho-cartagena",
+          "image": 3,
+          "en": "The kitchen and the living room face a green valley through full-height glass; decks and catwalks lead out to an infinity pool and a gazebo.",
+          "es": "La cocina y la sala miran a un valle verde a través de vidrio de piso a techo; decks y pasarelas llevan a una piscina infinita y a un gazebo."
+        }
+      ],
+      "detail": {
+        "label": {
+          "en": "(Shade and material)",
+          "es": "(Sombra y material)"
+        },
+        "left": {
+          "project": "kauhane-house",
+          "image": 15
+        },
+        "text": {
+          "en": "A tropical house is read from below: the underside of the eave, the timber ceiling that carries on inside, the screen between the house and the approach. At Kauhane House the timber of the eaves continues into the living room as its ceiling.",
+          "es": "Una casa tropical se lee desde abajo: la cara inferior del alero, el cielo de madera que sigue hacia adentro, la celosía entre la casa y la entrada. En Kauhane House la madera de los aleros entra a la sala y se vuelve su cielo."
+        },
+        "right": {
+          "project": "casa-alcaravan",
+          "image": 3,
+          "caption": {
+            "en": "(Louvres) High louvred windows over the kitchen",
+            "es": "(Celosías) Ventanas altas sobre la cocina"
+          }
+        }
+      },
+      "servicesLabel": {
+        "en": "(How we work with you)",
+        "es": "(Cómo trabajamos con usted)"
+      },
+      "services": [
+        "lot-study",
+        "architecture",
+        "interiors",
+        "sustainable-design"
+      ],
+      "towns": [
+        "playa-grande",
+        "tamarindo",
+        "playa-negra",
+        "nosara",
+        "santa-teresa",
+        "uvita"
+      ],
+      "townsLabel": {
+        "en": "(Where we design tropical houses)",
+        "es": "(Dónde diseñamos casas tropicales)"
+      },
+      "scenarios": [
+        "beach-house-nosara"
+      ],
+      "links": [
+        {
+          "href": {
+            "en": "services/sustainable-design/",
+            "es": "es/servicios/diseno-sostenible/"
+          },
+          "en": "Sustainable design: the climate decisions, written down and checked",
+          "es": "Diseño sostenible: las decisiones de clima, por escrito y revisadas"
+        }
+      ],
+      "cta": {
+        "h2": {
+          "en": [
+            "Explore your",
+            "tropical home"
+          ],
+          "es": [
+            "Hablemos de su",
+            "casa en el trópico"
+          ]
+        },
+        "button": {
+          "en": "Explore your tropical home",
+          "es": "Hablemos de su casa en el trópico"
+        }
+      },
+      "projectLink": {
+        "en": "Contemporary tropical houses",
+        "es": "Casas tropicales contemporáneas"
+      }
+    },
+    {
+      "key": "hospitality",
+      "status": "draft",
+      "paths": {
+        "en": "boutique-hospitality/",
+        "es": "es/hoteleria-boutique/"
+      },
+      "title": {
+        "en": "Boutique Hotel & Hospitality Architects in Costa Rica | CAVA",
+        "es": "Arquitectos de hoteles boutique y hotelería en Costa Rica | CAVA"
+      },
+      "description": {
+        "en": "Architectural design for boutique hotels, private retreats and distinctive hospitality experiences shaped by Costa Rica's landscape and culture.",
+        "es": "Diseño arquitectónico de hoteles boutique, retiros privados y espacios de hotelería con carácter, pensados desde el paisaje y la cultura de Costa Rica."
+      },
+      "kicker": {
+        "en": "(Boutique hospitality)",
+        "es": "(Hotelería boutique)"
+      },
+      "h1": {
+        "en": [
+          "Architecture for meaningful escapes:",
+          "small hotels, retreats and cafés in Costa Rica, planned from the land up, from the road to the last cabin under the trees."
+        ],
+        "es": [
+          "Arquitectura para escapadas con sentido:",
+          "hoteles pequeños, retiros y cafés en Costa Rica, planeados desde el terreno hasta la última cabina bajo los árboles."
+        ]
+      },
+      "hero": [
+        "tragaluz-retreat/1",
+        "papagayo-404/2",
+        {
+          "mix": [
+            "dawn-patrol-bakery/2",
+            "dawn-patrol-bakery/3"
+          ],
+          "fy": [
+            0.5,
+            0.5
+          ]
+        },
+        "lean-and-green/1",
+        "tragaluz-retreat/2",
+        "papagayo-404/5",
+        {
+          "mix": [
+            "kauhane-house/7",
+            "kauhane-house/22"
+          ],
+          "fy": [
+            0.45,
+            0.62
+          ]
+        },
+        "dawn-patrol-bakery/1",
+        "tragaluz-retreat/3",
+        "kauhane-house/12"
+      ],
+      "lead": {
+        "en": "Distinctive boutique hotels, private retreats and hospitality experiences rooted in place. We plan the whole sequence: the arrival, the shared rooms, the private ones, and the land between them.",
+        "es": "Hoteles boutique, retiros privados y espacios de hotelería con raíz en el lugar. Planeamos toda la secuencia: la llegada, los espacios comunes, los privados y el terreno que queda entre ellos."
+      },
+      "about": {
+        "label": {
+          "en": "(Hospitality)",
+          "es": "(Hotelería)"
+        },
+        "h2": {
+          "en": [
+            "From the road",
+            "to the cabins"
+          ],
+          "es": [
+            "De la calle",
+            "a las cabinas"
+          ]
+        },
+        "image": {
+          "project": "tragaluz-retreat",
+          "image": 2
+        },
+        "text": {
+          "en": [
+            "A small hotel is a sequence before it is a building. At Tragaluz Retreat in Playa Negra, the drop-off and the lobby sit by the road; the restaurant, the kitchen and an outdoor cinema hold the middle of the long lot; five cabins with their own plunge pools run along a row of trees at the far end.",
+            "We drew it in rounds, five iterations in May 2022, moving the pieces until the public and the private each found their place. The project is in construction documents; the land, the program and the drawings come first, and the master plan holds them together."
+          ],
+          "es": [
+            "Un hotel pequeño es una secuencia antes que un edificio. En Tragaluz Retreat, en Playa Negra, la llegada y el lobby quedan junto a la calle; el restaurante, la cocina y un cine al aire libre ocupan el centro del lote largo; y al fondo, cinco cabinas con su piscina propia siguen una hilera de árboles.",
+            "Lo dibujamos por rondas, cinco versiones en mayo de 2022, moviendo las piezas hasta que lo público y lo privado encontraron su lugar. El proyecto está en planos constructivos: primero el terreno, el programa y los planos, y el plan maestro que los amarra."
+          ]
+        }
+      },
+      "aboutService": "master-planning",
+      "projectsLabel": {
+        "en": "(Hospitality projects)",
+        "es": "(Proyectos de hotelería)"
+      },
+      "projectsTitle": {
+        "en": [
+          "Hotels and",
+          "cafés"
+        ],
+        "es": [
+          "Hoteles y",
+          "cafés"
+        ]
+      },
+      "projects": [
+        {
+          "slug": "tragaluz-retreat",
+          "image": 1,
+          "en": "A boutique retreat on a long lot: lobby and restaurant by the road, an outdoor cinema and a yoga deck in the middle, five cabins with plunge pools along a row of trees.",
+          "es": "Un retiro boutique en un lote largo: lobby y restaurante junto a la calle, un cine al aire libre y un deck de yoga en el centro, cinco cabinas con piscina siguiendo una hilera de árboles."
+        },
+        {
+          "slug": "dawn-patrol-bakery",
+          "image": 1,
+          "en": "A 161 m² bakery and café: a timber and stone counter, a lounge along a long diagonal wall and a terrace to the street.",
+          "es": "Una panadería y café de 161 m²: una barra de madera y piedra, una sala a lo largo de un muro diagonal y una terraza hacia la calle."
+        },
+        {
+          "slug": "lean-and-green",
+          "image": 1,
+          "en": "A restaurant and grocery in La Jolla, California: an open-air health bar under a sail shade, timber produce shelves and a grab-and-go wall.",
+          "es": "Un restaurante y abarrotes en La Jolla, California: una barra saludable al aire libre bajo una vela de sombra, estantes de madera para el producto y un muro para llevar."
+        },
+        {
+          "slug": "la-perla",
+          "image": 1,
+          "en": "A master plan for a 5.7-hectare condominium at Matapalo, with a clubhouse, a lookout, a bathhouse and a garden kitchen among the houses. A study from 2021, not built.",
+          "es": "Un plan maestro para un condominio de 5.7 hectáreas en Matapalo, con casa club, mirador, casa de baños y cocina de jardín entre las casas. Un estudio de 2021, no construido."
+        }
+      ],
+      "detail": {
+        "label": {
+          "en": "(Interiors and atmosphere)",
+          "es": "(Interiores y ambiente)"
+        },
+        "left": {
+          "project": "dawn-patrol-bakery",
+          "image": 4
+        },
+        "text": {
+          "en": "In hospitality the interior is the experience. At Dawn Patrol Bakery the counter, the shelving and the timber panelling come from the same drawings as the walls, so the room reads as one thing from the door.",
+          "es": "En hotelería el interior es la experiencia. En Dawn Patrol Bakery la barra, los estantes y el enchape de madera salen de los mismos planos que las paredes, para que el espacio se lea como una sola cosa desde la puerta."
+        },
+        "right": {
+          "project": "lean-and-green",
+          "image": 2,
+          "caption": {
+            "en": "(Grab and go) Chilled meals in timber cases",
+            "es": "(Para llevar) Comidas frías en vitrinas de madera"
+          }
+        }
+      },
+      "servicesLabel": {
+        "en": "(How we work with you)",
+        "es": "(Cómo trabajamos con usted)"
+      },
+      "services": [
+        "master-planning",
+        "architecture",
+        "interiors",
+        "permits"
+      ],
+      "towns": [
+        "playa-negra",
+        "tamarindo",
+        "santa-teresa",
+        "nosara",
+        "la-fortuna",
+        "monteverde"
+      ],
+      "townsLabel": {
+        "en": "(Where we plan hotels and retreats)",
+        "es": "(Dónde planeamos hoteles y retiros)"
+      },
+      "scenarios": [
+        "boutique-hotel-santa-teresa",
+        "rental-villa-tamarindo"
+      ],
+      "cta": {
+        "h2": {
+          "en": [
+            "Discuss your",
+            "hospitality project"
+          ],
+          "es": [
+            "Hablemos de su",
+            "proyecto de hotelería"
+          ]
+        },
+        "button": {
+          "en": "Discuss your hospitality project",
+          "es": "Hablemos de su proyecto de hotelería"
+        }
+      },
+      "projectLink": {
+        "en": "Boutique hospitality",
+        "es": "Hotelería boutique"
+      }
+    },
+    {
+      "key": "international",
+      "status": "draft",
+      "paths": {
+        "en": "international-clients/",
+        "es": "es/clientes-internacionales/"
+      },
+      "title": {
+        "en": "Architects in Costa Rica for International Clients | Studio CAVA",
+        "es": "Arquitectos en Costa Rica para clientes internacionales | CAVA"
+      },
+      "description": {
+        "en": "A boutique Costa Rican architecture studio helping international clients design bespoke homes, navigate permits and develop their properties.",
+        "es": "Un estudio boutique de arquitectura en Costa Rica que acompaña a clientes de afuera a diseñar su casa, sacar los permisos y desarrollar su propiedad."
+      },
+      "kicker": {
+        "en": "(International clients)",
+        "es": "(Clientes internacionales)"
+      },
+      "h1": {
+        "en": [
+          "Your vision, our local expertise:",
+          "architects in Costa Rica for people building here from abroad, from the first look at a lot to the day they get the keys."
+        ],
+        "es": [
+          "Su visión, nuestro conocimiento local:",
+          "arquitectos en Costa Rica para quienes construyen desde afuera, de la primera visita al lote al día de las llaves."
+        ]
+      },
+      "hero": [
+        "kauhane-house/20",
+        "papagayo-404/4",
+        {
+          "mix": [
+            "kauhane-house/11",
+            "kauhane-house/19"
+          ],
+          "fy": [
+            0.5,
+            0.5
+          ]
+        },
+        "rancho-cartagena/2",
+        "casa-alcaravan/1",
+        "hangars-b/1",
+        {
+          "mix": [
+            "kauhane-house/3",
+            "kauhane-house/4"
+          ],
+          "fy": [
+            0.5,
+            0.5
+          ]
+        },
+        "papagayo-404/1",
+        "kauhane-house/23"
+      ],
+      "lead": {
+        "en": "An architectural partner for designing and building your home in Costa Rica, wherever you are. We start with a video call, walk the lot for you, and send a report with photos after every site visit.",
+        "es": "Un socio de arquitectura para diseñar y construir su casa en Costa Rica, esté donde esté. Empezamos con una videollamada, caminamos el lote por usted y le mandamos un informe con fotos después de cada visita a la obra."
+      },
+      "about": {
+        "label": {
+          "en": "(Building from abroad)",
+          "es": "(Construir desde afuera)"
+        },
+        "h2": {
+          "en": [
+            "Building from",
+            "far away"
+          ],
+          "es": [
+            "Construir",
+            "desde lejos"
+          ]
+        },
+        "image": {
+          "project": "kauhane-house",
+          "image": 20
+        },
+        "text": {
+          "en": [
+            "Before you buy, a lot study tells you what the rules, the water and the slope will let you build, and roughly what it will cost, in two to four weeks. Then the design, in phases that each end with drawings you approve.",
+            "We file the project with the CFIA and the municipality and answer every observation until the licence is issued. During construction we visit the site every week, keep the logbook, check every payment against the work done and send you a report with photos after each visit."
+          ],
+          "es": [
+            "Antes de comprar, un estudio de lote le dice lo que las reglas, el agua y la pendiente le permiten construir, y más o menos cuánto le va a costar, en dos a cuatro semanas. Después viene el diseño, por etapas que terminan con planos que usted aprueba.",
+            "Tramitamos el proyecto en el CFIA y la municipalidad, y respondemos cada observación hasta que sale la licencia. Durante la obra vamos al sitio cada semana, llevamos la bitácora, revisamos cada pago contra el avance y le mandamos un informe con fotos después de cada visita."
+          ]
+        }
+      },
+      "aboutService": "lot-study",
+      "projectsLabel": {
+        "en": "(Our work in Costa Rica)",
+        "es": "(Nuestro trabajo en Costa Rica)"
+      },
+      "projectsTitle": {
+        "en": [
+          "Built in",
+          "Costa Rica"
+        ],
+        "es": [
+          "Construido en",
+          "Costa Rica"
+        ]
+      },
+      "projects": [
+        {
+          "slug": "kauhane-house",
+          "image": 1,
+          "en": "Designed for a client who lives in the United States and grew up in Hawaii. The house carries his mother's name, and its covered terrace is a lanai.",
+          "es": "Diseñada para un cliente que vive en Estados Unidos y creció en Hawái. La casa lleva el nombre de su mamá, y su terraza techada es un lanai."
+        },
+        {
+          "slug": "papagayo-404",
+          "image": 1,
+          "en": "A 1,100 m² extension on the Papagayo Peninsula, above the bay: an infinity pool, timber decks, a sunken fire-pit terrace and a double-height living room.",
+          "es": "Una ampliación de 1100 m² en la Península Papagayo, sobre la bahía: piscina infinita, decks de madera, una terraza hundida con fogón y una sala de doble altura."
+        },
+        {
+          "slug": "hangars-b",
+          "image": 1,
+          "en": "1,048 m² of hangars and mixed use in Huacas, Guanacaste, with the engineering of Pattoni Ingenieros.",
+          "es": "1048 m² de hangares y uso mixto en Huacas, Guanacaste, con la ingeniería de Pattoni Ingenieros."
+        },
+        {
+          "slug": "rancho-cartagena",
+          "image": 2,
+          "en": "213 m² in Guanacaste around a central living room, dining room and kitchen, with decks and catwalks out to an infinity pool and a gazebo.",
+          "es": "213 m² en Guanacaste alrededor de una sala, un comedor y una cocina centrales, con decks y pasarelas hacia una piscina infinita y un gazebo."
+        }
+      ],
+      "detail": {
+        "label": {
+          "en": "(Deciding from abroad)",
+          "es": "(Decidir desde afuera)"
+        },
+        "left": {
+          "project": "papagayo-404",
+          "image": 4
+        },
+        "text": {
+          "en": "Before the first call you can already see what land costs by zone, what a house costs to build town by town, and which permits a project needs, in what order. The tools are free and they cite their sources.",
+          "es": "Antes de la primera llamada ya puede ver cuánto cuesta la tierra por zona, cuánto cuesta construir una casa pueblo por pueblo y qué permisos necesita un proyecto, en qué orden. Las herramientas son gratis y citan sus fuentes."
+        },
+        "right": {
+          "project": "kauhane-house",
+          "image": 23,
+          "caption": {
+            "en": "(Arrival) The gate at Kauhane House",
+            "es": "(Llegada) El portón de Kauhane House"
+          }
+        }
+      },
+      "servicesLabel": {
+        "en": "(How we work with you)",
+        "es": "(Cómo trabajamos con usted)"
+      },
+      "services": [
+        "lot-study",
+        "architecture",
+        "permits",
+        "construction-supervision"
+      ],
+      "towns": [
+        "papagayo",
+        "playa-grande",
+        "tamarindo",
+        "nosara",
+        "santa-teresa",
+        "escazu"
+      ],
+      "townsLabel": {
+        "en": "(Tools, guides and places)",
+        "es": "(Herramientas, guías y lugares)"
+      },
+      "scenarios": [
+        "rental-villa-tamarindo"
+      ],
+      "links": [
+        {
+          "href": {
+            "en": "tools/land-prices/",
+            "es": "es/herramientas/precios-de-terrenos/"
+          },
+          "en": "Land prices in Costa Rica, by zone",
+          "es": "Precio del terreno en Costa Rica, por zona"
+        },
+        {
+          "href": {
+            "en": "tools/cost-estimator/",
+            "es": "es/herramientas/estimador-de-costos/"
+          },
+          "en": "What it costs to build, town by town",
+          "es": "Cuánto cuesta construir, pueblo por pueblo"
+        },
+        {
+          "href": {
+            "en": "guides/building-permits/",
+            "es": "es/guias/permisos-de-construccion/"
+          },
+          "en": "Building permits in Costa Rica, step by step",
+          "es": "Permisos de construcción en Costa Rica, paso a paso"
+        },
+        {
+          "href": {
+            "en": "tools/permit-route/",
+            "es": "es/herramientas/ruta-de-permisos/"
+          },
+          "en": "The permit route for your project",
+          "es": "La ruta de permisos de su proyecto"
+        }
+      ],
+      "cta": {
+        "h2": {
+          "en": [
+            "Let's discuss",
+            "building in Costa Rica"
+          ],
+          "es": [
+            "Hablemos de",
+            "construir en Costa Rica"
+          ]
+        },
+        "button": {
+          "en": "Let's discuss building in Costa Rica",
+          "es": "Hablemos de construir en Costa Rica"
+        }
+      },
+      "projectLink": {
+        "en": "Building from abroad",
+        "es": "Construir desde afuera"
+      }
     }
   ]
 }

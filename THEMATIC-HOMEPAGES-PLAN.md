@@ -223,3 +223,20 @@ The three studios' copy was read in English and, where it exists, in Spanish. In
 - **Spanish written first, as people speak in Costa Rica, not translated.** *Usted* for the reader, *nosotros* for the studio. Words that sound like a person and not a brochure: *le calza*, *dónde pega el sol*, *la mamá del dueño*, *Hablemos de su casa*, *Fotos de*. Avoid calques such as "pertenece a este lugar" or "del primer boceto a las llaves".
 
 **The hero text runs to about four lines,** like the home page's own (about 150 characters). Spanish title proposal: "Arquitectos para casas de lujo a medida en Costa Rica | CAVA".
+
+## 11. All four pages built (2026-12-06, not deployed)
+
+| Page | EN / ES | Hero opens on | New diptych | Main evidence |
+|---|---|---|---|---|
+| Luxury & Bespoke | `/luxury-architecture/` / `/es/arquitectura-de-lujo/` | Papagayo 404 | (the home's two) | Papagayo 404, Kauhane, Rancho Cartagena, Green City |
+| Contemporary Tropical | `/tropical-architecture/` / `/es/arquitectura-tropical/` | Casa Alcaraván | Kauhane 8 + 10: stone deck and pool | Kauhane (the lanai), Casa Alcaraván, S3 Houses, Rancho Cartagena |
+| Boutique Hospitality | `/boutique-hospitality/` / `/es/hoteleria-boutique/` | Tragaluz Retreat | Dawn Patrol 2 + 3: the café interiors | Tragaluz, Dawn Patrol, Lean & Green, La Perla, each with its stage |
+| International Clients | `/international-clients/` / `/es/clientes-internacionales/` | Kauhane House | Kauhane 11 + 19: garden and screen | The process (lot study, permits, weekly supervision with photo reports); Kauhane (client in the US); land, cost and permit tools |
+
+**How the pages are built**
+- Each page keeps the home's own services list, "Our process", "From the lot to the keys", the map of Costa Rica and the footer.
+- Only the hero's words, opening photo and slides, and the thematic sections, change.
+- The hero text runs to four lines in both languages.
+- New diptychs come from `scripts/hero-mixes.py`, which only makes the ones that are missing, from the originals in `~/Desktop/CAVA/Proyectos`.
+
+**Sustainable design** stays on `/services/sustainable-design/` (no new URL), as agreed.
