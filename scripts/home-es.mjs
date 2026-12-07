@@ -18,14 +18,14 @@ export const SAME = new Set([
 export const PAIRS = [
   // ---------- head ----------
   ['<html lang="en" data-pre>', '<html lang="es" data-pre>'],
-  ['<title>Studio CAVA | Architects and interior design in Costa Rica</title>', '<title>Studio CAVA | Arquitectos y diseño de interiores en Costa Rica</title>'],
+  // the title and description: approved search copy (SEO/GEO brief); the og: tags carry the same
+  ['<title>Architects in Costa Rica | Tropical &amp; Luxury Homes | Studio CAVA</title>', '<title>Arquitectos en Costa Rica | Casas Tropicales y de Lujo | Studio CAVA</title>'],
+  ['<meta property="og:title" content="Architects in Costa Rica | Tropical &amp; Luxury Homes | Studio CAVA">', '<meta property="og:title" content="Arquitectos en Costa Rica | Casas Tropicales y de Lujo | Studio CAVA">'],
   ['(Architecture and interiors, Costa Rica)', '(Arquitectura e interiores, Costa Rica)'],
-  ['content="Studio CAVA designs houses, retreats and cafés in Costa Rica, from the first site visit and uso de suelo to CFIA permits and site supervision."',
-    'content="Studio CAVA diseña casas, hoteles pequeños y cafés en Costa Rica, de la primera visita al lote y el uso de suelo a los permisos del CFIA y la obra."'],
+  ['content="Boutique architecture studio designing bespoke homes, sustainable tropical architecture, contemporary interiors and private villas across Costa Rica."',
+    'content="Estudio boutique de arquitectura especializado en residencias a medida, arquitectura tropical sostenible, interiores contemporáneos y villas privadas en Costa Rica."'],
   ['<link rel="canonical" href="https://cava.design/">', '<link rel="canonical" href="https://cava.design/es/">'],
   ['<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="es_CR">'],
-  ['content="Architecture and interiors in Costa Rica. Houses, retreats and cafés drawn around the sun path, the slope and the dry season."',
-    'content="Arquitectura e interiores en Costa Rica. Casas, hoteles pequeños y cafés pensados desde el recorrido del sol, la pendiente y la época seca."'],
   ['<meta property="og:url" content="https://cava.design/">', '<meta property="og:url" content="https://cava.design/es/">'],
   ['assets/js/renders.js', 'assets/js/renders.es.js'],
 
@@ -112,8 +112,8 @@ export const PAIRS = [
   ['>(More)<', '>(Más)<'],
   ['>Permit route</a>', '>Ruta de permisos</a>'],
   ['(Studio)', '(Estudio)'],
-  ['Studio CAVA is an architecture and interiors practice based in San José and Guanacaste, working across Costa Rica. Formerly AVARQ.',
-    'Studio CAVA es un estudio de arquitectura e interiores con base en San José y Guanacaste que trabaja en todo Costa Rica. Antes AVARQ.'],
+  ['Studio CAVA is a boutique architecture and interiors practice based in San José and Guanacaste, Costa Rica, specializing in bespoke homes, contemporary tropical architecture and climate-responsive design. Formerly AVARQ.',
+    'Studio CAVA es un estudio boutique de arquitectura e interiores con base en San José y Guanacaste, Costa Rica, especializado en residencias a medida, arquitectura tropical contemporánea y diseño adaptado al clima. Antes AVARQ.'],
   ['<dt>A:</dt>', '<dt>D:</dt>'],
   ['Monday to Friday, 8:00 to 17:00', 'Lunes a viernes, 8:00 a 17:00'],
   ['Back to top ↑', 'Volver arriba ↑'],

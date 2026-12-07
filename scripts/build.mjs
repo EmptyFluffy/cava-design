@@ -35,6 +35,18 @@ const { stations } = JSON.parse(readFileSync(join(ROOT, 'data', 'stations.json')
 // Guides (data/guides/*.json): long-form pages with sources. Each says where it lives in each language.
 const GUIDE_DIR = join(ROOT, 'data', 'guides');
 const guides = existsSync(GUIDE_DIR) ? readdirSync(GUIDE_DIR).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(join(GUIDE_DIR, f), 'utf8'))) : [];
+// Approved search titles and descriptions, by path in either language (data/seo.json): head() applies them as written.
+const SEO = JSON.parse(readFileSync(join(ROOT, 'data', 'seo.json'), 'utf8'));
+for (const t of towns) t.specialty = SEO.townSpecialty?.[t.slug];
+// a project's place for its structured data, from its row in data/index.json (only as precise as that row: a site
+// still to be confirmed there stays at the country), the location on its sheet otherwise
+const INDEX_ROWS = existsSync(join(ROOT, 'data', 'index.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'index.json'), 'utf8')).items : [];
+const ldPlace = (lang, p) => {
+  const row = INDEX_ROWS.find((r) => r.slug === p.slug);
+  if (!row) return tr(lang, p, 'location');
+  const region = tr(lang, row, 'region');
+  return [tr(lang, row, 'place'), region, ['Guanacaste', 'Alajuela', 'San José', 'Puntarenas', 'Limón', 'Heredia', 'Cartago'].includes(region) ? 'Costa Rica' : null].filter(Boolean).join(', ');
+};
 
 const ORIGIN = 'https://cava.design';
 const WHATSAPP = '50671737336';
@@ -150,8 +162,11 @@ const measureTags = (up) => (TRACK.ga4 || TRACK.ads
 
 function head(lang, { title, description, paths, image, up, script, jsonld }) {
   const t = UI[lang];
-  // past 60 characters Google cuts the title; the brand goes first, since results show the site's name above it
-  if (title.length > 60 && title.endsWith(' | Studio CAVA')) title = title.slice(0, -' | Studio CAVA'.length);
+  // an approved title (data/seo.json) is used exactly as written; any other past 60 characters loses the brand,
+  // since Google cuts the title there and results show the site's name above it
+  const seo = SEO.routes[paths[lang]];
+  if (seo) { title = seo.title; description = seo.description ?? description; }
+  else if (title.length > 60 && title.endsWith(' | Studio CAVA')) title = title.slice(0, -' | Studio CAVA'.length);
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
@@ -693,13 +708,36 @@ ${insp.photos.map((ph) => `        <figure class="pinsp__fig">${picture(up, p.sl
 `;
   })() : '';
   const waText = t.wa.project(p.name);
+  // the search a project can answer: architects in its town (the town page is the one that takes the title);
+  // an approved description (data/seo.json) takes its place
+  const description = SEO.routes[paths[lang]]?.description || (p.summary?.[lang] ?? s.description(p.name, type, shortPlace(lang, p), nearTown(p)?.t.name));
+  const url = `${ORIGIN}/${paths[lang]}`;
+  const person = (name) => ({ '@type': /\b(Ingenieros|Engineers?|Studio|S\.A\.)\b/.test(name) ? 'Organization' : 'Person', name });
+  // only what the technical sheet says: the people credited, the place, the year and the stage
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Studio CAVA', item: `${ORIGIN}/${t.dir}` },
+        { '@type': 'ListItem', position: 2, name: s.crumb, item: `${ORIGIN}/${projectsPath(lang)}` },
+        { '@type': 'ListItem', position: 3, name: p.name, item: url } ] },
+      { '@type': 'CreativeWork', '@id': `${url}#project`, name: p.name, url, description, inLanguage: t.lang,
+        image: `${ORIGIN}/${imgBase(p.slug, 1)}-1600.webp`, genre: type,
+        locationCreated: { '@type': 'Place', name: ldPlace(lang, p) },
+        ...(p.year ? { dateCreated: String(p.year) } : {}),
+        ...(p.status ? { creativeWorkStatus: tr(lang, p, 'status') } : {}),
+        ...(p.team?.architecture ? { creator: p.team.architecture.map(person) } : {}),
+        ...(Object.entries(p.team ?? {}).some(([r]) => r !== 'architecture') ? { contributor: Object.entries(p.team).filter(([r]) => r !== 'architecture').flatMap(([, names]) => names.map(person)) } : {}),
+        publisher: { '@id': `${ORIGIN}/#studio` } },
+    ],
+  };
   return head(lang, {
     title: `${p.name}, ${shortPlace(lang, p)} | Studio CAVA`,
-    // the search a project can answer: architects in its town (the town page is the one that takes the title)
-    description: p.summary?.[lang] ?? s.description(p.name, type, shortPlace(lang, p), nearTown(p)?.t.name),
+    description,
     paths,
     image: `${imgBase(p.slug, 1)}-1600.webp`,
     up,
+    jsonld: ld,
     script: ['project.js', ...(p.compare ? ['compare.js'] : []), ...(p.analysis ? ['analysis.js'] : [])],
   }) + `<div id="top"></div>
 ${bar(lang, up, paths, 'projects')}

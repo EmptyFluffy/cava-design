@@ -1,0 +1,429 @@
+{
+  "_note": "Approved search titles and descriptions (SEO/GEO brief, 2026-12). build.mjs applies `routes` to the page at that path, in either language: the title is used exactly as written, never shortened, and a description here replaces the page's own. A route not listed keeps the title and description its builder writes. `townSpecialty` is the architectural specialty each English town description opens with (the rest of the sentence comes from the town's own data). Spanish titles approved 2026-12-06 (titles only; the Spanish descriptions are still the pages' own). Held back pending review: /studio/identity/ (the approved title, \"Architectural Identity & Design Philosophy\", describes a design philosophy; the page is the story of the studio's mark).",
+  "routes": {
+    "studio/": {
+      "title": "Boutique Architecture Studio in Costa Rica | Studio CAVA"
+    },
+    "architects/": {
+      "title": "Architects in Guanacaste & Costa Rica | Studio CAVA"
+    },
+    "projects/": {
+      "title": "Contemporary Tropical Architecture Projects | Studio CAVA"
+    },
+    "projects/index/": {
+      "title": "Residential & Hospitality Projects in Costa Rica | CAVA"
+    },
+    "services/": {
+      "title": "Bespoke Architecture & Interior Design in Costa Rica | CAVA"
+    },
+    "book/": {
+      "title": "Architectural Consultation in Costa Rica | Studio CAVA"
+    },
+    "press/": {
+      "title": "Architecture Press & Publications | Studio CAVA"
+    },
+    "studio/library/": {
+      "title": "Architecture & Design Library | Studio CAVA"
+    },
+    "guides/": {
+      "title": "Building a Home in Costa Rica: Expert Guides | CAVA"
+    },
+    "privacy/": {
+      "title": "Privacy Policy | Studio CAVA"
+    },
+    "projects/rancho-cartagena/": {
+      "title": "Rancho Cartagena: Contemporary Tropical Home in Guanacaste | CAVA",
+      "description": "Rancho Cartagena, a built contemporary tropical home in Guanacaste: 213 m² with full-height glass, decks and catwalks out to an infinity pool and a gazebo. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/papagayo-404/": {
+      "title": "Papagayo 404: Luxury Residence Extension in Papagayo | CAVA",
+      "description": "Papagayo 404, a built 1,100 m² house extension on the Papagayo Peninsula, Guanacaste: an infinity pool, timber decks, a sunken fire-pit terrace and a double-height living room. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/casa-alcaravan/": {
+      "title": "Casa Alcaraván: Tropical House Design in Playa Grande | CAVA",
+      "description": "Casa Alcaraván, a built single-storey house in Playa Grande, Guanacaste, in natural materials: a timber facade and eave, high louvred windows and polished concrete bathrooms. Architecture by Melissa Araya."
+    },
+    "projects/hangars-b/": {
+      "title": "Hangars B: Contemporary Aviation Architecture in Huacas | CAVA",
+      "description": "Hangars B, a built 1,048 m² aviation and mixed-use building in Huacas, Guanacaste: open hangar bays under a deep roof and a perforated screen facade. Architecture by Carlos Vinocour and Melissa Araya; engineering by Pattoni Ingenieros."
+    },
+    "projects/tragaluz-retreat/": {
+      "title": "Tragaluz Retreat: Boutique Hotel Architecture in Playa Negra | CAVA",
+      "description": "Tragaluz Retreat, a boutique hotel in development in Playa Negra, Guanacaste: a lobby, restaurant and outdoor cinema, and five cabins with plunge pools along a row of trees. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/kauhane-house/": {
+      "title": "Kauhane House: Bespoke Tropical Home in Playa Grande | CAVA",
+      "description": "Kauhane House, a built two-storey home in Playa Grande, Guanacaste: white volumes under timber eaves, slatted wood screens and a pool beside a covered terrace for indoor-outdoor living. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/negra-mixed-use/": {
+      "title": "Negra Mixed Use: Contemporary Architecture in Playa Negra | CAVA",
+      "description": "Negra Mixed Use, a two-storey mixed-use building of about 300 m² in design for Playa Negra, Guanacaste, in timber and glass. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/s3-houses/": {
+      "title": "S3 Houses: Modern Tropical Homes in Playa Langosta | CAVA",
+      "description": "S3 Houses, four modern tropical homes in design for a narrow sloping lot in Playa Langosta, Guanacaste, each on two levels with its own pool and terrace. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/tree-house/": {
+      "title": "Tree House: Nature-Inspired Architecture in Playa Grande | CAVA",
+      "description": "Tree House, a 75 m² timber cabin in design for Las Ventanas, Playa Grande, Guanacaste, cantilevered over a forested hillside. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/green-city-amacor/": {
+      "title": "Green City, Amacor: Contemporary Home in Alajuela | CAVA",
+      "description": "Green City, Amacor, a 656 m² house in development in San Rafael, Alajuela: a double-height living room with a stair, a timber kitchen and courtyard light. Architecture by Carlos Vinocour and Gastón Cordero; engineering by Pattoni Ingenieros."
+    },
+    "projects/dawn-patrol-bakery/": {
+      "title": "Dawn Patrol Bakery: Café Architecture in Tamarindo | CAVA",
+      "description": "Dawn Patrol Bakery, a 161 m² bakery and café designed for Tamarindo, Guanacaste: a timber and stone counter, a lounge along a long diagonal wall and a front terrace. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/la-perla/": {
+      "title": "La Perla: Residential Master Planning in Guanacaste | CAVA",
+      "description": "La Perla, a residential master plan study for a 5.7-hectare condominium in Matapalo, Santa Cruz, Guanacaste, drawn from the land's slope and drainage; planned in 2021, not built. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "projects/military-museum/": {
+      "title": "Military Museum: Contemporary Museum Architecture in Italy | CAVA",
+      "description": "Military Museum, a competition entry for a museum in Italy: a tensile canopy on a headland above a bay, its roof drawn from sails curving two ways at once. Design by Carlos Vinocour and Joshua Chaves."
+    },
+    "projects/lean-and-green/": {
+      "title": "Lean & Green: Restaurant & Retail Design in California | CAVA",
+      "description": "Lean & Green, a restaurant and grocery in design development for La Jolla, San Diego, California: an open-air health bar under a sail shade, timber produce shelves and a grab-and-go wall. Architecture by Carlos Vinocour and Melissa Araya."
+    },
+    "architects/tamarindo/": {
+      "title": "Architects in Tamarindo for Luxury Tropical Homes | CAVA"
+    },
+    "architects/playa-grande/": {
+      "title": "Architects in Playa Grande for Bespoke Tropical Homes | CAVA"
+    },
+    "architects/playa-negra/": {
+      "title": "Architects in Playa Negra for Modern Tropical Homes | CAVA"
+    },
+    "architects/flamingo/": {
+      "title": "Luxury Residential Architects in Playa Flamingo | CAVA"
+    },
+    "architects/playas-del-coco/": {
+      "title": "Architects in Playas del Coco for Modern Coastal Homes | CAVA"
+    },
+    "architects/papagayo/": {
+      "title": "Luxury Villa Architects in Peninsula Papagayo | CAVA"
+    },
+    "architects/liberia/": {
+      "title": "Contemporary Architects in Liberia, Guanacaste | CAVA"
+    },
+    "architects/nosara/": {
+      "title": "Sustainable Tropical Architects in Nosara | CAVA"
+    },
+    "architects/samara/": {
+      "title": "Architects in Sámara for Bespoke Beach Homes | CAVA"
+    },
+    "architects/potrero/": {
+      "title": "Architects in Playa Potrero for Contemporary Homes | CAVA"
+    },
+    "architects/santa-teresa/": {
+      "title": "Luxury Tropical Architects in Santa Teresa | CAVA"
+    },
+    "architects/montezuma/": {
+      "title": "Architects in Montezuma for Nature-Inspired Homes | CAVA"
+    },
+    "architects/jaco/": {
+      "title": "Architects in Jacó for Modern Coastal Homes | CAVA"
+    },
+    "architects/manuel-antonio/": {
+      "title": "Tropical Villa Architects in Manuel Antonio | CAVA"
+    },
+    "architects/dominical/": {
+      "title": "Contemporary Tropical Architects in Dominical | CAVA"
+    },
+    "architects/uvita/": {
+      "title": "Sustainable Tropical Architects in Uvita | CAVA"
+    },
+    "architects/ojochal/": {
+      "title": "Bespoke Residential Architects in Ojochal | CAVA"
+    },
+    "architects/puerto-jimenez/": {
+      "title": "Architects in Puerto Jiménez for Sustainable Homes | CAVA"
+    },
+    "architects/escazu/": {
+      "title": "Luxury Contemporary Architects in Escazú | CAVA"
+    },
+    "architects/santa-ana/": {
+      "title": "Architects in Santa Ana for Bespoke Modern Homes | CAVA"
+    },
+    "architects/atenas/": {
+      "title": "Contemporary Residential Architects in Atenas | CAVA"
+    },
+    "architects/heredia/": {
+      "title": "Architects in Heredia for Custom Modern Homes | CAVA"
+    },
+    "architects/grecia/": {
+      "title": "Architects in Grecia for Contemporary Homes | CAVA"
+    },
+    "architects/san-ramon/": {
+      "title": "Architects in San Ramón for Modern Mountain Homes | CAVA"
+    },
+    "architects/monteverde/": {
+      "title": "Sustainable Architects in Monteverde, Costa Rica | CAVA"
+    },
+    "architects/la-fortuna/": {
+      "title": "Architects in La Fortuna for Boutique Retreats & Homes | CAVA"
+    },
+    "architects/puerto-viejo/": {
+      "title": "Sustainable Tropical Architects in Puerto Viejo | CAVA"
+    },
+    "services/lot-study/": {
+      "title": "Land Feasibility & Architectural Site Analysis in Costa Rica | CAVA"
+    },
+    "services/master-planning/": {
+      "title": "Sustainable Master Planning in Costa Rica | Studio CAVA"
+    },
+    "services/permits/": {
+      "title": "Building Permits & CFIA Approvals in Costa Rica | CAVA"
+    },
+    "services/construction-supervision/": {
+      "title": "Architectural Construction Supervision in Costa Rica | CAVA"
+    },
+    "services/architecture/": {
+      "title": "Bespoke Residential & Boutique Hotel Architecture | CAVA",
+      "description": "Bespoke architectural design for contemporary homes, private villas and boutique hotels across Costa Rica, from site analysis and concept design to construction documents."
+    },
+    "services/sustainable-design/": {
+      "title": "Sustainable Tropical Architecture in Costa Rica | CAVA",
+      "description": "Climate-responsive architecture in Costa Rica, integrating passive cooling, solar orientation, natural ventilation and responsible material selection."
+    },
+    "services/interiors/": {
+      "title": "Contemporary Luxury Interior Design in Costa Rica | CAVA",
+      "description": "Contemporary interiors for bespoke tropical homes, private villas and hospitality spaces, integrating materials, lighting, furniture and architectural detailing."
+    },
+    "guides/building-permits/": {
+      "title": "How to Get Building Permits in Costa Rica: Architect's Guide | CAVA"
+    },
+    "architects/gated-communities/": {
+      "title": "Building a Custom Home in a Costa Rica Gated Community | CAVA"
+    },
+    "tools/cost-estimator/": {
+      "title": "Costa Rica Home Construction Cost Calculator | CAVA"
+    },
+    "tools/land-prices/": {
+      "title": "Land Prices in Costa Rica: Property Cost by Location | CAVA"
+    },
+    "tools/permit-route/": {
+      "title": "Costa Rica Building Permit Process: Interactive Guide | CAVA"
+    },
+    "es/estudio/": {
+      "title": "Estudio boutique de arquitectura en Costa Rica | Studio CAVA"
+    },
+    "es/arquitectos/": {
+      "title": "Arquitectos en Guanacaste y Costa Rica | Studio CAVA"
+    },
+    "es/proyectos/": {
+      "title": "Proyectos de arquitectura tropical contemporánea | Studio CAVA"
+    },
+    "es/proyectos/indice/": {
+      "title": "Proyectos residenciales y hoteleros en Costa Rica | CAVA"
+    },
+    "es/servicios/": {
+      "title": "Arquitectura a medida y diseño de interiores en Costa Rica | CAVA"
+    },
+    "es/agendar/": {
+      "title": "Consulta de arquitectura en Costa Rica | Studio CAVA"
+    },
+    "es/prensa/": {
+      "title": "Prensa y publicaciones de arquitectura | Studio CAVA"
+    },
+    "es/estudio/biblioteca/": {
+      "title": "Biblioteca de arquitectura y diseño | Studio CAVA"
+    },
+    "es/guias/": {
+      "title": "Construir una casa en Costa Rica: guías expertas | CAVA"
+    },
+    "es/privacidad/": {
+      "title": "Política de privacidad | Studio CAVA"
+    },
+    "es/proyectos/rancho-cartagena/": {
+      "title": "Rancho Cartagena: casa tropical contemporánea en Guanacaste | CAVA"
+    },
+    "es/proyectos/papagayo-404/": {
+      "title": "Papagayo 404: ampliación de residencia de lujo en Papagayo | CAVA"
+    },
+    "es/proyectos/casa-alcaravan/": {
+      "title": "Casa Alcaraván: diseño de casa tropical en Playa Grande | CAVA"
+    },
+    "es/proyectos/hangars-b/": {
+      "title": "Hangars B: arquitectura aeronáutica contemporánea en Huacas | CAVA"
+    },
+    "es/proyectos/tragaluz-retreat/": {
+      "title": "Tragaluz Retreat: arquitectura de hotel boutique en Playa Negra | CAVA"
+    },
+    "es/proyectos/kauhane-house/": {
+      "title": "Kauhane House: casa tropical a medida en Playa Grande | CAVA"
+    },
+    "es/proyectos/negra-mixed-use/": {
+      "title": "Negra Mixed Use: arquitectura contemporánea en Playa Negra | CAVA"
+    },
+    "es/proyectos/s3-houses/": {
+      "title": "S3 Houses: casas tropicales contemporáneas en Playa Langosta | CAVA"
+    },
+    "es/proyectos/tree-house/": {
+      "title": "Tree House: arquitectura inspirada en la naturaleza en Playa Grande | CAVA"
+    },
+    "es/proyectos/green-city-amacor/": {
+      "title": "Green City, Amacor: casa contemporánea en Alajuela | CAVA"
+    },
+    "es/proyectos/dawn-patrol-bakery/": {
+      "title": "Dawn Patrol Bakery: arquitectura de café en Tamarindo | CAVA"
+    },
+    "es/proyectos/la-perla/": {
+      "title": "La Perla: plan maestro residencial en Guanacaste | CAVA"
+    },
+    "es/proyectos/military-museum/": {
+      "title": "Military Museum: arquitectura de museo contemporáneo en Italia | CAVA"
+    },
+    "es/proyectos/lean-and-green/": {
+      "title": "Lean & Green: diseño de restaurante y comercio en California | CAVA"
+    },
+    "es/arquitectos/tamarindo/": {
+      "title": "Arquitectos en Tamarindo para casas tropicales de lujo | CAVA"
+    },
+    "es/arquitectos/playa-grande/": {
+      "title": "Arquitectos en Playa Grande para casas tropicales a medida | CAVA"
+    },
+    "es/arquitectos/playa-negra/": {
+      "title": "Arquitectos en Playa Negra para casas tropicales contemporáneas | CAVA"
+    },
+    "es/arquitectos/flamingo/": {
+      "title": "Arquitectos residenciales de lujo en Playa Flamingo | CAVA"
+    },
+    "es/arquitectos/playas-del-coco/": {
+      "title": "Arquitectos en Playas del Coco para casas costeras modernas | CAVA"
+    },
+    "es/arquitectos/papagayo/": {
+      "title": "Arquitectos de villas de lujo en Península Papagayo | CAVA"
+    },
+    "es/arquitectos/liberia/": {
+      "title": "Arquitectos contemporáneos en Liberia, Guanacaste | CAVA"
+    },
+    "es/arquitectos/nosara/": {
+      "title": "Arquitectos en Nosara: arquitectura tropical sostenible | CAVA"
+    },
+    "es/arquitectos/samara/": {
+      "title": "Arquitectos en Sámara para casas de playa a medida | CAVA"
+    },
+    "es/arquitectos/potrero/": {
+      "title": "Arquitectos en Playa Potrero para casas contemporáneas | CAVA"
+    },
+    "es/arquitectos/santa-teresa/": {
+      "title": "Arquitectos en Santa Teresa: arquitectura tropical de lujo | CAVA"
+    },
+    "es/arquitectos/montezuma/": {
+      "title": "Arquitectos en Montezuma para casas inspiradas en la naturaleza | CAVA"
+    },
+    "es/arquitectos/jaco/": {
+      "title": "Arquitectos en Jacó para casas costeras modernas | CAVA"
+    },
+    "es/arquitectos/manuel-antonio/": {
+      "title": "Arquitectos de villas tropicales en Manuel Antonio | CAVA"
+    },
+    "es/arquitectos/dominical/": {
+      "title": "Arquitectos en Dominical: arquitectura tropical contemporánea | CAVA"
+    },
+    "es/arquitectos/uvita/": {
+      "title": "Arquitectos en Uvita: arquitectura tropical sostenible | CAVA"
+    },
+    "es/arquitectos/ojochal/": {
+      "title": "Arquitectos de residencias a medida en Ojochal | CAVA"
+    },
+    "es/arquitectos/puerto-jimenez/": {
+      "title": "Arquitectos en Puerto Jiménez para casas sostenibles | CAVA"
+    },
+    "es/arquitectos/escazu/": {
+      "title": "Arquitectos contemporáneos de lujo en Escazú | CAVA"
+    },
+    "es/arquitectos/santa-ana/": {
+      "title": "Arquitectos en Santa Ana para casas modernas a medida | CAVA"
+    },
+    "es/arquitectos/atenas/": {
+      "title": "Arquitectos residenciales contemporáneos en Atenas | CAVA"
+    },
+    "es/arquitectos/heredia/": {
+      "title": "Arquitectos en Heredia para residencias modernas a medida | CAVA"
+    },
+    "es/arquitectos/grecia/": {
+      "title": "Arquitectos en Grecia para casas contemporáneas | CAVA"
+    },
+    "es/arquitectos/san-ramon/": {
+      "title": "Arquitectos en San Ramón para casas modernas de montaña | CAVA"
+    },
+    "es/arquitectos/monteverde/": {
+      "title": "Arquitectos en Monteverde, Costa Rica: diseño sostenible | CAVA"
+    },
+    "es/arquitectos/la-fortuna/": {
+      "title": "Arquitectos en La Fortuna para retiros boutique y casas | CAVA"
+    },
+    "es/arquitectos/puerto-viejo/": {
+      "title": "Arquitectos en Puerto Viejo: arquitectura tropical sostenible | CAVA"
+    },
+    "es/servicios/estudio-de-lote/": {
+      "title": "Factibilidad de terrenos y análisis de sitio en Costa Rica | CAVA"
+    },
+    "es/servicios/plan-maestro/": {
+      "title": "Planes maestros sostenibles en Costa Rica | Studio CAVA"
+    },
+    "es/servicios/arquitectura/": {
+      "title": "Arquitectura residencial a medida y de hoteles boutique | CAVA"
+    },
+    "es/servicios/permisos/": {
+      "title": "Permisos de construcción y aprobación del CFIA en Costa Rica | CAVA"
+    },
+    "es/servicios/interiores/": {
+      "title": "Diseño de interiores contemporáneo de lujo en Costa Rica | CAVA"
+    },
+    "es/servicios/direccion-de-obra/": {
+      "title": "Dirección arquitectónica de obra en Costa Rica | CAVA"
+    },
+    "es/servicios/diseno-sostenible/": {
+      "title": "Arquitectura tropical sostenible en Costa Rica | CAVA"
+    },
+    "es/guias/permisos-de-construccion/": {
+      "title": "Permisos de construcción en Costa Rica: guía de arquitectos | CAVA"
+    },
+    "es/arquitectos/condominios/": {
+      "title": "Construir una casa a medida en un condominio en Costa Rica | CAVA"
+    },
+    "es/herramientas/estimador-de-costos/": {
+      "title": "Calculadora del costo de construir una casa en Costa Rica | CAVA"
+    },
+    "es/herramientas/precios-de-terrenos/": {
+      "title": "Precios de terrenos en Costa Rica: costo por ubicación | CAVA"
+    },
+    "es/herramientas/ruta-de-permisos/": {
+      "title": "Permisos de construcción en Costa Rica: guía interactiva | CAVA"
+    }
+  },
+  "townSpecialty": {
+    "tamarindo": "luxury tropical homes",
+    "playa-grande": "bespoke tropical homes",
+    "playa-negra": "modern tropical homes",
+    "flamingo": "luxury residential architecture",
+    "playas-del-coco": "modern coastal homes",
+    "papagayo": "luxury villas",
+    "liberia": "contemporary architecture",
+    "nosara": "sustainable tropical architecture",
+    "samara": "bespoke beach homes",
+    "potrero": "contemporary homes",
+    "santa-teresa": "luxury tropical architecture",
+    "montezuma": "nature-inspired homes",
+    "jaco": "modern coastal homes",
+    "manuel-antonio": "tropical villas",
+    "dominical": "contemporary tropical architecture",
+    "uvita": "sustainable tropical architecture",
+    "ojochal": "bespoke residential architecture",
+    "puerto-jimenez": "sustainable homes",
+    "escazu": "luxury contemporary homes",
+    "santa-ana": "bespoke modern homes",
+    "atenas": "contemporary residential architecture",
+    "heredia": "custom modern homes",
+    "grecia": "contemporary homes",
+    "san-ramon": "modern mountain homes",
+    "monteverde": "sustainable architecture",
+    "la-fortuna": "boutique retreats and homes",
+    "puerto-viejo": "sustainable tropical architecture"
+  }
+}

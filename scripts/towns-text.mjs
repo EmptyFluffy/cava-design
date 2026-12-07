@@ -142,7 +142,10 @@ export const T = {
     title: (t) => `Architects in ${area('en', t)}, Costa Rica | Studio CAVA`,
     // the search, then the place: architects for the town, its dry season and how far from the airport; the
     // permits only when they fit in 160 characters
-    description: (t, d, c, muni) => fit160(`Architects for houses and hotels in ${area('en', t)}, Costa Rica. ${c.dry ? `Dry ${range('en', c.dry)}` : 'Rain in every month'}, ${duration(nearestAirport('en', d).min)} from ${nearestAirport('en', d).name}`, `, permits through ${muni}`),
+    // the approved specialty (data/seo.json), the town's coast or altitude and its dry season from the data, and what we do
+    description: (t, d, c, muni) => (t.specialty
+      ? `${t.specialty[0].toUpperCase()}${t.specialty.slice(1)} in ${area('en', t)}, Costa Rica, ${t.coastal ? `on the ${t.region === 'caribbean' ? 'Caribbean' : 'Pacific'} coast` : `at ${num('en', d.elevation)} m`}, ${c.dry ? `dry ${range('en', c.dry)}` : 'with rain in every month'}: lot studies, design, interiors, permits and site supervision by Studio CAVA.`
+      : fit160(`Architects for houses and hotels in ${area('en', t)}, Costa Rica. ${c.dry ? `Dry ${range('en', c.dry)}` : 'Rain in every month'}, ${duration(nearestAirport('en', d).min)} from ${nearestAirport('en', d).name}`, `, permits through ${muni}`)),
     municipality: (t, d) => t.council?.en ?? `the Municipalidad de ${d.canton}`,
     intro: (t, d, c, muni) => [
       `${where('en', t, d)}, ${d.elevation < 5 ? 'at sea level' : `${num('en', d.elevation)} m above sea level`}. A year here brings ${num('en', c.total)} mm of rain, ${c.wet ? `${c.wetShare}% of it ${range('en', c.wet)}` : 'spread over every month'}. Permits for a lot go through ${muni}.`,
