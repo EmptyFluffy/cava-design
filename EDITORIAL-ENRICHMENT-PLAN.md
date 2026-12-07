@@ -56,23 +56,23 @@ The project page already has the place for this: the **"(The project)"** block b
 
 **Where to see it:** `editorial-kauhane` branch → `/projects/kauhane-house/` and `/es/proyectos/kauhane-house/`. To preview: `python3 -m http.server 8765 -d site`.
 
-**Length:** about 470 words in English and 500 in Spanish. That is the text in `<main>` going from 160 words to about 520.
+**Length:** about 475 words in each language. Rewritten on 2026-12-06 in a warmer voice, at Carlos's request. That is the text in `<main>` going from 160 words to about 520.
 
 ### Proposed narrative (English)
 
-> Kauhane House stands on a sloping lot of 706 m² in Playa Grande, on the Guanacaste coast, where the beach belongs to Las Baulas National Marine Park. The house answers the slope in two parts: a long single-storey wing that follows the ground, and a two-storey volume that rises over the kitchen and dining room. Each carries its own timber roof.
+> Kauhane House sits on a sloping lot of 706 m² in Playa Grande, on the Guanacaste coast, where the beach is part of Las Baulas National Marine Park. The house follows the slope in two parts: a long wing on one floor that stays close to the ground, and a taller volume of two floors over the kitchen and dining room. Each has its own timber roof.
 >
-> *(The name)* The house carries the name of Ka'uhane, our client's mother. He is from Hawaii and lives in the United States, and over the years of the project he taught us much of what we now know about the islands: their landscape, their culture, and the lanai, the covered porch where so much of island life is lived. He told us, too, that he only began drinking coffee after his mother died, and that small ritual has stayed with him since. The house is quietly shaped by all of this: by Hawaiian culture, by his family, and by the way he spends his days, with yoga and meditation, painting, and the gardens he designs himself.
+> *(The name)* The house is named after Ka'uhane, the mother of the man it was designed for. He grew up in Hawaii and now lives in the United States, and he brought a little of the islands to every conversation we had. He told us about their landscape and their culture, and about the lanai, the covered porch where families there spend much of the day. A lot of what we know about Hawaii we learned from him. The house holds his family, his memories of home and the way he likes to live: doing yoga, meditating, painting, and looking after the gardens he designs himself.
 >
-> *(The plan)* The ground floor reads as one sequence along the garden. A garage, a pantry and the stair close the arrival end; the kitchen and dining room, the living room and a guest bedroom follow in a line, each opening through sliding glass doors onto a covered terrace, the house's lanai. Beyond it, a pool and a plunge pool are set in a shallow arc, divided by a narrow catwalk, with an outdoor shower at the edge of the deck. Indoor-outdoor living here is a matter of section rather than gesture: the terrace sits under the upper floor and its balcony, so the line between the living room and the water is a pane of glass and a strip of shade.
+> *(The plan)* Downstairs everything lines up along the garden. The garage, the pantry and the stair are at the end where you arrive. Then come the kitchen and dining room, the living room and a guest bedroom, and each of them opens through sliding glass doors onto a covered terrace, which is the lanai of this house. Past the terrace there is a pool and a small plunge pool, set in a gentle curve with a narrow catwalk between them, and an outdoor shower at the edge of the deck. The terrace sits under the upper floor and its balcony, so there is always somewhere to sit in the shade by the water.
 >
-> *(Upstairs)* Upstairs there is a single room. The main bedroom has its closet and bathroom, a balcony over the pool that looks into the treetops, and a planted terrace beside it. From there the roof of the living room stays in view.
+> *(Upstairs)* Upstairs there is only the main bedroom, with its closet and bathroom. It has a balcony over the pool that looks into the treetops and, next to it, a planted terrace. From up there you can also see the roof of the living room.
 >
-> *(Materials)* The palette is short and chosen for the coast. White walls carry deep timber eaves, and the timber continues inside as the ceiling of the living room. On the arrival side, a slatted wood screen and a brick screen stand between the house and the approach; around the pool, a stone-clad wall and dark slate paving meet a garden of gravel, stone and flowering shrubs.
+> *(Materials)* The materials are few. The walls are white and the eaves are timber, wide enough to shade them, and the same timber comes inside as the ceiling of the living room. On the side where you arrive, a screen of wooden slats and another of brick give the house a little privacy. Around the pool there is a wall clad in stone and dark slate underfoot, and the garden is gravel, stone and flowering shrubs.
 >
-> *(Climate)* Playa Grande is dry from December to April and wet from May to November, with about 1,726 mm of rain a year. The house is drawn for that rhythm: open to the garden through the long dry months, sheltered under its eaves and covered terrace through the rains.
+> *(Climate)* In Playa Grande it hardly rains from December to April, and it rains a great deal from May to November, about 1,726 mm in a year. The house works in both seasons. In the dry months it stays open to the garden, and when the rains come, life moves under the eaves and onto the covered terrace.
 >
-> *(Credits)* Architecture by Carlos Vinocour and Melissa Araya. The house is built; the photographs are by Ronald Gonzalez.
+> *(Credits)* Carlos Vinocour and Melissa Araya designed the house. It is built, and the photographs are by Ronald Gonzalez.
 
 The Spanish version is in `data/projects.json` on the branch, with the notes *(El nombre)*, *(La planta)*, *(Arriba)*, *(Materiales)*, *(Clima)* and *(Créditos)*.
 
@@ -97,7 +97,7 @@ The Spanish version is in `data/projects.json` on the branch, with the notes *(E
 | Dry December to April, 1,726 mm a year | Playa Grande town page (CHIRPS climatology) | Verified |
 | "Drawn for that rhythm: open ... sheltered ..." | An interpretation of the plan and section | **Confirm** that this matches the design intent |
 | Architecture by Carlos Vinocour and Melissa Araya; built; photographs by Ronald Gonzalez | Sheet | Verified |
-| Named for Ka'uhane, the client's mother; the client is from Hawaii and lives in the US; he taught the studio about Hawaiian landscape, culture and the lanai; he began drinking coffee after his mother's death; the house is informed by Hawaiian culture, his family and his life (yoga, meditation, painting, designing his gardens) | Carlos, 2026-12-06 | Confirmed by Carlos |
+| Named for Ka'uhane, the client's mother; he grew up in Hawaii and lives in the US; he taught the studio about Hawaiian landscape, culture and the lanai; the house is informed by Hawaiian culture, his family and his life (yoga, meditation, painting, designing his gardens) | Carlos, 2026-12-06 | Confirmed by Carlos |
 | "The covered terrace, the house's lanai" | Carlos (the lanai) + photographs of the covered terrace | Confirmed + visible |
 
 **Deliberately left out until confirmed**
@@ -108,7 +108,7 @@ The Spanish version is in `data/projects.json` on the branch, with the notes *(E
 - **The completion year:** the sheet says 2022, while `index.json` says 2022 to 2023.
 - **Interior items** (the carved panels, the furniture): whether they are part of the design or the owners' own.
 
-**Privacy:** the client's first name is left out, following the site's rule that project names never carry a client's name (`data/index.json`). Because the paragraph mentions his mother's death, it is worth a quick yes from him before it goes live.
+**Privacy:** the client's first name is left out, following the site's rule that project names never carry a client's name (`data/index.json`). At Carlos's request the text says nothing else about the family's private life.
 
 ### Questions for Carlos about Kauhane
 
