@@ -750,7 +750,10 @@ ${bar(lang, up, paths, 'projects')}
     ${p.analysis ? coverMatrix(lang, up, p) : `<figure class="proj__cover">${picture(up, p.slug, 1, altOf(lang, p, 1), '100vw', { eager: true })}</figure>`}
 ${p.text ? `    <section class="proj__text grid" aria-labelledby="about-title">
       <h2 class="label tw__label" id="about-title">${s.about}</h2>
-      <div class="tw__text">${p.text[lang].map((x) => `<p class="large">${esc(x)}</p>`).join('')}</div>
+${p.text[lang].some((x) => typeof x === 'object')
+    // rows: each paragraph in the text column, its note (if any) beside it in the label column
+    ? p.text[lang].map((x) => (typeof x === 'object' ? x : { p: x })).map((x) => `${x.note ? `      <p class="label proj__note">(${esc(x.note)})</p>\n` : ''}      <p class="large proj__para">${esc(x.p)}</p>`).join('\n')
+    : `      <div class="tw__text">${p.text[lang].map((x) => `<p class="large">${esc(x)}</p>`).join('')}</div>`}
     </section>
 ` : ''}    <section class="proj__body grid" aria-labelledby="sheet-title">
       <h2 class="label sheet__label" id="sheet-title">${s.sheet}</h2>
