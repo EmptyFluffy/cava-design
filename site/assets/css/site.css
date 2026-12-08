@@ -2746,3 +2746,5 @@ body.dark { background: #080807; color: #fcfcfc; color-scheme: dark; }
 
 /* a project's subtitle, under its name (data/projects.json "subtitle") */
 .proj__sub { margin-top: 0.75rem; max-width: 32ch; color: var(--dark-grey); }
+/* the link from the studio page's architect block to the full bio (/studio/carlos-vinocour/) */
+.st-arch__more { margin: 1.6rem 0 0; }

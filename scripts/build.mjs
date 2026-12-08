@@ -1221,6 +1221,77 @@ ${pubs.map((x) => row([esc(x.y), ext(x.url, x.name), esc(x.art)])).join('\n')}
 `;
 }
 
+// ---------- /studio/carlos-vinocour/: the founder's biography, his profile page for search engines ----------
+const FOUNDER_ID = `${ORIGIN}/studio/#carlos-vinocour`;   // kept as it was first published (AICR points to it)
+const founderPath = (lang) => `${studioPath(lang)}carlos-vinocour/`;
+// the architect block: name, role, facts, text and portrait. On /studio/ it ends with a link to the full bio;
+// on the bio page the name is the h1, so the block leaves it out
+function archSection(lang, up, o) {
+  const A = studio[lang].architect, AP = { ...studio.en.architect.photo, ...A.photo };
+  const photoBase = `${up}assets/img/studio/${AP.file}`, photoV = `?v=${assetVer(`assets/img/studio/${AP.file}-${AP.w}.webp`)}`;
+  return `  <section class="st-arch grid" aria-labelledby="st-arch-title">
+    <span class="label st-arch__label">${esc(o.label)}</span>
+    <h2 class="h3 st-arch__h" id="st-arch-title">${esc(o.h2)}</h2>
+    <div class="st-arch__who">
+${o.noName ? '' : `      <p class="st-arch__name">${esc(A.name)}</p>\n`}      <p class="label st-arch__role">${esc(A.role)}</p>
+      <ul class="st-arch__facts">
+${o.facts.map((x) => `        <li>${esc(x)}</li>`).join('\n')}
+      </ul>
+      <div class="st-arch__bio">
+${o.bio.map((x) => `        <p>${esc(x)}</p>`).join('\n')}
+      </div>
+${o.more ? `      <p class="label st-arch__more"><a class="ulink" href="${up}${founderPath(lang)}">${esc(o.more)} →</a></p>\n` : ''}    </div>
+    <figure class="st-arch__fig">
+      <img src="${photoBase}-${AP.w}.webp${photoV}" srcset="${photoBase}-390.webp${photoV} 390w, ${photoBase}-${AP.w}.webp${photoV} ${AP.w}w" sizes="(min-width: 768px) 18vw, 60vw" width="${AP.w}" height="${AP.h}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${esc(AP.alt)}">
+    </figure>
+  </section>
+`;
+}
+function founderPage(lang) {
+  const t = UI[lang];
+  const en = lang === 'en';
+  const A = studio[lang].architect, F = A.full, AP = { ...studio.en.architect.photo, ...A.photo };
+  const paths = { en: founderPath('en'), es: founderPath('es') };
+  const up = upFrom(paths[lang]);
+  const url = `${ORIGIN}/${paths[lang]}`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url, name: F.page.title, inLanguage: t.lang,
+    breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Studio CAVA', item: `${ORIGIN}/${t.dir}` },
+      { '@type': 'ListItem', position: 2, name: t.nav.studio, item: `${ORIGIN}/${studioPath(lang)}` },
+      { '@type': 'ListItem', position: 3, name: A.name, item: url } ] },
+    mainEntity: {
+      '@type': 'Person', '@id': FOUNDER_ID, name: A.name, url, jobTitle: A.role,
+      image: `${ORIGIN}/assets/img/studio/${AP.file}-${AP.w}.webp`,
+      description: F.bio.slice(0, 4).join(' '),
+      nationality: { '@type': 'Country', name: 'Costa Rica' },
+      worksFor: { '@type': 'ProfessionalService', '@id': `${ORIGIN}/#studio`, name: 'Studio CAVA', url: `${ORIGIN}/` },
+      hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: en ? 'Architect, CFIA registration A-31886' : 'Arquitecto, registro CFIA A-31886', recognizedBy: { '@type': 'Organization', name: 'Colegio Federado de Ingenieros y de Arquitectos de Costa Rica', url: 'https://cfia.or.cr/' } },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Universidad Veritas', address: { '@type': 'PostalAddress', addressLocality: 'San José', addressCountry: 'CR' } },
+        { '@type': 'CollegeOrUniversity', name: 'Escuela Técnica Superior de Arquitectura de Madrid (ETSAM), Universidad Politécnica de Madrid', address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' } },
+      ],
+      knowsAbout: en
+        ? ['Residential architecture', 'Bespoke homes', 'Tropical architecture', 'Boutique hospitality', 'Climate-responsive design', 'Solar and climate analysis', 'Architect of record in Costa Rica']
+        : ['Arquitectura residencial', 'Casas a la medida', 'Arquitectura tropical', 'Hospitalidad boutique', 'Diseño bioclimático', 'Análisis solar y climático', 'Arquitecto de registro en Costa Rica'],
+      knowsLanguage: ['en', 'es'],
+    },
+  };
+  return head(lang, { title: F.page.title, description: F.page.description, paths, image: `${ORIGIN}/assets/img/studio/${AP.file}-${AP.w}.webp`.replace(`${ORIGIN}/`, ''), up, jsonld: ld }) + `<div id="top"></div>
+${bar(lang, up, paths, 'studio')}
+<main class="page">
+  <header class="mf" aria-labelledby="bio-title">
+    <div class="mf__head grid">
+      <p class="label mf__label"><a class="ulink" href="${up}${studioPath(lang)}">${t.nav.studio}</a> ${esc(F.page.label)}</p>
+      <h1 class="display mf__title" id="bio-title">${esc(A.name)}</h1>
+    </div>
+  </header>
+${archSection(lang, up, { label: A.label, h2: F.page.h2, facts: F.facts, bio: F.bio, noName: true, eager: true })}${contact(lang, UI[lang].wa.general, up)}</main>
+${footer(lang, up, paths)}${waButton(lang, UI[lang].wa.general)}${end}`;
+}
+
 function studioPage(lang) {
   const t = UI[lang];
   const d = studio[lang];
@@ -1260,26 +1331,14 @@ ${st.list ? `          <ul class="stage__list">\n${st.list.map((x) => `         
 ${href ? `          <p class="label stage__link"><a class="ulink" href="${href}">${esc(st.link[1])} →</a></p>\n` : ''}        </div>
 ${st.strip?.length ? `        ${procStrip(lang, up, st.strip, 'stage__strip')}\n` : ''}      </li>`;
   }).join('\n');
-  // the founder, for search engines: the page is his profile, the studio already has its own record on the home
+  // the studio page is about the studio; the founder has his own profile page (founderPage) and is named here by reference
   const ld = {
     '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
+    '@type': 'AboutPage',
     url: `${ORIGIN}/${paths[lang]}`,
-    mainEntity: {
-      '@type': 'Person', '@id': `${ORIGIN}/studio/#carlos-vinocour`, name: A.name, jobTitle: A.role,
-      image: `${ORIGIN}/assets/img/studio/${AP.file}-${AP.w}.webp`,
-      worksFor: { '@type': 'ProfessionalService', '@id': `${ORIGIN}/#studio`, name: 'Studio CAVA', url: `${ORIGIN}/` },
-      hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'license', name: en ? 'Architect, CFIA registration A-31886' : 'Arquitecto, registro CFIA A-31886', recognizedBy: { '@type': 'Organization', name: 'Colegio Federado de Ingenieros y de Arquitectos de Costa Rica', url: 'https://cfia.or.cr/' } },
-      knowsLanguage: ['en', 'es'],
-      description: A.bio[0],
-      alumniOf: [
-        { '@type': 'CollegeOrUniversity', name: 'Universidad Veritas', address: { '@type': 'PostalAddress', addressLocality: 'San José', addressCountry: 'CR' } },
-        { '@type': 'CollegeOrUniversity', name: 'Escuela Técnica Superior de Arquitectura de Madrid (ETSAM), Universidad Politécnica de Madrid', address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' } },
-      ],
-      knowsAbout: en
-        ? ['Residential architecture', 'Bespoke homes', 'Tropical architecture', 'Boutique hospitality', 'Climate-responsive design', 'Solar and climate analysis', 'Architect of record in Costa Rica']
-        : ['Arquitectura residencial', 'Casas a la medida', 'Arquitectura tropical', 'Hospitalidad boutique', 'Diseño bioclimático', 'Análisis solar y climático', 'Arquitecto de registro en Costa Rica'],
-    },
+    inLanguage: t.lang,
+    about: { '@id': `${ORIGIN}/#studio` },
+    mentions: { '@type': 'Person', '@id': FOUNDER_ID, name: A.name, url: `${ORIGIN}/${founderPath(lang)}` },
   };
   return head(lang, {
     title: d.title,
@@ -1301,23 +1360,7 @@ ${d.open.text.map((x) => `        <p class="large">${esc(x)}</p>`).join('\n')}
       </div>
     </div>
   </header>
-  <section class="st-arch grid" aria-labelledby="st-arch-title">
-    <span class="label st-arch__label">${esc(A.label)}</span>
-    <h2 class="h3 st-arch__h" id="st-arch-title">${esc(A.h2)}</h2>
-    <div class="st-arch__who">
-      <p class="st-arch__name">${esc(A.name)}</p>
-      <p class="label st-arch__role">${esc(A.role)}</p>
-      <ul class="st-arch__facts">
-${A.facts.map((x) => `        <li>${esc(x)}</li>`).join('\n')}
-      </ul>
-      <div class="st-arch__bio">
-${A.bio.map((x) => `        <p>${esc(x)}</p>`).join('\n')}
-      </div>
-    </div>
-    <figure class="st-arch__fig">
-      <img src="${photoBase}-${AP.w}.webp${photoV}" srcset="${photoBase}-390.webp${photoV} 390w, ${photoBase}-${AP.w}.webp${photoV} ${AP.w}w" sizes="(min-width: 768px) 18vw, 60vw" width="${AP.w}" height="${AP.h}" loading="lazy" decoding="async" alt="${esc(AP.alt)}">
-    </figure>
-  </section>
+${archSection(lang, up, { label: A.label, h2: A.h2, facts: A.facts, bio: A.bio, more: A.more })}
   <section class="st-tog grid" aria-labelledby="st-tog-title">
     <span class="label st-tog__label">${esc(d.together.label)}</span>
     <h2 class="h3 st-tog__h" id="st-tog-title">${esc(d.together.h2)}</h2>
@@ -3481,6 +3524,7 @@ function sitemap() {
     ...projects.map((p) => ({ en: projectPath('en', p.slug), es: projectPath('es', p.slug), imgs: p.images.map((_, j) => `${ORIGIN}/${imgBase(p.slug, j + 1)}-1600.webp?v=${imgVer(`${p.slug}/${j + 1}`)}`) })),
     ...(pindex ? [{ en: idxPath('en'), es: idxPath('es') }] : []),
     { en: studioPath('en'), es: studioPath('es') },
+    { en: founderPath('en'), es: founderPath('es') },
     ...(identity ? [{ en: identityPath('en'), es: identityPath('es') }] : []),
     ...(books ? [{ en: libraryPath('en'), es: libraryPath('es') }] : []),
     { en: townsPath('en'), es: townsPath('es') },
@@ -3584,7 +3628,7 @@ function studioLd(lang) {
         address: OFFICES_LD,
         areaServed: [{ '@type': 'Country', name: 'Costa Rica' }, ...Object.values(regions).map((r) => ({ '@type': 'AdministrativeArea', name: r[lang] }))],
         knowsAbout: en ? ['Architecture', 'Interior design', 'Master planning', 'Sustainable design', 'Building permits in Costa Rica', 'Construction supervision', 'Tropical architecture'] : ['Arquitectura', 'Diseño de interiores', 'Planes maestros', 'Diseño sostenible', 'Permisos de construcción en Costa Rica', 'Dirección de obra', 'Arquitectura tropical'],
-        founder: { '@type': 'Person', name: 'Carlos Vinocour' },
+        founder: { '@type': 'Person', '@id': FOUNDER_ID, name: 'Carlos Vinocour', url: `${ORIGIN}/${founderPath(lang)}` },
         ...(profiles.length ? { sameAs: profiles.map((x) => x.url) } : {}),
         hasOfferCatalog: { '@type': 'OfferCatalog', name: en ? 'Services' : 'Servicios', itemListElement: services.map((sv) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: sv[lang].name, url: `${ORIGIN}/${servicePath(lang, sv)}` } })) },
       },
@@ -3959,7 +4003,10 @@ ${vals.filter(([v]) => count(k, v)).map(([v, label]) => `          <button class
       },
       {
         '@type': 'Dataset', name: en ? 'Studio CAVA project index' : 'Índice de proyectos de Studio CAVA', description: `${H.intro} ${H.sub}`, url,
-        creator: { '@id': `${ORIGIN}/#studio` }, spatialCoverage: 'Costa Rica', temporalCoverage: `${S.first}/${S.last}`, inLanguage: lang,
+        // Google's Dataset rules: the creator must carry its type and name (a bare @id is flagged), and a license is expected
+        creator: { '@type': 'Organization', '@id': `${ORIGIN}/#studio`, name: 'Studio CAVA', url: `${ORIGIN}/` },
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        spatialCoverage: 'Costa Rica', temporalCoverage: `${S.first}/${S.last}`, inLanguage: lang,
         variableMeasured: Object.values(H.cols).slice(1),
         distribution: [
           { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${ORIGIN}/${idxFile(lang, 'csv')}` },
@@ -4052,7 +4099,8 @@ ${permitGuide ? L(permitPath('en'), 'Permit route') : ''}
 
 ## Studio
 
-${L(studioPath('en'), 'Studio')}: founded in 2020 by architect Carlos Vinocour with architect Melissa Araya. ${studio.en.architect.bio.slice(1, 3).join(' ')}
+${L(studioPath('en'), 'Studio')}: founded in 2020 by architect Carlos Vinocour with architect Melissa Araya
+${L(founderPath('en'), 'Carlos Vinocour, founder')}: ${studio.en.architect.full.bio.slice(0, 4).join(' ')}
 ${press.length || publications().length ? L(pressPath('en'), 'Press and publications') : ''}
 `.replace(/\n{3,}/g, '\n\n');
 }
@@ -4089,6 +4137,7 @@ for (const lang of ['en', 'es']) {
   }
   projects.forEach((p, i) => write(`${projectPath(lang, p.slug)}index.html`, projectPage(lang, p, i)));
   write(`${studioPath(lang)}index.html`, studioPage(lang));
+  write(`${founderPath(lang)}index.html`, founderPage(lang));
   if (identity) write(`${identityPath(lang)}index.html`, identityPage(lang));
   write(`${townsPath(lang)}index.html`, hubPage(lang));
   towns.forEach((t) => write(`${townPath(lang, t.slug)}index.html`, townPage(lang, t)));
