@@ -234,10 +234,10 @@
    "region": "Guanacaste",
    "country": "Costa Rica",
    "built_area_m2": 213,
-   "site_area_m2": "",
+   "site_area_m2": 700,
    "year_start": 2021,
    "year_end": 2022,
-   "stage": "Built",
+   "stage": "In progress",
    "url": "https://cava.design/projects/rancho-cartagena/"
   },
   {

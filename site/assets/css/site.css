@@ -2712,6 +2712,7 @@ body.dark { background: #080807; color: #fcfcfc; color-scheme: dark; }
 .idx__dot { display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.5rem; border: 1px solid var(--black); border-radius: 50%; vertical-align: 0.05em; }
 .idx__dot--built { background: var(--black); }
 .idx__dot--construction { background: linear-gradient(90deg, var(--black) 50%, transparent 50%); }
+.idx__dot--progress { background: linear-gradient(90deg, var(--dark-grey) 50%, transparent 50%); border-color: var(--dark-grey); }
 .idx__dot--permit { background: var(--dark-grey); border-color: var(--dark-grey); }
 .idx__dot--study { border-style: dashed; }
 .idx__after { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 0.5rem; }

@@ -516,9 +516,8 @@ function projectPage(lang, p, i) {
     [s.rows.project, p.name],
     [s.rows.type, type],
     [s.rows.typology, tr(lang, p, 'typology')],
-    // "In progress" says nothing a visitor needs (the year and the photos tell it), so that status is not shown;
-    // the data keeps it, the home still puts built work first
-    ...FACTS.filter((k) => !(k === 'status' && p.status === 'In progress')).map((k) => [s.rows[k], AREAS.has(k) && p[k] != null ? area(lang, p[k]) : tr(lang, p, k)]),
+    // every status is shown, "In progress" included (2026-12-08, Carlos); the home still puts built work first
+    ...FACTS.map((k) => [s.rows[k], AREAS.has(k) && p[k] != null ? area(lang, p[k]) : tr(lang, p, k)]),
     // the team: who drew it, and who worked on it with us
     ...Object.entries(p.team ?? {}).map(([role, names]) => [TEAM_ROLES[role][lang], names.join(', ')]),
   ].map(([k, v]) => `        <div><dt>${k}</dt><dd${v == null ? ' class="tbc"' : ''}>${esc(v ?? s.tbc)}</dd></div>`).join('\n')
@@ -3876,9 +3875,9 @@ const pindex = existsSync(INDEX_PATH) ? JSON.parse(readFileSync(INDEX_PATH, 'utf
 const idxPath = (lang) => (lang === 'en' ? 'projects/index/' : 'es/proyectos/indice/');
 const idxFile = (lang, ext) => (lang === 'en' ? `projects/index.${ext}` : `es/proyectos/indice.${ext}`);
 // the filter by stage folds the design phases together; the studies, competitions and master plans never reach a permit
-const STAGE_OF = { built: 'built', construction: 'construction', permit: 'permit', cd: 'cd', dd: 'design', sd: 'design', design: 'design', concept: 'design', masterplan: 'study', competition: 'study', study: 'study' };
+const STAGE_OF = { built: 'built', construction: 'construction', progress: 'progress', permit: 'permit', cd: 'cd', dd: 'design', sd: 'design', design: 'design', concept: 'design', masterplan: 'study', competition: 'study', study: 'study' };
 const STAGES = {
-  built: { en: 'Built', es: 'Construidos' }, construction: { en: 'Under construction', es: 'En construcción' }, permit: { en: 'Permit approved', es: 'Con permiso aprobado' }, cd: { en: 'Construction documents', es: 'Planos constructivos' },
+  built: { en: 'Built', es: 'Construidos' }, construction: { en: 'Under construction', es: 'En construcción' }, progress: { en: 'In progress', es: 'En proceso' }, permit: { en: 'Permit approved', es: 'Con permiso aprobado' }, cd: { en: 'Construction documents', es: 'Planos constructivos' },
   design: { en: 'Design', es: 'Diseño' }, study: { en: 'Studies', es: 'Estudios' },
 };
 const IDX_ELSE = { guanacaste: { en: 'Elsewhere in Guanacaste', es: 'Otros lugares de Guanacaste' }, elsewhere: { en: 'Outside Guanacaste', es: 'Fuera de Guanacaste' } };

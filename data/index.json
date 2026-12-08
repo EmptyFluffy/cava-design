@@ -13,6 +13,7 @@
   "statuses": {
     "built": { "en": "Built", "es": "Construido", "rank": 1 },
     "construction": { "en": "Under construction", "es": "En construcción", "rank": 2 },
+    "progress": { "en": "In progress", "es": "En proceso", "rank": 3 },
     "permit": { "en": "Permit approved", "es": "Permiso aprobado", "rank": 2 },
     "cd": { "en": "Construction documents", "es": "Planos constructivos", "rank": 3 },
     "dd": { "en": "Design development", "es": "Desarrollo de diseño", "rank": 4 },
@@ -42,7 +43,7 @@
     { "no": 14, "slug": "lean-and-green", "group": "hospitality", "place": "La Jolla", "region": "California, USA", "region_es": "California, EE. UU.", "years": [2021, 2021], "status": "dd" },
     { "no": 15, "name": "Three-level house with a roof terrace", "name_es": "Casa de tres niveles con terraza en la azotea", "type": "House", "type_es": "Casa", "group": "house", "place": "Villarreal", "region": "Guanacaste", "area": null, "years": [2021, 2021], "status": "cd", "src": "03. TERMINADOS/11 (full set 2021)" },
     { "no": 16, "name": "Main house and two guest houses", "name_es": "Casa principal y dos casas de huéspedes", "type": "Houses", "type_es": "Casas", "group": "multi", "town": "potrero", "place": "Playa Potrero", "region": "Guanacaste", "area": 410, "site": 5002, "years": [2021, 2021], "status": "sd", "src": "03. TERMINADOS/14" },
-    { "no": 17, "slug": "rancho-cartagena", "group": "house", "place": "Rancho Cartagena", "region": "Guanacaste", "years": [2021, 2022], "status": "built" },
+    { "no": 17, "slug": "rancho-cartagena", "group": "house", "place": "Rancho Cartagena", "region": "Guanacaste", "years": [2021, 2022], "status": "progress" },
     { "no": 18, "name": "Small house", "name_es": "Casa pequeña", "type": "House", "type_es": "Casa", "group": "house", "place": null, "region": "Guanacaste", "area": null, "years": [2021, 2021], "status": "cd", "src": "03. TERMINADOS/16 (APC set Aug 2021)" },
     { "no": 19, "slug": "s3-houses", "group": "multi", "town": "tamarindo", "place": "Playa Langosta", "region": "Guanacaste", "years": [2021, 2021], "status": "sd" },
     { "no": 20, "name": "House on six thousand square metres", "name_es": "Casa en seis mil metros cuadrados", "type": "House", "type_es": "Casa", "group": "house", "place": "Santa Rosa", "region": "Guanacaste", "area": 242, "site": 6072, "years": [2021, 2023], "status": "built", "src": "03. TERMINADOS/18 (permit 1487-2022, Feb 2023)" },
