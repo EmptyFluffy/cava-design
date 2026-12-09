@@ -589,6 +589,20 @@
    "year_end": "",
    "stage": "In design",
    "url": "https://cava.design/projects/index/#p-42"
+  },
+  {
+   "no": 43,
+   "name": "Santa Teresa Villas",
+   "type": "Villas",
+   "place": "Santa Teresa",
+   "region": "Puntarenas",
+   "country": "Costa Rica",
+   "built_area_m2": 150,
+   "site_area_m2": "",
+   "year_start": 2026,
+   "year_end": 2026,
+   "stage": "In progress",
+   "url": "https://cava.design/projects/santa-teresa-villas/"
   }
  ]
 }

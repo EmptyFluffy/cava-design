@@ -396,6 +396,14 @@
     },
     "es/herramientas/ruta-de-permisos/": {
       "title": "Permisos de construcción en Costa Rica: guía interactiva | CAVA"
+    },
+    "projects/santa-teresa-villas/": {
+      "title": "Santa Teresa Villas: Hillside Timber Villas in Santa Teresa | CAVA",
+      "description": "Santa Teresa Villas, two timber pavilions of about 150 m² on black steel frames on a hillside in Santa Teresa, Costa Rica. A Studio CAVA project, in progress."
+    },
+    "es/proyectos/santa-teresa-villas/": {
+      "title": "Santa Teresa Villas: villas de madera en una ladera de Santa Teresa | CAVA",
+      "description": "Santa Teresa Villas, dos pabellones de madera de unos 150 m² sobre marcos de acero negro en una ladera de Santa Teresa, Costa Rica. Un proyecto de Studio CAVA, en proceso."
     }
   },
   "townSpecialty": {

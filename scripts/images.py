@@ -1,6 +1,6 @@
 """Convert the project renders into the WebP sizes the site serves.
 
-    python3 scripts/images.py [source-folder]
+    python3 scripts/images.py [source-folder] [--only <slug>]
 
 The source folder holds one folder per project, named as in data/projects.json
 ("folder"), with the PNG renders inside. Default: ~/Desktop/CAVA/Proyectos.
@@ -10,22 +10,33 @@ the image order in the data, 1 = cover) and data/image-sizes.json.
 import json, os, sys
 from PIL import Image
 from grade import grade
+from xmp import xmp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-src = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else '~/Desktop/CAVA/Proyectos')
+args = sys.argv[1:]
+only = None
+if '--only' in args:                                    # one project: the others' files and sizes stay as they are
+    i = args.index('--only'); only = args[i + 1]; del args[i:i + 2]
+src = os.path.expanduser(args[0] if args else '~/Desktop/CAVA/Proyectos')
 data = json.load(open(os.path.join(ROOT, 'data', 'projects.json')))
-sizes = {}
+SIZES = os.path.join(ROOT, 'data', 'image-sizes.json')
+sizes = {k: v for k, v in json.load(open(SIZES)).items() if not k.startswith(f'{only}/')} if only else {}
 for p in data['projects']:
+    if only and p['slug'] != only:
+        continue
     out = os.path.join(ROOT, 'site', 'assets', 'img', 'projects', p['slug'])
     os.makedirs(out, exist_ok=True)
     for n, im in enumerate(p['images'], 1):
         img = Image.open(os.path.join(src, p['folder'], im['file'])).convert('RGB')
+        # a project with "xmp": its own title, place and credit in each file (scripts/xmp.py)
+        town, region = (p['location'].split(', ') + [''])[:2]
+        meta = {'xmp': xmp(f"{p['name']}, {p['location']}, Costa Rica", f"{im['alt']}. {p['name']}, a Studio CAVA project in {town}, Costa Rica.", town, region, 'Costa Rica')} if p.get('xmp') else {}
         for w in (1600, 1200, 800):                         # 1200: a phone at 3x, without the 1600
             r = img.copy()
             r.thumbnail((w, w * 2), Image.LANCZOS)
             if p.get('grade') and not im.get('plan'):      # the studio grade (scripts/grade.py), photos only
                 r = grade(r, f"{p['slug']}/{n}")
-            r.save(os.path.join(out, f'{n}-{w}.webp'), 'WEBP', quality=92 if im.get('plan') else 80 if w >= 1200 else 78, method=6)
+            r.save(os.path.join(out, f'{n}-{w}.webp'), 'WEBP', quality=92 if im.get('plan') else 80 if w >= 1200 else 78, method=6, **meta)
             if w == 1600:
                 sizes[f"{p['slug']}/{n}"] = [r.width, r.height]
         # a plan shown as a titled plate in each language, up to 3600 px (a retina screen at full width)
@@ -92,7 +103,7 @@ hero_out = os.path.join(ROOT, 'site', 'assets', 'img', 'hero')
 os.makedirs(hero_out, exist_ok=True)
 by_slug = {p['slug']: p for p in data['projects']}
 for e in data.get('hero', []):
-    if not isinstance(e, dict):
+    if not isinstance(e, dict) or (only and not any(k.startswith(f'{only}/') for k in e['mix'])):
         continue
     keys, fys = e['mix'], e.get('fy', [0.5] * len(e['mix']))
     srcs = []
@@ -116,5 +127,5 @@ for e in data.get('hero', []):
             r.save(os.path.join(hero_out, f'{name}-{w}.webp'), 'WEBP', quality=80 if w >= 1200 else 78, method=6)
             if w == 1600:
                 sizes[f'hero/{name}'] = [r.width, r.height]
-json.dump(sizes, open(os.path.join(ROOT, 'data', 'image-sizes.json'), 'w'), indent=1)
+json.dump(sizes, open(SIZES, 'w'), indent=1)
 print(len(sizes), 'images written')

@@ -36,9 +36,9 @@
   },
   "towns": {
     "tamarindo": "project:s3-houses/1", "playa-grande": "project:kauhane-house/1", "playa-negra": "project:tragaluz-retreat/1", "flamingo": "project:rancho-cartagena/1", "playas-del-coco": "playas-del-coco",
-    "papagayo": "project:papagayo-404/1", "liberia": "liberia", "nosara": "nosara", "samara": "samara", "santa-teresa": "teaser:santa-teresa/2",
+    "papagayo": "project:papagayo-404/1", "liberia": "liberia", "nosara": "nosara", "samara": "samara", "santa-teresa": "project:santa-teresa-villas/2",
     "jaco": "jaco", "dominical": "dominical", "uvita": "whale", "puerto-viejo": "puerto-viejo", "escazu": "escazu",
-    "santa-ana": "project:green-city-amacor/1", "atenas": "atenas", "heredia": "heredia", "potrero": "potrero", "montezuma": "teaser:santa-teresa/4",
+    "santa-ana": "project:green-city-amacor/1", "atenas": "atenas", "heredia": "heredia", "potrero": "potrero", "montezuma": "project:santa-teresa-villas/4",
     "manuel-antonio": "manuel-antonio", "ojochal": "ojochal", "puerto-jimenez": "puerto-jimenez", "monteverde": "monteverde", "la-fortuna": "la-fortuna",
     "grecia": "grecia", "san-ramon": "san-ramon"
   },

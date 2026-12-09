@@ -1,44 +1,4 @@
 {
   "_note": "A project shown before it has its own page: its images appear in hero carousels (keys \"teaser:<key>/<n>\" in data/projects.json \"hero\" and data/expressions.json) and as a town's photo (\"teaser:<key>/<n>\" in data/places.json). The carousel row reads name and place and links to the town page. Images: scripts/teasers.py (sources in ~/Desktop/CAVA/Proyectos/<folder>), sizes in data/teaser-sizes.json.",
-  "teasers": [
-    {
-      "key": "santa-teresa",
-      "folder": "Santa Teresa teaser",
-      "town": "santa-teresa",
-      "label": { "en": "Coming soon", "es": "Próximamente" },
-      "name": { "en": "New project", "es": "Proyecto nuevo" },
-      "go": { "en": "Architects in Santa Teresa", "es": "Arquitectos en Santa Teresa" },
-      "place": { "en": "Santa Teresa", "es": "Santa Teresa" },
-      "caption": { "en": "Our next project in Santa Teresa, coming soon", "es": "Nuestro próximo proyecto en Santa Teresa, próximamente" },
-      "meta": {
-        "title": "Studio CAVA, project in Santa Teresa, Costa Rica",
-        "description": "A Studio CAVA project in Santa Teresa, Costa Rica, coming soon.",
-        "city": "Santa Teresa",
-        "region": "Puntarenas",
-        "country": "Costa Rica"
-      },
-      "frames": [
-        { "file": "ladera.png",
-          "alt": { "en": "Two timber pavilions on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces", "es": "Dos pabellones de madera sobre marcos de acero negro en una ladera arbolada, con una escalera que baja a un deck y a terrazas de piedra" } },
-        { "file": "ladera-mar.jpg",
-          "alt": { "en": "Two timber pavilions among dry-forest trees on a hillside above the Pacific", "es": "Dos pabellones de madera entre árboles de bosque seco en una ladera sobre el Pacífico" } },
-        { "file": "angulos.jpg", "crop": [3, 3, 1343, 749],
-          "alt": { "en": "Timber pavilions raised over the slope, with stone steps and a garden of agaves in front", "es": "Pabellones de madera elevados sobre la pendiente, con gradas de piedra y un jardín de agaves al frente" } },
-        { "file": "angulos.jpg", "crop": [1377, 3, 2717, 749],
-          "alt": { "en": "The two pavilions from above, the hillside falling to the bay", "es": "Los dos pabellones desde arriba, con la ladera que cae hacia la bahía" } },
-        { "file": "angulos.jpg", "crop": [3, 781, 1343, 1527],
-          "alt": { "en": "A timber pavilion with a glass front and a deep roof, over a stair of thick timber treads", "es": "Un pabellón de madera con fachada de vidrio y techo profundo, sobre una escalera de peldaños gruesos de madera" } },
-        { "file": "angulos.jpg", "crop": [1377, 781, 2717, 1527],
-          "alt": { "en": "The deck along the living room, a timber screen, and the bedroom pavilion with the sea behind", "es": "El deck a lo largo de la sala, una celosía de madera y el pabellón del dormitorio con el mar detrás" } },
-        { "file": "interiores.jpg", "crop": [54, 54, 1331, 736],
-          "alt": { "en": "Living room under a timber ceiling, its glass corner open to the deck, the trees and the sea", "es": "Sala bajo un cielo de madera, con la esquina de vidrio abierta al deck, los árboles y el mar" } },
-        { "file": "interiores.jpg", "crop": [1388, 54, 2665, 736],
-          "alt": { "en": "Bedroom in linen and timber, with a sliding timber screen and a glass corner over the bay", "es": "Dormitorio de lino y madera, con una celosía corrediza de madera y una esquina de vidrio sobre la bahía" } },
-        { "file": "interiores.jpg", "crop": [54, 793, 1331, 1475],
-          "alt": { "en": "Kitchen, dining table and living room open to the deck, with the bedroom pavilion and the bay beyond", "es": "Cocina, comedor y sala abiertos al deck, con el pabellón del dormitorio y la bahía al fondo" } },
-        { "file": "interiores.jpg", "crop": [1388, 793, 2665, 1475],
-          "alt": { "en": "Sitting room with timber shelves beside the deck, a timber screen and the bedroom pavilion above the bay", "es": "Estar con repisas de madera junto al deck, una celosía y el pabellón del dormitorio sobre la bahía" } }
-      ]
-    }
-  ]
+  "teasers": []
 }

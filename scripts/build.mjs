@@ -547,7 +547,8 @@ function projectPage(lang, p, i) {
     [s.rows.type, type],
     [s.rows.typology, tr(lang, p, 'typology')],
     // every status is shown, "In progress" included (2026-12-08, Carlos); the home still puts built work first
-    ...FACTS.map((k) => [s.rows[k], AREAS.has(k) && p[k] != null ? area(lang, p[k]) : tr(lang, p, k)]),
+    // an area still being worked out ("approx": ["builtArea"]) says so
+    ...FACTS.map((k) => [s.rows[k], AREAS.has(k) && p[k] != null ? `${p.approx?.includes(k) ? (lang === 'en' ? 'About ' : 'Aprox. ') : ''}${area(lang, p[k])}` : tr(lang, p, k)]),
     // the team: who drew it, and who worked on it with us
     ...Object.entries(p.team ?? {}).map(([role, names]) => [TEAM_ROLES[role][lang], names.join(', ')]),
   ].map(([k, v]) => `        <div><dt>${k}</dt><dd${v == null ? ' class="tbc"' : ''}>${esc(v ?? s.tbc)}</dd></div>`).join('\n')

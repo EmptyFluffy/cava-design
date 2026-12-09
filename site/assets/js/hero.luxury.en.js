@@ -337,6 +337,76 @@ window.CAVA_RENDERS = [
   "alt": "Stepped two-storey house on a dry hillside with a plunge pool and deck. S3 Houses, Playa Langosta, Guanacaste"
  },
  {
+  "id": "santa-teresa-villas-1",
+  "src": "../assets/img/projects/santa-teresa-villas/1",
+  "v": "37d98997",
+  "title": "Santa Teresa Villas",
+  "alt": "Two timber pavilions on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-2",
+  "src": "../assets/img/projects/santa-teresa-villas/2",
+  "v": "92a06e09",
+  "title": "Santa Teresa Villas",
+  "alt": "Two timber pavilions among dry-forest trees on a hillside above the Pacific. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-3",
+  "src": "../assets/img/projects/santa-teresa-villas/3",
+  "v": "cd027d12",
+  "title": "Santa Teresa Villas",
+  "alt": "Timber pavilions raised over the slope, with stone steps and a garden of agaves in front. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-4",
+  "src": "../assets/img/projects/santa-teresa-villas/4",
+  "v": "483d1725",
+  "title": "Santa Teresa Villas",
+  "alt": "The two pavilions from above, the hillside falling to the bay. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-5",
+  "src": "../assets/img/projects/santa-teresa-villas/5",
+  "v": "e3edf374",
+  "title": "Santa Teresa Villas",
+  "alt": "A timber pavilion with a glass front and a deep roof, over a stair of thick timber treads. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-6",
+  "src": "../assets/img/projects/santa-teresa-villas/6",
+  "v": "34aa0cea",
+  "title": "Santa Teresa Villas",
+  "alt": "The deck along the living room, a timber screen, and the bedroom pavilion with the sea behind. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-7",
+  "src": "../assets/img/projects/santa-teresa-villas/7",
+  "v": "06e3859d",
+  "title": "Santa Teresa Villas",
+  "alt": "Living room under a timber ceiling, its glass corner open to the deck, the trees and the sea. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-8",
+  "src": "../assets/img/projects/santa-teresa-villas/8",
+  "v": "164c1490",
+  "title": "Santa Teresa Villas",
+  "alt": "Bedroom in linen and timber, with a sliding timber screen and a glass corner over the bay. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-9",
+  "src": "../assets/img/projects/santa-teresa-villas/9",
+  "v": "b117f583",
+  "title": "Santa Teresa Villas",
+  "alt": "Kitchen, dining table and living room open to the deck, with the bedroom pavilion and the bay beyond. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-10",
+  "src": "../assets/img/projects/santa-teresa-villas/10",
+  "v": "d5dccb33",
+  "title": "Santa Teresa Villas",
+  "alt": "Sitting room with timber shelves beside the deck, a timber screen and the bedroom pavilion above the bay. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
   "id": "tree-house-1",
   "src": "../assets/img/projects/tree-house/1",
   "v": "eac7e679",
@@ -488,17 +558,14 @@ window.CAVA_HERO = [
   "href": "../projects/papagayo-404/"
  },
  {
-  "src": "../assets/img/teasers/santa-teresa/5",
-  "v": "c5fedf51",
+  "src": "../assets/img/projects/santa-teresa-villas/5",
+  "v": "e3edf374",
   "w": 1340,
   "h": 746,
-  "alt": "A timber pavilion with a glass front and a deep roof, over a stair of thick timber treads",
-  "label": "Coming soon",
-  "name": "New project",
+  "alt": "A timber pavilion with a glass front and a deep roof, over a stair of thick timber treads. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "name": "Santa Teresa Villas",
   "place": "Santa Teresa",
-  "go": "Architects in Santa Teresa",
-  "href": "../architects/santa-teresa/",
-  "teaser": true
+  "href": "../projects/santa-teresa-villas/"
  },
  {
   "src": "../assets/img/projects/rancho-cartagena/1",
@@ -579,17 +646,14 @@ window.CAVA_HERO = [
   "href": "../projects/kauhane-house/"
  },
  {
-  "src": "../assets/img/teasers/santa-teresa/7",
-  "v": "1788cf2c",
+  "src": "../assets/img/projects/santa-teresa-villas/7",
+  "v": "06e3859d",
   "w": 1277,
   "h": 682,
-  "alt": "Living room under a timber ceiling, its glass corner open to the deck, the trees and the sea",
-  "label": "Coming soon",
-  "name": "New project",
+  "alt": "Living room under a timber ceiling, its glass corner open to the deck, the trees and the sea. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "name": "Santa Teresa Villas",
   "place": "Santa Teresa",
-  "go": "Architects in Santa Teresa",
-  "href": "../architects/santa-teresa/",
-  "teaser": true
+  "href": "../projects/santa-teresa-villas/"
  },
  {
   "src": "../assets/img/projects/papagayo-404/8",

@@ -337,6 +337,76 @@ window.CAVA_RENDERS = [
   "alt": "Casa de dos niveles escalonada en una ladera seca, con una piscina pequeña y un deck. S3 Houses, Playa Langosta, Guanacaste"
  },
  {
+  "id": "santa-teresa-villas-1",
+  "src": "../../assets/img/projects/santa-teresa-villas/1",
+  "v": "37d98997",
+  "title": "Santa Teresa Villas",
+  "alt": "Dos pabellones de madera sobre marcos de acero negro en una ladera arbolada, con una escalera que baja a un deck y a terrazas de piedra. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-2",
+  "src": "../../assets/img/projects/santa-teresa-villas/2",
+  "v": "92a06e09",
+  "title": "Santa Teresa Villas",
+  "alt": "Dos pabellones de madera entre árboles de bosque seco en una ladera sobre el Pacífico. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-3",
+  "src": "../../assets/img/projects/santa-teresa-villas/3",
+  "v": "cd027d12",
+  "title": "Santa Teresa Villas",
+  "alt": "Pabellones de madera elevados sobre la pendiente, con gradas de piedra y un jardín de agaves al frente. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-4",
+  "src": "../../assets/img/projects/santa-teresa-villas/4",
+  "v": "483d1725",
+  "title": "Santa Teresa Villas",
+  "alt": "Los dos pabellones desde arriba, con la ladera que cae hacia la bahía. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-5",
+  "src": "../../assets/img/projects/santa-teresa-villas/5",
+  "v": "e3edf374",
+  "title": "Santa Teresa Villas",
+  "alt": "Un pabellón de madera con fachada de vidrio y techo profundo, sobre una escalera de peldaños gruesos de madera. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-6",
+  "src": "../../assets/img/projects/santa-teresa-villas/6",
+  "v": "34aa0cea",
+  "title": "Santa Teresa Villas",
+  "alt": "El deck a lo largo de la sala, una celosía de madera y el pabellón del dormitorio con el mar detrás. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-7",
+  "src": "../../assets/img/projects/santa-teresa-villas/7",
+  "v": "06e3859d",
+  "title": "Santa Teresa Villas",
+  "alt": "Sala bajo un cielo de madera, con la esquina de vidrio abierta al deck, los árboles y el mar. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-8",
+  "src": "../../assets/img/projects/santa-teresa-villas/8",
+  "v": "164c1490",
+  "title": "Santa Teresa Villas",
+  "alt": "Dormitorio de lino y madera, con una celosía corrediza de madera y una esquina de vidrio sobre la bahía. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-9",
+  "src": "../../assets/img/projects/santa-teresa-villas/9",
+  "v": "b117f583",
+  "title": "Santa Teresa Villas",
+  "alt": "Cocina, comedor y sala abiertos al deck, con el pabellón del dormitorio y la bahía al fondo. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
+  "id": "santa-teresa-villas-10",
+  "src": "../../assets/img/projects/santa-teresa-villas/10",
+  "v": "d5dccb33",
+  "title": "Santa Teresa Villas",
+  "alt": "Estar con repisas de madera junto al deck, una celosía y el pabellón del dormitorio sobre la bahía. Santa Teresa Villas, Santa Teresa, Puntarenas"
+ },
+ {
   "id": "tree-house-1",
   "src": "../../assets/img/projects/tree-house/1",
   "v": "eac7e679",
@@ -502,17 +572,14 @@ window.CAVA_HERO = [
   "href": "../proyectos/lean-and-green/"
  },
  {
-  "src": "../../assets/img/teasers/santa-teresa/6",
-  "v": "d8fa8c56",
+  "src": "../../assets/img/projects/santa-teresa-villas/6",
+  "v": "34aa0cea",
   "w": 1340,
   "h": 746,
-  "alt": "El deck a lo largo de la sala, una celosía de madera y el pabellón del dormitorio con el mar detrás",
-  "label": "Próximamente",
-  "name": "Proyecto nuevo",
+  "alt": "El deck a lo largo de la sala, una celosía de madera y el pabellón del dormitorio con el mar detrás. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "name": "Santa Teresa Villas",
   "place": "Santa Teresa",
-  "go": "Arquitectos en Santa Teresa",
-  "href": "../../es/arquitectos/santa-teresa/",
-  "teaser": true
+  "href": "../proyectos/santa-teresa-villas/"
  },
  {
   "src": "../../assets/img/projects/tragaluz-retreat/2",
@@ -569,17 +636,14 @@ window.CAVA_HERO = [
   "href": "../proyectos/tragaluz-retreat/"
  },
  {
-  "src": "../../assets/img/teasers/santa-teresa/8",
-  "v": "64148894",
+  "src": "../../assets/img/projects/santa-teresa-villas/8",
+  "v": "164c1490",
   "w": 1277,
   "h": 682,
-  "alt": "Dormitorio de lino y madera, con una celosía corrediza de madera y una esquina de vidrio sobre la bahía",
-  "label": "Próximamente",
-  "name": "Proyecto nuevo",
+  "alt": "Dormitorio de lino y madera, con una celosía corrediza de madera y una esquina de vidrio sobre la bahía. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "name": "Santa Teresa Villas",
   "place": "Santa Teresa",
-  "go": "Arquitectos en Santa Teresa",
-  "href": "../../es/arquitectos/santa-teresa/",
-  "teaser": true
+  "href": "../proyectos/santa-teresa-villas/"
  },
  {
   "src": "../../assets/img/projects/kauhane-house/12",
