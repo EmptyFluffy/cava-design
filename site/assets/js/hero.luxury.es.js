@@ -488,6 +488,19 @@ window.CAVA_HERO = [
   "href": "../proyectos/papagayo-404/"
  },
  {
+  "src": "../../assets/img/teasers/santa-teresa/5",
+  "v": "c5fedf51",
+  "w": 1340,
+  "h": 746,
+  "alt": "Un pabellón de madera con fachada de vidrio y techo profundo, sobre una escalera de peldaños gruesos de madera",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../../es/arquitectos/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../../assets/img/projects/rancho-cartagena/1",
   "v": "49e63442",
   "w": 1600,
@@ -564,6 +577,19 @@ window.CAVA_HERO = [
   "name": "Kauhane House",
   "place": "Playa Grande",
   "href": "../proyectos/kauhane-house/"
+ },
+ {
+  "src": "../../assets/img/teasers/santa-teresa/7",
+  "v": "1788cf2c",
+  "w": 1277,
+  "h": 682,
+  "alt": "Sala bajo un cielo de madera, con la esquina de vidrio abierta al deck, los árboles y el mar",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../../es/arquitectos/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../../assets/img/projects/papagayo-404/8",

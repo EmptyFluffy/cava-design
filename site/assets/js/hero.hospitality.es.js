@@ -502,6 +502,19 @@ window.CAVA_HERO = [
   "href": "../proyectos/lean-and-green/"
  },
  {
+  "src": "../../assets/img/teasers/santa-teresa/6",
+  "v": "d8fa8c56",
+  "w": 1340,
+  "h": 746,
+  "alt": "El deck a lo largo de la sala, una celosía de madera y el pabellón del dormitorio con el mar detrás",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../../es/arquitectos/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../../assets/img/projects/tragaluz-retreat/2",
   "v": "d0a89ee2",
   "w": 1600,
@@ -554,6 +567,19 @@ window.CAVA_HERO = [
   "name": "Tragaluz Retreat",
   "place": "Playa Negra",
   "href": "../proyectos/tragaluz-retreat/"
+ },
+ {
+  "src": "../../assets/img/teasers/santa-teresa/8",
+  "v": "64148894",
+  "w": 1277,
+  "h": 682,
+  "alt": "Dormitorio de lino y madera, con una celosía corrediza de madera y una esquina de vidrio sobre la bahía",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../../es/arquitectos/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../../assets/img/projects/kauhane-house/12",

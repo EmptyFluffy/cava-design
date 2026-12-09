@@ -498,6 +498,19 @@ window.CAVA_HERO = [
   "href": "proyectos/kauhane-house/"
  },
  {
+  "src": "../assets/img/teasers/santa-teresa/1",
+  "v": "882c58e3",
+  "w": 1600,
+  "h": 883,
+  "alt": "Dos pabellones de madera sobre marcos de acero negro en una ladera arbolada, con una escalera que baja a un deck y a terrazas de piedra",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../es/arquitectos/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../assets/img/projects/papagayo-404/3",
   "v": "8997d121",
   "w": 1484,
@@ -532,6 +545,19 @@ window.CAVA_HERO = [
   "href": "proyectos/kauhane-house/"
  },
  {
+  "src": "../assets/img/teasers/santa-teresa/9",
+  "v": "3558ff32",
+  "w": 1277,
+  "h": 682,
+  "alt": "Cocina, comedor y sala abiertos al deck, con el pabellón del dormitorio y la bahía al fondo",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../es/arquitectos/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../assets/img/projects/papagayo-404/6",
   "v": "c0d1d97b",
   "w": 1484,
@@ -564,6 +590,19 @@ window.CAVA_HERO = [
   "name": "Papagayo 404",
   "place": "Península Papagayo",
   "href": "proyectos/papagayo-404/"
+ },
+ {
+  "src": "../assets/img/teasers/santa-teresa/4",
+  "v": "c881cf8f",
+  "w": 1340,
+  "h": 746,
+  "alt": "Los dos pabellones desde arriba, con la ladera que cae hacia la bahía",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../es/arquitectos/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../assets/img/projects/kauhane-house/9",

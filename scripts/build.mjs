@@ -29,6 +29,22 @@ const { projects, hero } = JSON.parse(readFileSync(join(ROOT, 'data', 'projects.
 const studio = JSON.parse(readFileSync(join(ROOT, 'data', 'studio.json'), 'utf8'));
 const bySlug = new Map(projects.map((p) => [p.slug, p]));
 const sizes = JSON.parse(readFileSync(join(ROOT, 'data', 'image-sizes.json'), 'utf8'));
+// Projects shown before they have a page (data/teasers.json, scripts/teasers.py): "teaser:<key>/<n>" in a hero list
+// or as a town's photo. The carousel row names it and links to its town.
+const TEASER_PATH = join(ROOT, 'data', 'teasers.json');
+const teasers = existsSync(TEASER_PATH) ? JSON.parse(readFileSync(TEASER_PATH, 'utf8')).teasers : [];
+const teaserSizes = existsSync(join(ROOT, 'data', 'teaser-sizes.json')) ? JSON.parse(readFileSync(join(ROOT, 'data', 'teaser-sizes.json'), 'utf8')) : {};
+const teaserOf = (ref) => { const [key, n] = ref.replace(/^teaser:/, '').split('/'); const t = teasers.find((o) => o.key === key); if (!t || !t.frames[n - 1]) throw new Error(`unknown teaser ${ref}`); return { t, key, n: Number(n), frame: t.frames[n - 1], size: teaserSizes[`${key}/${n}`] }; };
+const teaserBase = (key, n) => `assets/img/teasers/${key}/${n}`;
+// the teaser images a town page shows, for the image sitemap: all of a teaser's frames on its own town's page,
+// the one frame on a town that shows it as its photo
+const townTeaserImgs = (slug) => {
+  const own = teasers.filter((t) => t.town === slug).flatMap((t) => t.frames.map((f, i) => `${ORIGIN}/${teaserBase(t.key, i + 1)}-1600.webp`));
+  if (own.length) return own;
+  const ref = places?.towns?.[slug];
+  if (ref?.startsWith('teaser:')) { const { key, n } = teaserOf(ref); return [`${ORIGIN}/${teaserBase(key, n)}-1600.webp`]; }
+  return [];
+};
 const { towns, regions } = JSON.parse(readFileSync(join(ROOT, 'data', 'towns.json'), 'utf8'));
 const townData = JSON.parse(readFileSync(join(ROOT, 'data', 'town-data.json'), 'utf8'));
 const { stations } = JSON.parse(readFileSync(join(ROOT, 'data', 'stations.json'), 'utf8'));
@@ -115,6 +131,20 @@ const imgVer = (key) => {
 const mixId = (keys) => (new Set(keys.map((k) => k.split('/')[0])).size === 1
   ? [keys[0].replace('/', '-'), ...keys.slice(1).map((k) => k.split('/')[1])].join('-')
   : keys.map((k) => k.replace('/', '-')).join('-'));
+const teaserVer = (key, n) => {
+  if (!versions.has(`teaser/${key}/${n}`)) {
+    const h = createHash('md5');
+    for (const w of [1600, 800]) h.update(readFileSync(join(SITE, `${teaserBase(key, n)}-${w}.webp`)));
+    versions.set(`teaser/${key}/${n}`, h.digest('hex').slice(0, 8));
+  }
+  return versions.get(`teaser/${key}/${n}`);
+};
+// a teaser frame as an <img>, like picture() does for a project photo
+function teaserPicture(up, ref, lang, sizesAttr, { eager = false } = {}) {
+  const { key, n, frame, size: [w, h] } = teaserOf(ref);
+  const b = up + teaserBase(key, n), v = `?v=${teaserVer(key, n)}`;
+  return `<img src="${b}-1600.webp${v}" srcset="${b}-800.webp${v} 800w, ${b}-1200.webp${v} 1200w, ${b}-1600.webp${v} 1600w" sizes="${sizesAttr}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" alt="${esc(frame.alt[lang])}">`;
+}
 const heroVer = (name) => {
   if (!versions.has(`hero/${name}`)) {
     const h = createHash('md5');
@@ -1565,6 +1595,7 @@ function sunDiagram(lang, t, d) {
 function townPhoto(lang, up, t, { sz = '100vw', eager = false } = {}) {
   const ref = places?.towns[t.slug] ?? 'monstera';
   const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  if (ref.startsWith('teaser:')) return { img: teaserPicture(up, ref, lang, sz, { eager }), project: null, ph: null, teaser: teaserOf(ref).t };
   if (ref.startsWith('project:')) {
     const [sl, n] = ref.slice(8).split('/');
     const pr = projects.find((o) => o.slug === sl);
@@ -1576,7 +1607,7 @@ function townPhoto(lang, up, t, { sz = '100vw', eager = false } = {}) {
   return { img, project: null, ph };
 }
 // a town's photo as the shared image of its pages
-const townOg = (t) => { const ref = places?.towns[t.slug] ?? 'monstera'; return ref.startsWith('project:') ? `${imgBase(...ref.slice(8).split('/'))}-1600.webp` : `assets/img/places/${ref}-1600.webp`; };
+const townOg = (t) => { const ref = places?.towns[t.slug] ?? 'monstera'; if (ref.startsWith('teaser:')) { const { key, n } = teaserOf(ref); return `${teaserBase(key, n)}-1600.webp`; } return ref.startsWith('project:') ? `${imgBase(...ref.slice(8).split('/'))}-1600.webp` : `assets/img/places/${ref}-1600.webp`; };
 // a town's photo as a full-width band (its cost page), with the credit a licence asks for
 function townBand(lang, up, t) {
   const P = townPhoto(lang, up, t, { sz: '(min-width: 768px) 96vw, 100vw', eager: true });
@@ -1594,7 +1625,7 @@ function townHero(lang, up, t, muni, waText) {
   const home = up + UI[lang].dir;
   const cap = P.project
     ? `<a href="${up}${projectPath(lang, P.project.slug)}">${esc(P.project.name)}</a>, ${lang === 'en' ? 'our project' : 'nuestro proyecto'}`
-    : photoCredit(lang, P.ph);
+    : P.teaser ? esc(P.teaser.caption[lang]) : photoCredit(lang, P.ph);
   return `    <section class="tw__hero" aria-labelledby="pitch-title">
       <figure class="place place--hero">
         ${P.img}${cap ? `\n        <figcaption class="tw__credit">${cap}</figcaption>` : ''}
@@ -3527,7 +3558,7 @@ function sitemap() {
     ...(identity ? [{ en: identityPath('en'), es: identityPath('es') }] : []),
     ...(books ? [{ en: libraryPath('en'), es: libraryPath('es') }] : []),
     { en: townsPath('en'), es: townsPath('es') },
-    ...towns.map((t) => ({ en: townPath('en', t.slug), es: townPath('es', t.slug) })),
+    ...towns.map((t) => ({ en: townPath('en', t.slug), es: townPath('es', t.slug), imgs: townTeaserImgs(t.slug) })),
     ...guides.map((g) => ({ en: guidePath('en', g), es: guidePath('es', g) })),
     ...(guides.length ? [{ en: guidesIndexPath('en'), es: guidesIndexPath('es') }] : []),
     ...(costs ? [{ en: estimatorPath('en'), es: estimatorPath('es') }, ...towns.map((t) => ({ en: townCostPath('en', t.slug), es: townCostPath('es', t.slug) })), ...scenarios.map((sc) => ({ en: scenarioPath('en', sc), es: scenarioPath('es', sc) }))] : []),
@@ -3558,6 +3589,10 @@ function rendersJs(lang, up, heroList = hero, toHome = '') {
       const [w, h] = sizes[`hero/${id}`], [wP, hP] = sizes[`hero/${id}-p`];
       const location = tr(lang, p, 'location');
       return { src: `${up}assets/img/hero/${id}`, v: heroVer(id), w, h, srcP: `${up}assets/img/hero/${id}-p`, vP: heroVer(`${id}-p`), wP, hP, alt: key.mix.map((k) => { const [s, n] = k.split('/'); return altOf(lang, bySlug.get(s), Number(n)); }).join('. '), name: p.name, place: location ? location.split(',')[0] : tr(lang, p, 'type'), href: `${toHome}${UI[lang].projectsDir}/${slug}/` };
+    }
+    if (key.startsWith('teaser:')) {
+      const { t, key: tk, n, frame, size: [w, h] } = teaserOf(key);
+      return { src: up + teaserBase(tk, n), v: teaserVer(tk, n), w, h, alt: frame.alt[lang], label: t.label[lang], name: t.name[lang], place: t.place[lang], go: t.go[lang], href: `${up}${townPath(lang, t.town)}`, teaser: true };
     }
     const [slug, n] = key.split('/');
     const p = bySlug.get(slug);

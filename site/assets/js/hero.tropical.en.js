@@ -478,6 +478,19 @@ window.CAVA_HERO = [
   "href": "../projects/kauhane-house/"
  },
  {
+  "src": "../assets/img/teasers/santa-teresa/2",
+  "v": "4ec15388",
+  "w": 1600,
+  "h": 827,
+  "alt": "Two timber pavilions among dry-forest trees on a hillside above the Pacific",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "../architects/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../assets/img/hero/kauhane-house-8-10",
   "v": "405898b2",
   "w": 1600,
@@ -554,6 +567,19 @@ window.CAVA_HERO = [
   "name": "Tree House",
   "place": "Las Ventanas",
   "href": "../projects/tree-house/"
+ },
+ {
+  "src": "../assets/img/teasers/santa-teresa/3",
+  "v": "89b9487b",
+  "w": 1340,
+  "h": 746,
+  "alt": "Timber pavilions raised over the slope, with stone steps and a garden of agaves in front",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "../architects/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../assets/img/projects/kauhane-house/9",

@@ -462,7 +462,13 @@
       img.src = `${src}-1600.webp?v=${v}`;
       img.width = p ? sl.wP : sl.w; img.height = p ? sl.hP : sl.h; img.alt = sl.alt;
     };
-    const row = (sl) => { nameEl.textContent = sl.name; placeEl.textContent = sl.place; linkEl.href = sl.href; };
+    // a project not yet on the site (data/teasers.json) brings its own label and link words; the others keep the page's
+    const labelEl = heroRow.firstElementChild, linkText = linkEl.firstChild;
+    const LABEL0 = labelEl.textContent, GO0 = linkText.textContent;
+    const row = (sl) => {
+      nameEl.textContent = sl.name; placeEl.textContent = sl.place; linkEl.href = sl.href;
+      labelEl.textContent = sl.label || LABEL0; linkText.textContent = sl.go ? `${sl.go} ` : GO0;
+    };
     const show = (el) => {
       el.classList.remove('is-off'); el.removeAttribute('aria-hidden');
       shown.classList.add('is-off'); shown.setAttribute('aria-hidden', 'true');

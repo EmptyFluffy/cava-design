@@ -488,6 +488,19 @@ window.CAVA_HERO = [
   "href": "../projects/papagayo-404/"
  },
  {
+  "src": "../assets/img/teasers/santa-teresa/5",
+  "v": "c5fedf51",
+  "w": 1340,
+  "h": 746,
+  "alt": "A timber pavilion with a glass front and a deep roof, over a stair of thick timber treads",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "../architects/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../assets/img/projects/rancho-cartagena/1",
   "v": "49e63442",
   "w": 1600,
@@ -564,6 +577,19 @@ window.CAVA_HERO = [
   "name": "Kauhane House",
   "place": "Playa Grande",
   "href": "../projects/kauhane-house/"
+ },
+ {
+  "src": "../assets/img/teasers/santa-teresa/7",
+  "v": "1788cf2c",
+  "w": 1277,
+  "h": 682,
+  "alt": "Living room under a timber ceiling, its glass corner open to the deck, the trees and the sea",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "../architects/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../assets/img/projects/papagayo-404/8",

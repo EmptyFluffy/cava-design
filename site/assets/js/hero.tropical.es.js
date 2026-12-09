@@ -478,6 +478,19 @@ window.CAVA_HERO = [
   "href": "../proyectos/kauhane-house/"
  },
  {
+  "src": "../../assets/img/teasers/santa-teresa/2",
+  "v": "4ec15388",
+  "w": 1600,
+  "h": 827,
+  "alt": "Dos pabellones de madera entre árboles de bosque seco en una ladera sobre el Pacífico",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../../es/arquitectos/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../../assets/img/hero/kauhane-house-8-10",
   "v": "405898b2",
   "w": 1600,
@@ -554,6 +567,19 @@ window.CAVA_HERO = [
   "name": "Tree House",
   "place": "Las Ventanas",
   "href": "../proyectos/tree-house/"
+ },
+ {
+  "src": "../../assets/img/teasers/santa-teresa/3",
+  "v": "89b9487b",
+  "w": 1340,
+  "h": 746,
+  "alt": "Pabellones de madera elevados sobre la pendiente, con gradas de piedra y un jardín de agaves al frente",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../../es/arquitectos/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../../assets/img/projects/kauhane-house/9",

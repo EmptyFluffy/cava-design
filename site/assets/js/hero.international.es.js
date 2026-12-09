@@ -502,6 +502,19 @@ window.CAVA_HERO = [
   "href": "../proyectos/rancho-cartagena/"
  },
  {
+  "src": "../../assets/img/teasers/santa-teresa/4",
+  "v": "c881cf8f",
+  "w": 1340,
+  "h": 746,
+  "alt": "Los dos pabellones desde arriba, con la ladera que cae hacia la bahía",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../../es/arquitectos/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../../assets/img/projects/casa-alcaravan/1",
   "v": "4422641d",
   "w": 1536,
@@ -544,6 +557,19 @@ window.CAVA_HERO = [
   "name": "Papagayo 404",
   "place": "Península Papagayo",
   "href": "../proyectos/papagayo-404/"
+ },
+ {
+  "src": "../../assets/img/teasers/santa-teresa/10",
+  "v": "108a2d6e",
+  "w": 1277,
+  "h": 682,
+  "alt": "Estar con repisas de madera junto al deck, una celosía y el pabellón del dormitorio sobre la bahía",
+  "label": "Próximamente",
+  "name": "Proyecto nuevo",
+  "place": "Santa Teresa",
+  "go": "Arquitectos en Santa Teresa",
+  "href": "../../es/arquitectos/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../../assets/img/projects/kauhane-house/23",

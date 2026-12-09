@@ -502,6 +502,19 @@ window.CAVA_HERO = [
   "href": "../projects/lean-and-green/"
  },
  {
+  "src": "../assets/img/teasers/santa-teresa/6",
+  "v": "d8fa8c56",
+  "w": 1340,
+  "h": 746,
+  "alt": "The deck along the living room, a timber screen, and the bedroom pavilion with the sea behind",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "../architects/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../assets/img/projects/tragaluz-retreat/2",
   "v": "d0a89ee2",
   "w": 1600,
@@ -554,6 +567,19 @@ window.CAVA_HERO = [
   "name": "Tragaluz Retreat",
   "place": "Playa Negra",
   "href": "../projects/tragaluz-retreat/"
+ },
+ {
+  "src": "../assets/img/teasers/santa-teresa/8",
+  "v": "64148894",
+  "w": 1277,
+  "h": 682,
+  "alt": "Bedroom in linen and timber, with a sliding timber screen and a glass corner over the bay",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "../architects/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../assets/img/projects/kauhane-house/12",

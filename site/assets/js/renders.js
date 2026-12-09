@@ -498,6 +498,19 @@ window.CAVA_HERO = [
   "href": "projects/kauhane-house/"
  },
  {
+  "src": "assets/img/teasers/santa-teresa/1",
+  "v": "882c58e3",
+  "w": 1600,
+  "h": 883,
+  "alt": "Two timber pavilions on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "architects/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "assets/img/projects/papagayo-404/3",
   "v": "8997d121",
   "w": 1484,
@@ -532,6 +545,19 @@ window.CAVA_HERO = [
   "href": "projects/kauhane-house/"
  },
  {
+  "src": "assets/img/teasers/santa-teresa/9",
+  "v": "3558ff32",
+  "w": 1277,
+  "h": 682,
+  "alt": "Kitchen, dining table and living room open to the deck, with the bedroom pavilion and the bay beyond",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "architects/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "assets/img/projects/papagayo-404/6",
   "v": "c0d1d97b",
   "w": 1484,
@@ -564,6 +590,19 @@ window.CAVA_HERO = [
   "name": "Papagayo 404",
   "place": "Península Papagayo",
   "href": "projects/papagayo-404/"
+ },
+ {
+  "src": "assets/img/teasers/santa-teresa/4",
+  "v": "c881cf8f",
+  "w": 1340,
+  "h": 746,
+  "alt": "The two pavilions from above, the hillside falling to the bay",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "architects/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "assets/img/projects/kauhane-house/9",

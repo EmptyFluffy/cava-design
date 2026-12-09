@@ -502,6 +502,19 @@ window.CAVA_HERO = [
   "href": "../projects/rancho-cartagena/"
  },
  {
+  "src": "../assets/img/teasers/santa-teresa/4",
+  "v": "c881cf8f",
+  "w": 1340,
+  "h": 746,
+  "alt": "The two pavilions from above, the hillside falling to the bay",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "../architects/santa-teresa/",
+  "teaser": true
+ },
+ {
   "src": "../assets/img/projects/casa-alcaravan/1",
   "v": "4422641d",
   "w": 1536,
@@ -544,6 +557,19 @@ window.CAVA_HERO = [
   "name": "Papagayo 404",
   "place": "Península Papagayo",
   "href": "../projects/papagayo-404/"
+ },
+ {
+  "src": "../assets/img/teasers/santa-teresa/10",
+  "v": "108a2d6e",
+  "w": 1277,
+  "h": 682,
+  "alt": "Sitting room with timber shelves beside the deck, a timber screen and the bedroom pavilion above the bay",
+  "label": "Coming soon",
+  "name": "New project",
+  "place": "Santa Teresa",
+  "go": "Architects in Santa Teresa",
+  "href": "../architects/santa-teresa/",
+  "teaser": true
  },
  {
   "src": "../assets/img/projects/kauhane-house/23",
