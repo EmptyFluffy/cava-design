@@ -367,44 +367,44 @@ window.CAVA_RENDERS = [
  {
   "id": "santa-teresa-villas-1",
   "src": "assets/img/projects/santa-teresa-villas/1",
-  "v": "37d98997",
+  "v": "9d20b113",
   "title": "Santa Teresa Villas",
-  "alt": "Two timber pavilions on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces. Santa Teresa Villas, Santa Teresa, Puntarenas"
+  "alt": "Timber villas on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces. Santa Teresa Villas, Santa Teresa, Puntarenas"
  },
  {
   "id": "santa-teresa-villas-2",
   "src": "assets/img/projects/santa-teresa-villas/2",
-  "v": "92a06e09",
+  "v": "9ad2ff14",
   "title": "Santa Teresa Villas",
-  "alt": "Two timber pavilions among dry-forest trees on a hillside above the Pacific. Santa Teresa Villas, Santa Teresa, Puntarenas"
+  "alt": "Timber villas among dry-forest trees on a hillside above the Pacific. Santa Teresa Villas, Santa Teresa, Puntarenas"
  },
  {
   "id": "santa-teresa-villas-3",
   "src": "assets/img/projects/santa-teresa-villas/3",
-  "v": "cd027d12",
+  "v": "76481d7d",
   "title": "Santa Teresa Villas",
-  "alt": "Timber pavilions raised over the slope, with stone steps and a garden of agaves in front. Santa Teresa Villas, Santa Teresa, Puntarenas"
+  "alt": "Timber villas raised over the slope, with stone steps and a garden of agaves in front. Santa Teresa Villas, Santa Teresa, Puntarenas"
  },
  {
   "id": "santa-teresa-villas-4",
   "src": "assets/img/projects/santa-teresa-villas/4",
-  "v": "483d1725",
+  "v": "394e6980",
   "title": "Santa Teresa Villas",
-  "alt": "The two pavilions from above, the hillside falling to the bay. Santa Teresa Villas, Santa Teresa, Puntarenas"
+  "alt": "The villas from above, the hillside falling to the bay. Santa Teresa Villas, Santa Teresa, Puntarenas"
  },
  {
   "id": "santa-teresa-villas-5",
   "src": "assets/img/projects/santa-teresa-villas/5",
-  "v": "e3edf374",
+  "v": "ccc04199",
   "title": "Santa Teresa Villas",
-  "alt": "A timber pavilion with a glass front and a deep roof, over a stair of thick timber treads. Santa Teresa Villas, Santa Teresa, Puntarenas"
+  "alt": "A timber villa with a glass front and a deep roof, over a stair of thick timber treads. Santa Teresa Villas, Santa Teresa, Puntarenas"
  },
  {
   "id": "santa-teresa-villas-6",
   "src": "assets/img/projects/santa-teresa-villas/6",
-  "v": "34aa0cea",
+  "v": "1dcc60bb",
   "title": "Santa Teresa Villas",
-  "alt": "The deck along the living room, a timber screen, and the bedroom pavilion with the sea behind. Santa Teresa Villas, Santa Teresa, Puntarenas"
+  "alt": "The deck along the living room, a timber screen, and a bedroom villa with the sea behind. Santa Teresa Villas, Santa Teresa, Puntarenas"
  },
  {
   "id": "santa-teresa-villas-7",
@@ -423,16 +423,16 @@ window.CAVA_RENDERS = [
  {
   "id": "santa-teresa-villas-9",
   "src": "assets/img/projects/santa-teresa-villas/9",
-  "v": "b117f583",
+  "v": "c06aca2d",
   "title": "Santa Teresa Villas",
-  "alt": "Kitchen, dining table and living room open to the deck, with the bedroom pavilion and the bay beyond. Santa Teresa Villas, Santa Teresa, Puntarenas"
+  "alt": "Kitchen, dining table and living room open to the deck, with a neighbouring villa and the bay beyond. Santa Teresa Villas, Santa Teresa, Puntarenas"
  },
  {
   "id": "santa-teresa-villas-10",
   "src": "assets/img/projects/santa-teresa-villas/10",
-  "v": "d5dccb33",
+  "v": "673a3daf",
   "title": "Santa Teresa Villas",
-  "alt": "Sitting room with timber shelves beside the deck, a timber screen and the bedroom pavilion above the bay. Santa Teresa Villas, Santa Teresa, Puntarenas"
+  "alt": "Sitting room with timber shelves beside the deck, a timber screen and a neighbouring villa above the bay. Santa Teresa Villas, Santa Teresa, Puntarenas"
  },
  {
   "id": "tree-house-1",
@@ -557,10 +557,10 @@ window.CAVA_RENDERS = [
 window.CAVA_HERO = [
  {
   "src": "assets/img/projects/santa-teresa-villas/1",
-  "v": "37d98997",
+  "v": "9d20b113",
   "w": 1600,
   "h": 883,
-  "alt": "Two timber pavilions on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "alt": "Timber villas on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces. Santa Teresa Villas, Santa Teresa, Puntarenas",
   "name": "Santa Teresa Villas",
   "place": "Santa Teresa",
   "href": "projects/santa-teresa-villas/"
@@ -651,10 +651,10 @@ window.CAVA_HERO = [
  },
  {
   "src": "assets/img/projects/santa-teresa-villas/9",
-  "v": "b117f583",
+  "v": "c06aca2d",
   "w": 1277,
   "h": 682,
-  "alt": "Kitchen, dining table and living room open to the deck, with the bedroom pavilion and the bay beyond. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "alt": "Kitchen, dining table and living room open to the deck, with a neighbouring villa and the bay beyond. Santa Teresa Villas, Santa Teresa, Puntarenas",
   "name": "Santa Teresa Villas",
   "place": "Santa Teresa",
   "href": "projects/santa-teresa-villas/"
@@ -695,10 +695,10 @@ window.CAVA_HERO = [
  },
  {
   "src": "assets/img/projects/santa-teresa-villas/4",
-  "v": "483d1725",
+  "v": "394e6980",
   "w": 1340,
   "h": 746,
-  "alt": "The two pavilions from above, the hillside falling to the bay. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "alt": "The villas from above, the hillside falling to the bay. Santa Teresa Villas, Santa Teresa, Puntarenas",
   "name": "Santa Teresa Villas",
   "place": "Santa Teresa",
   "href": "projects/santa-teresa-villas/"

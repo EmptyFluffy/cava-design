@@ -619,29 +619,29 @@
       "slug": "santa-teresa-villas",
       "name": "Santa Teresa Villas",
       "text": {
-        "en": [
-          "Santa Teresa Villas are two timber pavilions, of about 150 m² together, on a hillside in Santa Teresa, on the southern Nicoya Peninsula. The project is ongoing.",
-          {
-            "note": "The images",
-            "p": "In the images the pavilions stand on black steel frames above the slope, with glass fronts, timber screens and deep roofs. A timber stair steps down through the garden to a boardwalk and stone terraces, and the living room and the bedroom both open onto the trees and the bay."
-          },
-          {
-            "note": "Credits",
-            "p": "Carlos Vinocour designed it. The figures are approximate while the design goes on."
-          }
-        ],
-        "es": [
-          "Santa Teresa Villas son dos pabellones de madera, de unos 150 m² entre los dos, en una ladera de Santa Teresa, al sur de la península de Nicoya. El proyecto está en proceso.",
-          {
-            "note": "Las imágenes",
-            "p": "En las imágenes los pabellones se apoyan en marcos de acero negro sobre la pendiente, con fachadas de vidrio, celosías de madera y techos profundos. Una escalera de madera baja por el jardín hasta un deck y unas terrazas de piedra, y la sala y el dormitorio se abren a los árboles y a la bahía."
-          },
-          {
-            "note": "Créditos",
-            "p": "Lo diseñó Carlos Vinocour. Las cifras son aproximadas mientras avanza el diseño."
-          }
-        ]
-      },
+      "en": [
+        "Santa Teresa Villas are three villas on a hillside in Santa Teresa, among dry-forest trees, with the bay below. The project is ongoing.",
+        {
+          "note": "The idea",
+          "p": "We wanted the villas to touch the ground lightly. Each one stands on a slim steel frame that meets the slope at only a few points, so the land and the trees stay where they were and the forest keeps growing underneath and around them. Inside it is warm timber, glass from floor to ceiling and slatted screens that soften the afternoon sun. The deep roofs shade the terraces, which end up being the biggest room of each villa."
+        },
+        {
+          "note": "Arriving",
+          "p": "You come down a timber stair that follows the hillside, between rocks and native plants, and the view opens a little more at every landing."
+        }
+      ],
+      "es": [
+        "Santa Teresa Villas son tres villas en una ladera de Santa Teresa, entre árboles de bosque seco y con la bahía abajo. El proyecto está en proceso.",
+        {
+          "note": "La idea",
+          "p": "Quisimos que las villas tocaran el suelo con suavidad. Cada una se levanta sobre un marco de acero delgado que se apoya en la pendiente en pocos puntos, así la tierra y los árboles se quedan donde estaban y el bosque sigue creciendo debajo y alrededor. Por dentro todo es madera tibia, vidrio de piso a techo y celosías que suavizan el sol de la tarde. Los techos profundos dan sombra a las terrazas, que terminan siendo la sala más grande de cada villa."
+        },
+        {
+          "note": "La llegada",
+          "p": "Se llega bajando por una escalera de madera que sigue la ladera, entre piedras y plantas de la zona, y en cada descanso la vista se abre un poco más."
+        }
+      ]
+    },
       "folder": "Santa Teresa Villas",
       "type": "Villas",
       "type_es": "Villas",
@@ -669,33 +669,33 @@
       "images": [
         {
           "file": "villas-01.png",
-          "alt": "Two timber pavilions on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces",
-          "alt_es": "Dos pabellones de madera sobre marcos de acero negro en una ladera arbolada, con una escalera que baja a un deck y a terrazas de piedra"
+          "alt": "Timber villas on black steel frames on a wooded hillside, with a stair that steps down to a boardwalk and stone terraces",
+          "alt_es": "Villas de madera sobre marcos de acero negro en una ladera arbolada, con una escalera que baja a un deck y a terrazas de piedra"
         },
         {
           "file": "villas-02.png",
-          "alt": "Two timber pavilions among dry-forest trees on a hillside above the Pacific",
-          "alt_es": "Dos pabellones de madera entre árboles de bosque seco en una ladera sobre el Pacífico"
+          "alt": "Timber villas among dry-forest trees on a hillside above the Pacific",
+          "alt_es": "Villas de madera entre árboles de bosque seco en una ladera sobre el Pacífico"
         },
         {
           "file": "villas-03.png",
-          "alt": "Timber pavilions raised over the slope, with stone steps and a garden of agaves in front",
-          "alt_es": "Pabellones de madera elevados sobre la pendiente, con gradas de piedra y un jardín de agaves al frente"
+          "alt": "Timber villas raised over the slope, with stone steps and a garden of agaves in front",
+          "alt_es": "Villas de madera elevadas sobre la pendiente, con gradas de piedra y un jardín de agaves al frente"
         },
         {
           "file": "villas-04.png",
-          "alt": "The two pavilions from above, the hillside falling to the bay",
-          "alt_es": "Los dos pabellones desde arriba, con la ladera que cae hacia la bahía"
+          "alt": "The villas from above, the hillside falling to the bay",
+          "alt_es": "Las villas desde arriba, con la ladera que cae hacia la bahía"
         },
         {
           "file": "villas-05.png",
-          "alt": "A timber pavilion with a glass front and a deep roof, over a stair of thick timber treads",
-          "alt_es": "Un pabellón de madera con fachada de vidrio y techo profundo, sobre una escalera de peldaños gruesos de madera"
+          "alt": "A timber villa with a glass front and a deep roof, over a stair of thick timber treads",
+          "alt_es": "Una villa de madera con fachada de vidrio y techo profundo, sobre una escalera de peldaños gruesos de madera"
         },
         {
           "file": "villas-06.png",
-          "alt": "The deck along the living room, a timber screen, and the bedroom pavilion with the sea behind",
-          "alt_es": "El deck a lo largo de la sala, una celosía de madera y el pabellón del dormitorio con el mar detrás"
+          "alt": "The deck along the living room, a timber screen, and a bedroom villa with the sea behind",
+          "alt_es": "El deck a lo largo de la sala, una celosía de madera y una villa de dormitorio con el mar detrás"
         },
         {
           "file": "villas-07.png",
@@ -709,13 +709,13 @@
         },
         {
           "file": "villas-09.png",
-          "alt": "Kitchen, dining table and living room open to the deck, with the bedroom pavilion and the bay beyond",
-          "alt_es": "Cocina, comedor y sala abiertos al deck, con el pabellón del dormitorio y la bahía al fondo"
+          "alt": "Kitchen, dining table and living room open to the deck, with a neighbouring villa and the bay beyond",
+          "alt_es": "Cocina, comedor y sala abiertos al deck, con otra villa y la bahía al fondo"
         },
         {
           "file": "villas-10.png",
-          "alt": "Sitting room with timber shelves beside the deck, a timber screen and the bedroom pavilion above the bay",
-          "alt_es": "Estar con repisas de madera junto al deck, una celosía y el pabellón del dormitorio sobre la bahía"
+          "alt": "Sitting room with timber shelves beside the deck, a timber screen and a neighbouring villa above the bay",
+          "alt_es": "Estar con repisas de madera junto al deck, una celosía y otra villa sobre la bahía"
         }
       ]
     },
