@@ -4,6 +4,7 @@
     "santa-teresa-villas/1",
     "kauhane-house/1",
     "papagayo-404/1",
+    "negra-mixed-use/1",
     "rancho-cartagena/1",
     "kauhane-house/6",
     "papagayo-404/3",
@@ -15,6 +16,7 @@
     "papagayo-404/7",
     "santa-teresa-villas/4",
     "kauhane-house/9",
+    "negra-mixed-use/4",
     "papagayo-404/8"
   ],
   "projects": [
@@ -528,7 +530,7 @@
     {
       "slug": "negra-mixed-use",
       "name": "Negra Mixed Use",
-      "text": {"en": ["Negra Mixed Use is a building of two floors and about 300 m² for Playa Negra, Guanacaste, with more than one use. For now it is a schematic design.", {"note": "The image", "p": "There is one image of it so far. The ground floor is glass and opens to the street. The upper floor sits behind timber panels, and one deep roof, with timber underneath, covers both."}, {"note": "Credits", "p": "Carlos Vinocour and Melissa Araya designed it."}], "es": ["Negra Mixed Use es un edificio de dos pisos y unos 300 m² para Playa Negra, Guanacaste, con más de un uso. Por ahora es un diseño esquemático.", {"note": "La imagen", "p": "Hasta ahora hay una sola imagen. La planta baja es de vidrio y se abre a la calle. El segundo piso queda detrás de paneles de madera, y un solo techo profundo, con madera por debajo, cubre los dos."}, {"note": "Créditos", "p": "Lo diseñaron Carlos Vinocour y Melissa Araya."}]},
+      "text": {"en": ["Negra Mixed Use is a building of two floors and about 700 m² for Playa Negra, Guanacaste, with more than one use. For now it is a schematic design.", {"note": "The images", "p": "The ground floor is glass and opens to the street, with shops behind it and steps, gardens and boulders at the entrance. The upper floor sits behind timber panels, with terraces between them and a concrete wall at each end, and one deep roof, with timber underneath, floats over both on a band of high glass."}, {"note": "Credits", "p": "Carlos Vinocour and Melissa Araya designed it."}], "es": ["Negra Mixed Use es un edificio de dos pisos y unos 700 m² para Playa Negra, Guanacaste, con más de un uso. Por ahora es un diseño esquemático.", {"note": "Las imágenes", "p": "La planta baja es de vidrio y se abre a la calle, con locales detrás y gradas, jardines y piedras en la entrada. El segundo piso queda detrás de paneles de madera, con terrazas entre ellos y un muro de concreto en cada extremo, y un solo techo profundo, con madera por debajo, flota sobre los dos en una franja de vidrio alto."}, {"note": "Créditos", "p": "Lo diseñaron Carlos Vinocour y Melissa Araya."}]},
       "folder": "Negra Mixed Use",
       "type": "Mixed use",
       "type_es": "Uso mixto",
@@ -544,14 +546,15 @@
       "status_es": "En proceso",
       "year": 2022,
       "siteArea": null,
-      "builtArea": 300,
+      "builtArea": 700,
+      "xmp": true,
       "team": {"architecture": ["Carlos Vinocour", "Melissa Araya"]},
       "images": [
-        {
-          "file": "Negra Mixed Use.png",
-          "alt": "Two-storey timber and glass building with lit interiors at dusk",
-          "alt_es": "Edificio de dos pisos en madera y vidrio con los interiores encendidos al atardecer"
-        }
+        {"file": "negra-01.png", "alt": "Two-storey mixed-use building with a glass ground floor of shops, timber panels and glass above, and a deep roof with timber underneath, at dusk", "alt_es": "Edificio de uso mixto de dos pisos con locales en una planta baja de vidrio, paneles de madera y vidrio arriba, y un techo profundo con madera por debajo, al atardecer"},
+        {"file": "negra-02.png", "alt": "The building from the corner, its concrete end wall and the timber panels of the upper floor under the deep roof", "alt_es": "El edificio desde la esquina, con su muro de concreto y los paneles de madera del segundo piso bajo el techo profundo"},
+        {"file": "negra-03.png", "alt": "The shop fronts along the street, with steps, gardens and boulders at the entrance", "alt_es": "Los frentes de los locales sobre la calle, con gradas, jardines y piedras en la entrada"},
+        {"file": "negra-04.png", "alt": "The street front: shops behind glass below, terraces between timber panels above", "alt_es": "El frente a la calle: locales tras el vidrio abajo y terrazas entre paneles de madera arriba"},
+        {"file": "negra-05.png", "alt": "The building from down the street, its roof floating over a band of high glass", "alt_es": "El edificio desde la calle, con el techo flotando sobre una franja de vidrio alto"}
       ]
     },
     {

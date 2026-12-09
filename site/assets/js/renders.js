@@ -325,9 +325,37 @@ window.CAVA_RENDERS = [
  {
   "id": "negra-mixed-use-1",
   "src": "assets/img/projects/negra-mixed-use/1",
-  "v": "beb76a2a",
+  "v": "834b8997",
   "title": "Negra Mixed Use",
-  "alt": "Two-storey timber and glass building with lit interiors at dusk. Negra Mixed Use, Playa Negra, Guanacaste"
+  "alt": "Two-storey mixed-use building with a glass ground floor of shops, timber panels and glass above, and a deep roof with timber underneath, at dusk. Negra Mixed Use, Playa Negra, Guanacaste"
+ },
+ {
+  "id": "negra-mixed-use-2",
+  "src": "assets/img/projects/negra-mixed-use/2",
+  "v": "a759552f",
+  "title": "Negra Mixed Use",
+  "alt": "The building from the corner, its concrete end wall and the timber panels of the upper floor under the deep roof. Negra Mixed Use, Playa Negra, Guanacaste"
+ },
+ {
+  "id": "negra-mixed-use-3",
+  "src": "assets/img/projects/negra-mixed-use/3",
+  "v": "af7edd79",
+  "title": "Negra Mixed Use",
+  "alt": "The shop fronts along the street, with steps, gardens and boulders at the entrance. Negra Mixed Use, Playa Negra, Guanacaste"
+ },
+ {
+  "id": "negra-mixed-use-4",
+  "src": "assets/img/projects/negra-mixed-use/4",
+  "v": "9c67af2f",
+  "title": "Negra Mixed Use",
+  "alt": "The street front: shops behind glass below, terraces between timber panels above. Negra Mixed Use, Playa Negra, Guanacaste"
+ },
+ {
+  "id": "negra-mixed-use-5",
+  "src": "assets/img/projects/negra-mixed-use/5",
+  "v": "a0535d32",
+  "title": "Negra Mixed Use",
+  "alt": "The building from down the street, its roof floating over a band of high glass. Negra Mixed Use, Playa Negra, Guanacaste"
  },
  {
   "id": "s3-houses-1",
@@ -558,6 +586,16 @@ window.CAVA_HERO = [
   "href": "projects/papagayo-404/"
  },
  {
+  "src": "assets/img/projects/negra-mixed-use/1",
+  "v": "834b8997",
+  "w": 1600,
+  "h": 900,
+  "alt": "Two-storey mixed-use building with a glass ground floor of shops, timber panels and glass above, and a deep roof with timber underneath, at dusk. Negra Mixed Use, Playa Negra, Guanacaste",
+  "name": "Negra Mixed Use",
+  "place": "Playa Negra",
+  "href": "projects/negra-mixed-use/"
+ },
+ {
   "src": "assets/img/projects/rancho-cartagena/1",
   "v": "49e63442",
   "w": 1600,
@@ -674,6 +712,16 @@ window.CAVA_HERO = [
   "name": "Kauhane House",
   "place": "Playa Grande",
   "href": "projects/kauhane-house/"
+ },
+ {
+  "src": "assets/img/projects/negra-mixed-use/4",
+  "v": "9c67af2f",
+  "w": 1600,
+  "h": 860,
+  "alt": "The street front: shops behind glass below, terraces between timber panels above. Negra Mixed Use, Playa Negra, Guanacaste",
+  "name": "Negra Mixed Use",
+  "place": "Playa Negra",
+  "href": "projects/negra-mixed-use/"
  },
  {
   "src": "assets/img/projects/papagayo-404/8",

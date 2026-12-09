@@ -283,10 +283,6 @@
   1600,
   719
  ],
- "negra-mixed-use/1": [
-  1600,
-  900
- ],
  "s3-houses/1": [
   1536,
   1024
@@ -562,5 +558,25 @@
  "santa-teresa-villas/10": [
   1277,
   682
+ ],
+ "negra-mixed-use/1": [
+  1600,
+  900
+ ],
+ "negra-mixed-use/2": [
+  1600,
+  860
+ ],
+ "negra-mixed-use/3": [
+  1600,
+  860
+ ],
+ "negra-mixed-use/4": [
+  1600,
+  860
+ ],
+ "negra-mixed-use/5": [
+  1600,
+  860
  ]
 }

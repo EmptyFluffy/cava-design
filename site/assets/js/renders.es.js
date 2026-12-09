@@ -325,9 +325,37 @@ window.CAVA_RENDERS = [
  {
   "id": "negra-mixed-use-1",
   "src": "../assets/img/projects/negra-mixed-use/1",
-  "v": "beb76a2a",
+  "v": "834b8997",
   "title": "Negra Mixed Use",
-  "alt": "Edificio de dos pisos en madera y vidrio con los interiores encendidos al atardecer. Negra Mixed Use, Playa Negra, Guanacaste"
+  "alt": "Edificio de uso mixto de dos pisos con locales en una planta baja de vidrio, paneles de madera y vidrio arriba, y un techo profundo con madera por debajo, al atardecer. Negra Mixed Use, Playa Negra, Guanacaste"
+ },
+ {
+  "id": "negra-mixed-use-2",
+  "src": "../assets/img/projects/negra-mixed-use/2",
+  "v": "a759552f",
+  "title": "Negra Mixed Use",
+  "alt": "El edificio desde la esquina, con su muro de concreto y los paneles de madera del segundo piso bajo el techo profundo. Negra Mixed Use, Playa Negra, Guanacaste"
+ },
+ {
+  "id": "negra-mixed-use-3",
+  "src": "../assets/img/projects/negra-mixed-use/3",
+  "v": "af7edd79",
+  "title": "Negra Mixed Use",
+  "alt": "Los frentes de los locales sobre la calle, con gradas, jardines y piedras en la entrada. Negra Mixed Use, Playa Negra, Guanacaste"
+ },
+ {
+  "id": "negra-mixed-use-4",
+  "src": "../assets/img/projects/negra-mixed-use/4",
+  "v": "9c67af2f",
+  "title": "Negra Mixed Use",
+  "alt": "El frente a la calle: locales tras el vidrio abajo y terrazas entre paneles de madera arriba. Negra Mixed Use, Playa Negra, Guanacaste"
+ },
+ {
+  "id": "negra-mixed-use-5",
+  "src": "../assets/img/projects/negra-mixed-use/5",
+  "v": "a0535d32",
+  "title": "Negra Mixed Use",
+  "alt": "El edificio desde la calle, con el techo flotando sobre una franja de vidrio alto. Negra Mixed Use, Playa Negra, Guanacaste"
  },
  {
   "id": "s3-houses-1",
@@ -558,6 +586,16 @@ window.CAVA_HERO = [
   "href": "proyectos/papagayo-404/"
  },
  {
+  "src": "../assets/img/projects/negra-mixed-use/1",
+  "v": "834b8997",
+  "w": 1600,
+  "h": 900,
+  "alt": "Edificio de uso mixto de dos pisos con locales en una planta baja de vidrio, paneles de madera y vidrio arriba, y un techo profundo con madera por debajo, al atardecer. Negra Mixed Use, Playa Negra, Guanacaste",
+  "name": "Negra Mixed Use",
+  "place": "Playa Negra",
+  "href": "proyectos/negra-mixed-use/"
+ },
+ {
   "src": "../assets/img/projects/rancho-cartagena/1",
   "v": "49e63442",
   "w": 1600,
@@ -674,6 +712,16 @@ window.CAVA_HERO = [
   "name": "Kauhane House",
   "place": "Playa Grande",
   "href": "proyectos/kauhane-house/"
+ },
+ {
+  "src": "../assets/img/projects/negra-mixed-use/4",
+  "v": "9c67af2f",
+  "w": 1600,
+  "h": 860,
+  "alt": "El frente a la calle: locales tras el vidrio abajo y terrazas entre paneles de madera arriba. Negra Mixed Use, Playa Negra, Guanacaste",
+  "name": "Negra Mixed Use",
+  "place": "Playa Negra",
+  "href": "proyectos/negra-mixed-use/"
  },
  {
   "src": "../assets/img/projects/papagayo-404/8",
