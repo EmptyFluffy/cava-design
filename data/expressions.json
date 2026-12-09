@@ -32,6 +32,7 @@
       },
       "hero": [
         "papagayo-404/1",
+        "santa-teresa-villas/10",
         "kauhane-house/1",
         "papagayo-404/3",
         "santa-teresa-villas/5",
@@ -257,6 +258,7 @@
           ]
         },
         "s3-houses/1",
+        "santa-teresa-villas/10",
         "casa-alcaravan/2",
         {
           "mix": [
@@ -463,6 +465,7 @@
       "hero": [
         "tragaluz-retreat/1",
         "papagayo-404/2",
+        "santa-teresa-villas/10",
         {
           "mix": [
             "dawn-patrol-bakery/2",
@@ -671,6 +674,7 @@
       },
       "hero": [
         "kauhane-house/20",
+        "santa-teresa-villas/10",
         "papagayo-404/4",
         {
           "mix": [
@@ -697,7 +701,6 @@
           ]
         },
         "papagayo-404/1",
-        "santa-teresa-villas/10",
         "kauhane-house/23"
       ],
       "lead": {
