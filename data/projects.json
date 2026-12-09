@@ -1,11 +1,11 @@
 {
   "_note": "grade: true runs the studio grade (scripts/grade.py: less golden-hour colour, deeper shadows, softer edges, fine grain) on the photos at export; the sources stay untouched. Source of truth for /projects/. Fill a fact by replacing its null; null renders as 'To be confirmed'. Areas (siteArea, builtArea) are numbers in m²; the pages add square feet. Folder = the project's folder in the renders source (Desktop/CAVA). Image order: the first image is the cover. coords = [lng, lat]; pin = exact | approximate | placeholder (placeholder pins are invented spots in Guanacaste until the real site is known; the page says so). hero = the home page slides, in order. Spanish: type_es, alt_es on each image, and <field>_es for any sheet field whose Spanish differs (location_es).",
   "hero": [
+    "santa-teresa-villas/1",
     "kauhane-house/1",
     "papagayo-404/1",
     "rancho-cartagena/1",
     "kauhane-house/6",
-    "santa-teresa-villas/1",
     "papagayo-404/3",
     {"mix": ["kauhane-house/3", "kauhane-house/4"], "fy": [0.5, 0.5]},
     "kauhane-house/13",
@@ -624,7 +624,7 @@
           },
           {
             "note": "Credits",
-            "p": "Studio CAVA designed it. The figures are approximate while the design goes on."
+            "p": "Carlos Vinocour designed it. The figures are approximate while the design goes on."
           }
         ],
         "es": [
@@ -635,7 +635,7 @@
           },
           {
             "note": "Créditos",
-            "p": "Lo diseñó Studio CAVA. Las cifras son aproximadas mientras avanza el diseño."
+            "p": "Lo diseñó Carlos Vinocour. Las cifras son aproximadas mientras avanza el diseño."
           }
         ]
       },
@@ -660,7 +660,7 @@
       "xmp": true,
       "team": {
         "architecture": [
-          "Studio CAVA"
+          "Carlos Vinocour"
         ]
       },
       "images": [

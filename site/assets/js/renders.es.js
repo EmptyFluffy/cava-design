@@ -528,6 +528,16 @@ window.CAVA_RENDERS = [
 ];
 window.CAVA_HERO = [
  {
+  "src": "../assets/img/projects/santa-teresa-villas/1",
+  "v": "37d98997",
+  "w": 1600,
+  "h": 883,
+  "alt": "Dos pabellones de madera sobre marcos de acero negro en una ladera arbolada, con una escalera que baja a un deck y a terrazas de piedra. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "name": "Santa Teresa Villas",
+  "place": "Santa Teresa",
+  "href": "proyectos/santa-teresa-villas/"
+ },
+ {
   "src": "../assets/img/projects/kauhane-house/1",
   "v": "a2d15289",
   "w": 1600,
@@ -566,16 +576,6 @@ window.CAVA_HERO = [
   "name": "Kauhane House",
   "place": "Playa Grande",
   "href": "proyectos/kauhane-house/"
- },
- {
-  "src": "../assets/img/projects/santa-teresa-villas/1",
-  "v": "37d98997",
-  "w": 1600,
-  "h": 883,
-  "alt": "Dos pabellones de madera sobre marcos de acero negro en una ladera arbolada, con una escalera que baja a un deck y a terrazas de piedra. Santa Teresa Villas, Santa Teresa, Puntarenas",
-  "name": "Santa Teresa Villas",
-  "place": "Santa Teresa",
-  "href": "proyectos/santa-teresa-villas/"
  },
  {
   "src": "../assets/img/projects/papagayo-404/3",
