@@ -722,7 +722,7 @@
     {
       "slug": "tree-house",
       "name": "Tree House",
-      "text": {"en": ["Tree House is a cabin of 75 m² for a lot of 210 m² in Las Ventanas, Playa Grande, Guanacaste. It is still being designed.", {"note": "The image", "p": "In the image the cabin is timber and reaches out over a hillside covered in forest, held up by a few slender supports. The side that faces the view is glass, and the roof is flat, with timber underneath."}, {"note": "Credits", "p": "Carlos Vinocour and Melissa Araya designed it. The image is by Emanuel Baizán."}], "es": ["Tree House es una cabina de 75 m² para un lote de 210 m² en Las Ventanas, Playa Grande, Guanacaste. Todavía está en diseño.", {"note": "La imagen", "p": "En la imagen la cabina es de madera y se asoma sobre una ladera cubierta de bosque, sostenida por unos pocos apoyos delgados. El lado que da a la vista es de vidrio, y el techo es plano, con madera por debajo."}, {"note": "Créditos", "p": "La diseñaron Carlos Vinocour y Melissa Araya. La imagen es de Emanuel Baizán."}]},
+      "text": {"en": ["Tree House is a cabin of 75 m² for a lot of 210 m² in Las Ventanas, Playa Grande, Guanacaste. It is still being designed.", {"note": "The images", "p": "The cabin reaches out over a hillside covered in forest on a steel frame with a few slanted struts, and touches the slope in only two places. One wall is board-formed concrete with a timber screen beside it. The side that faces the view is glass from floor to ceiling, so the bedroom opens onto the deck, and the flat roof, with timber underneath, shades both."}, {"note": "Credits", "p": "Carlos Vinocour and Melissa Araya designed it."}], "es": ["Tree House es una cabina de 75 m² para un lote de 210 m² en Las Ventanas, Playa Grande, Guanacaste. Todavía está en diseño.", {"note": "Las imágenes", "p": "La cabina se asoma sobre una ladera cubierta de bosque en un marco de acero con unos pocos puntales inclinados, y toca la pendiente solo en dos puntos. Un muro es de concreto con la textura de la formaleta, con una celosía de madera al lado. El lado que da a la vista es de vidrio de piso a techo, así el dormitorio se abre al deck, y el techo plano, con madera por debajo, da sombra a los dos."}, {"note": "Créditos", "p": "La diseñaron Carlos Vinocour y Melissa Araya."}]},
       "folder": "Tree House",
       "type": "Tree house",
       "type_es": "Casa del árbol",
@@ -739,13 +739,14 @@
       "year": 2024,
       "siteArea": 210,
       "builtArea": 75,
-      "team": {"architecture": ["Carlos Vinocour", "Melissa Araya"], "visualization": ["Emanuel Baizán"]},
+      "xmp": true,
+      "team": {"architecture": ["Carlos Vinocour", "Melissa Araya"]},
       "images": [
-        {
-          "file": "Tree House.png",
-          "alt": "Timber cabin cantilevered over a forested hillside at sunset",
-          "alt_es": "Cabaña de madera en voladizo sobre una ladera boscosa al atardecer"
-        }
+        {"file": "tree-house-01.png", "alt": "Cabin on a steel frame cantilevered over a forested hillside at sunset, its bedroom open to a deck", "alt_es": "Cabina sobre un marco de acero en voladizo sobre una ladera boscosa al atardecer, con el dormitorio abierto a un deck"},
+        {"file": "tree-house-02.png", "alt": "The cabin from below, its steel struts on two concrete footings in the slope", "alt_es": "La cabina desde abajo, con sus puntales de acero sobre dos dados de concreto en la pendiente"},
+        {"file": "tree-house-03.png", "alt": "The deck and the glass bedroom under a flat roof with timber underneath", "alt_es": "El deck y el dormitorio de vidrio bajo un techo plano con madera por debajo"},
+        {"file": "tree-house-04.png", "alt": "The bedroom, its glass corner open to the deck and the hills", "alt_es": "El dormitorio, con su esquina de vidrio abierta al deck y a las colinas"},
+        {"file": "tree-house-05.png", "alt": "The cabin among the trees, with the valley behind at dusk", "alt_es": "La cabina entre los árboles, con el valle detrás al atardecer"}
       ]
     },
     {

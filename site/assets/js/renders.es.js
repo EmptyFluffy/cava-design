@@ -437,9 +437,37 @@ window.CAVA_RENDERS = [
  {
   "id": "tree-house-1",
   "src": "../assets/img/projects/tree-house/1",
-  "v": "eac7e679",
+  "v": "4cb54883",
   "title": "Tree House",
-  "alt": "Cabaña de madera en voladizo sobre una ladera boscosa al atardecer. Tree House, Las Ventanas, Playa Grande, Guanacaste"
+  "alt": "Cabina sobre un marco de acero en voladizo sobre una ladera boscosa al atardecer, con el dormitorio abierto a un deck. Tree House, Las Ventanas, Playa Grande, Guanacaste"
+ },
+ {
+  "id": "tree-house-2",
+  "src": "../assets/img/projects/tree-house/2",
+  "v": "98b3da20",
+  "title": "Tree House",
+  "alt": "La cabina desde abajo, con sus puntales de acero sobre dos dados de concreto en la pendiente. Tree House, Las Ventanas, Playa Grande, Guanacaste"
+ },
+ {
+  "id": "tree-house-3",
+  "src": "../assets/img/projects/tree-house/3",
+  "v": "26cd2818",
+  "title": "Tree House",
+  "alt": "El deck y el dormitorio de vidrio bajo un techo plano con madera por debajo. Tree House, Las Ventanas, Playa Grande, Guanacaste"
+ },
+ {
+  "id": "tree-house-4",
+  "src": "../assets/img/projects/tree-house/4",
+  "v": "8c1494e6",
+  "title": "Tree House",
+  "alt": "El dormitorio, con su esquina de vidrio abierta al deck y a las colinas. Tree House, Las Ventanas, Playa Grande, Guanacaste"
+ },
+ {
+  "id": "tree-house-5",
+  "src": "../assets/img/projects/tree-house/5",
+  "v": "4acea5e2",
+  "title": "Tree House",
+  "alt": "La cabina entre los árboles, con el valle detrás al atardecer. Tree House, Las Ventanas, Playa Grande, Guanacaste"
  },
  {
   "id": "green-city-amacor-1",
