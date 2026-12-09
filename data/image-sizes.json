@@ -1,28 +1,4 @@
 {
- "rancho-cartagena/1": [
-  1600,
-  900
- ],
- "rancho-cartagena/2": [
-  1600,
-  900
- ],
- "rancho-cartagena/3": [
-  1600,
-  793
- ],
- "rancho-cartagena/4": [
-  1600,
-  1409
- ],
- "rancho-cartagena/4-en": [
-  1600,
-  1124
- ],
- "rancho-cartagena/4-es": [
-  1600,
-  1124
- ],
  "papagayo-404/1": [
   1484,
   1060
@@ -594,5 +570,37 @@
  "tree-house/5": [
   1277,
   683
+ ],
+ "rancho-cartagena/1": [
+  1600,
+  900
+ ],
+ "rancho-cartagena/2": [
+  1600,
+  900
+ ],
+ "rancho-cartagena/3": [
+  1600,
+  793
+ ],
+ "rancho-cartagena/4": [
+  1600,
+  900
+ ],
+ "rancho-cartagena/5": [
+  1600,
+  900
+ ],
+ "rancho-cartagena/6": [
+  1600,
+  1409
+ ],
+ "rancho-cartagena/6-en": [
+  1600,
+  1124
+ ],
+ "rancho-cartagena/6-es": [
+  1600,
+  1124
  ]
 }

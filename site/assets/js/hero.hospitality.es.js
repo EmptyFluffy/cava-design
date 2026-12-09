@@ -3,23 +3,37 @@ window.CAVA_RENDERS = [
  {
   "id": "rancho-cartagena-1",
   "src": "../../assets/img/projects/rancho-cartagena/1",
-  "v": "49e63442",
+  "v": "d0abd9bb",
   "title": "Rancho Cartagena",
-  "alt": "Casa de un piso con piscina bajo un techo plano y profundo, con vista a una bahía. Rancho Cartagena, Guanacaste"
+  "alt": "Casa de un piso bajo techos planos y profundos forrados en madera, con vidrio de piso a techo, una piscina infinita sobre una base de concreto y bosque seco alrededor. Rancho Cartagena, Guanacaste"
  },
  {
   "id": "rancho-cartagena-2",
   "src": "../../assets/img/projects/rancho-cartagena/2",
-  "v": "6c1dab1b",
+  "v": "b1c18135",
   "title": "Rancho Cartagena",
   "alt": "Casa de dos pisos con piscina infinita sobre una base de concreto, encima del bosque seco. Rancho Cartagena, Guanacaste"
  },
  {
   "id": "rancho-cartagena-3",
   "src": "../../assets/img/projects/rancho-cartagena/3",
-  "v": "c4fa6d01",
+  "v": "d29f7c1f",
   "title": "Rancho Cartagena",
   "alt": "Cocina abierta y sala frente a un valle verde, detrás de ventanales de piso a techo. Rancho Cartagena, Guanacaste"
+ },
+ {
+  "id": "rancho-cartagena-4",
+  "src": "../../assets/img/projects/rancho-cartagena/4",
+  "v": "e7a9c0ae",
+  "title": "Rancho Cartagena",
+  "alt": "Dormitorio con cielo y cama de madera, abierto con vidrio corredizo a un deck con tumbonas y los cerros al atardecer. Rancho Cartagena, Guanacaste"
+ },
+ {
+  "id": "rancho-cartagena-5",
+  "src": "../../assets/img/projects/rancho-cartagena/5",
+  "v": "700ba3a6",
+  "title": "Rancho Cartagena",
+  "alt": "Baño con una tina de piedra frente a un ventanal a un jardín entre muros, una ducha abierta y un mueble de madera con dos lavamanos. Rancho Cartagena, Guanacaste"
  },
  {
   "id": "papagayo-404-1",
@@ -602,6 +616,16 @@ window.CAVA_HERO = [
   "name": "Papagayo 404",
   "place": "Península Papagayo",
   "href": "../proyectos/papagayo-404/"
+ },
+ {
+  "src": "../../assets/img/projects/santa-teresa-villas/10",
+  "v": "673a3daf",
+  "w": 1277,
+  "h": 682,
+  "alt": "Estar con repisas de madera junto al deck, una celosía y otra villa sobre la bahía. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "name": "Santa Teresa Villas",
+  "place": "Santa Teresa",
+  "href": "../proyectos/santa-teresa-villas/"
  },
  {
   "src": "../../assets/img/hero/dawn-patrol-bakery-2-3",

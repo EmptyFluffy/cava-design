@@ -3,23 +3,37 @@ window.CAVA_RENDERS = [
  {
   "id": "rancho-cartagena-1",
   "src": "../assets/img/projects/rancho-cartagena/1",
-  "v": "49e63442",
+  "v": "d0abd9bb",
   "title": "Rancho Cartagena",
-  "alt": "Single-storey pool house under a deep flat roof, looking over a bay. Rancho Cartagena, Guanacaste"
+  "alt": "Single-storey house under deep flat roofs lined in timber, with full-height glass, an infinity pool on a concrete plinth and dry forest around it. Rancho Cartagena, Guanacaste"
  },
  {
   "id": "rancho-cartagena-2",
   "src": "../assets/img/projects/rancho-cartagena/2",
-  "v": "6c1dab1b",
+  "v": "b1c18135",
   "title": "Rancho Cartagena",
   "alt": "Two-storey house with an infinity pool on a concrete plinth above dry forest. Rancho Cartagena, Guanacaste"
  },
  {
   "id": "rancho-cartagena-3",
   "src": "../assets/img/projects/rancho-cartagena/3",
-  "v": "c4fa6d01",
+  "v": "d29f7c1f",
   "title": "Rancho Cartagena",
   "alt": "Open kitchen and living room facing a green valley through full-height glass. Rancho Cartagena, Guanacaste"
+ },
+ {
+  "id": "rancho-cartagena-4",
+  "src": "../assets/img/projects/rancho-cartagena/4",
+  "v": "e7a9c0ae",
+  "title": "Rancho Cartagena",
+  "alt": "Bedroom with a timber ceiling and a timber bed, opening through sliding glass onto a deck with loungers and the hills at sunset. Rancho Cartagena, Guanacaste"
+ },
+ {
+  "id": "rancho-cartagena-5",
+  "src": "../assets/img/projects/rancho-cartagena/5",
+  "v": "700ba3a6",
+  "title": "Rancho Cartagena",
+  "alt": "Bathroom with a stone tub in front of a full-height window onto a walled garden, a walk-in shower and a timber vanity with two basins. Rancho Cartagena, Guanacaste"
  },
  {
   "id": "papagayo-404-1",
@@ -638,6 +652,16 @@ window.CAVA_HERO = [
   "href": "../projects/s3-houses/"
  },
  {
+  "src": "../assets/img/projects/santa-teresa-villas/10",
+  "v": "673a3daf",
+  "w": 1277,
+  "h": 682,
+  "alt": "Sitting room with timber shelves beside the deck, a timber screen and a neighbouring villa above the bay. Santa Teresa Villas, Santa Teresa, Puntarenas",
+  "name": "Santa Teresa Villas",
+  "place": "Santa Teresa",
+  "href": "../projects/santa-teresa-villas/"
+ },
+ {
   "src": "../assets/img/projects/casa-alcaravan/2",
   "v": "8b80842b",
   "w": 1536,
@@ -663,7 +687,7 @@ window.CAVA_HERO = [
  },
  {
   "src": "../assets/img/projects/rancho-cartagena/3",
-  "v": "c4fa6d01",
+  "v": "d29f7c1f",
   "w": 1600,
   "h": 793,
   "alt": "Open kitchen and living room facing a green valley through full-height glass. Rancho Cartagena, Guanacaste",

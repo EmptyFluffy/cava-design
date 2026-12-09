@@ -41,12 +41,13 @@
       "year": 2021,
       "siteArea": 700,
       "builtArea": 213,
+      "xmp": true,
       "team": {"architecture": ["Carlos Vinocour", "Melissa Araya"]},
       "images": [
         {
-          "file": "Portland House C.png",
-          "alt": "Single-storey pool house under a deep flat roof, looking over a bay",
-          "alt_es": "Casa de un piso con piscina bajo un techo plano y profundo, con vista a una bahía"
+          "file": "rancho-exterior.jpg",
+          "alt": "Single-storey house under deep flat roofs lined in timber, with full-height glass, an infinity pool on a concrete plinth and dry forest around it",
+          "alt_es": "Casa de un piso bajo techos planos y profundos forrados en madera, con vidrio de piso a techo, una piscina infinita sobre una base de concreto y bosque seco alrededor"
         },
         {
           "file": "Portland House B.png",
@@ -57,6 +58,16 @@
           "file": "Portland House.png",
           "alt": "Open kitchen and living room facing a green valley through full-height glass",
           "alt_es": "Cocina abierta y sala frente a un valle verde, detrás de ventanales de piso a techo"
+        },
+        {
+          "file": "rancho-dormitorio.jpg",
+          "alt": "Bedroom with a timber ceiling and a timber bed, opening through sliding glass onto a deck with loungers and the hills at sunset",
+          "alt_es": "Dormitorio con cielo y cama de madera, abierto con vidrio corredizo a un deck con tumbonas y los cerros al atardecer"
+        },
+        {
+          "file": "rancho-bano.jpg",
+          "alt": "Bathroom with a stone tub in front of a full-height window onto a walled garden, a walk-in shower and a timber vanity with two basins",
+          "alt_es": "Baño con una tina de piedra frente a un ventanal a un jardín entre muros, una ducha abierta y un mueble de madera con dos lavamanos"
         },
         {
           "file": "Planta/web/floor-plan.png",
