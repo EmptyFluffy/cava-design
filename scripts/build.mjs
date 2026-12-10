@@ -350,7 +350,7 @@ ${identity ? `        <a class="ulink" href="${up}${identityPath(lang)}">${esc(i
   </div>
   <div class="grid footer__bottom label">
     <p>© 2026 Studio CAVA<br>San José, Costa Rica</p>
-    <p>cava.design · <a class="ulink" href="${up}${privacyPath(lang)}">${lang === 'en' ? 'Privacy' : 'Privacidad'}</a></p>
+    <p>cava.design · <a class="ulink" href="${up}${privacyPath(lang)}">${lang === 'en' ? 'Privacy' : 'Privacidad'}</a>${reviews.length ? ` · <a class="ulink footer__rv" href="${up}${reviewsPath(lang)}">${RV[lang].link}</a>` : ''}</p>
     <a class="ulink" href="${up}${paths[otherLang(lang)]}" hreflang="${o.lang}" lang="${o.lang}">${o.name}</a>
     <a class="ulink" href="#top">${t.top}</a>
   </div>
@@ -1160,6 +1160,134 @@ ${profiles.map((x) => `        <li><a class="ulink" href="${esc(x.url)}" target=
 ${footer(lang, up, paths)}${end}`;
 }
 
+// ---------- client reviews: /reviews/ and /es/resenas/, the home's featured review, the Studio page's aside ----------
+// data/reviews.json holds only authentic reviews the owner approved, with their text exactly as published. Excerpts
+// must be literal parts of the text (checked here), translations and excerpts say so on the page, and nothing is
+// inferred: a date, a rating or a project shows only once it is set in the data. There is no Review or
+// AggregateRating markup in the structured data (self-serving review markup is not eligible, and not wanted).
+const REVIEWS_PATH = join(ROOT, 'data', 'reviews.json');
+const reviews = existsSync(REVIEWS_PATH) ? JSON.parse(readFileSync(REVIEWS_PATH, 'utf8')).items.filter((r) => r.approved) : [];
+for (const r of reviews) {
+  for (const k of ['id', 'name', 'source', 'source_url', 'language', 'text']) if (!r[k]) throw new Error(`data/reviews.json: ${r.id ?? '?'} has no ${k}`);
+  for (const [where, ex] of Object.entries(r.excerpts ?? {})) {
+    if (ex.en && !r.text.includes(ex.en)) throw new Error(`data/reviews.json: the ${where} excerpt of ${r.id} is not word for word in its text`);
+    if (ex.es && !(r.text_es ?? '').includes(ex.es)) throw new Error(`data/reviews.json: the ${where} Spanish excerpt of ${r.id} is not word for word in its translation`);
+  }
+}
+const reviewsPath = (lang) => (lang === 'en' ? 'reviews/' : 'es/resenas/');
+const RV = {
+  en: {
+    link: 'Client reviews', label: '(Client reviews)', h1: ['In their', 'own words'], h2: 'In their own words.',
+    intro: 'What the people we have designed for say about working with us, in their own words, linked to where they first wrote it.',
+    title: 'Client reviews | Studio CAVA',
+    description: 'What clients say about working with Studio CAVA, architects in Costa Rica: their reviews in full, exactly as published, with a link to each original.',
+    review: (s) => `${s} review`, unedited: 'Published text, unedited.',
+    excerpt: 'Excerpt', full: 'Read the full review', aside: "(In a client's words)",
+    figcap: 'Working notes over a floor plan',
+    note: 'We only publish reviews our clients wrote themselves, with a link to where they first published them. Each text appears exactly as written; excerpts and translations say so.',
+  },
+  es: {
+    link: 'Reseñas de clientes', label: '(Reseñas de clientes)', h1: ['En sus', 'propias palabras'], h2: 'En sus propias palabras.',
+    intro: 'Lo que cuentan las personas para las que hemos diseñado sobre trabajar con nosotros, con sus propias palabras y con un enlace al lugar donde lo escribieron.',
+    title: 'Reseñas de clientes | Studio CAVA',
+    description: 'Lo que cuentan los clientes de Studio CAVA, arquitectos en Costa Rica, sobre trabajar con el estudio: sus reseñas completas, tal como las publicaron.',
+    review: (s) => `Reseña en ${s}`, unedited: 'Texto tal como se publicó, sin editar.',
+    excerpt: 'Fragmento traducido del inglés', full: 'Leer la reseña completa', aside: '(En palabras de un cliente)',
+    translation: '(Traducción al español de Studio CAVA)', original: '(Original en inglés)',
+    figcap: 'Notas de trabajo sobre una planta',
+    note: 'Solo publicamos reseñas que escribieron nuestros clientes, con un enlace al lugar donde las publicaron. Cada texto aparece tal como lo escribieron; los fragmentos y las traducciones lo indican.',
+  },
+};
+// the featured one: the first in the data
+const featuredReview = reviews[0] ?? null;
+// a quotation in the page's language: the original when it is in that language, else the marked translation
+const quoteIn = (lang, r, where) => (lang === r.language ? r.excerpts[where].en : r.excerpts[where][lang]);
+const quoteLang = (lang, r) => (lang === r.language ? r.language : lang);
+const excerptLabel = (lang, r) => (lang === r.language ? RV[lang].excerpt : RV[lang].excerpt);
+function reviewQuote(lang, up, r, where, cls) {
+  const T = RV[lang];
+  return `<figure class="${cls}__quote">
+      <blockquote${lang === r.language ? ` cite="${esc(r.source_url)}"` : ''} lang="${quoteLang(lang, r)}"><p>“${esc(quoteIn(lang, r, where))}”</p></blockquote>
+      <figcaption class="${cls}__by"><span class="${cls}__name">${esc(r.name)}</span><span class="label ${cls}__meta"><cite>${esc(T.review(r.source))}</cite> · ${esc(excerptLabel(lang, r))}</span></figcaption>
+    </figure>`;
+}
+// the home, just before the closing statement (between <!-- review --> markers in site/index.html)
+function homeReview(lang, up, page = `${up}${reviewsPath(lang)}`) {
+  const r = featuredReview, T = RV[lang];
+  if (!r || !r.excerpts?.home) return '<!-- review --><!-- /review -->';
+  return `<!-- review -->
+  <section class="rv grid" id="reviews" aria-labelledby="rv-title">
+    <span class="label rv__label">${T.label}</span>
+    <figure class="rv__fig">
+      ${procImg(lang, up, 'G7', '(min-width: 768px) 40vw, 92vw')}
+      <figcaption class="label rv__figcap">${esc(T.figcap)}</figcaption>
+    </figure>
+    <div class="rv__body">
+      <h2 class="h3 rv__h" id="rv-title">${esc(T.h2)}</h2>
+    ${reviewQuote(lang, up, r, 'home', 'rv')}
+      <p class="label rv__more"><a class="ulink" href="${page}#${r.id}">${esc(T.full)} →</a></p>
+    </div>
+  </section>
+  <!-- /review -->`;
+}
+// the Studio page, after how we work together
+function studioReview(lang, up) {
+  const r = featuredReview, T = RV[lang];
+  if (!r || !r.excerpts?.studio) return '';
+  return `  <section class="st-rv grid" aria-labelledby="st-rv-title">
+    <h2 class="label st-rv__label" id="st-rv-title">${T.aside}</h2>
+    ${reviewQuote(lang, up, r, 'studio', 'st-rv')}
+    <p class="label st-rv__more"><a class="ulink" href="${up}${reviewsPath(lang)}#${r.id}">${esc(T.full)} →</a></p>
+  </section>
+`;
+}
+function reviewsPage(lang) {
+  const T = RV[lang], t = UI[lang];
+  const paths = { en: reviewsPath('en'), es: reviewsPath('es') };
+  const up = upFrom(paths[lang]);
+  const url = `${ORIGIN}/${paths[lang]}`;
+  const items = reviews.map((r, i) => {
+    const translated = lang !== r.language && r[`text_${lang}`];
+    return `    <article class="rvp__item grid" id="${r.id}" aria-labelledby="rv-${r.id}">
+      <span class="label rvp__n">(${pad(i + 1)})</span>
+      <div class="rvp__body">
+        <h2 class="rvp__name" id="rv-${r.id}">${esc(r.name)}</h2>
+${translated ? `        <p class="label rvp__tag">${T.translation}</p>
+        <p class="large rvp__tr" lang="${lang}">${esc(r[`text_${lang}`])}</p>
+        <p class="label rvp__tag">${T.original}</p>
+` : ''}        <blockquote class="rvp__text${translated ? ' rvp__text--orig' : ''}" cite="${esc(r.source_url)}" lang="${r.language}"><p${translated ? '' : ' class="large"'}>${esc(r.text)}</p></blockquote>
+        <footer class="label rvp__src"><cite><a class="ulink" href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(T.review(r.source))} ↗</a></cite>${r.date ? `<time datetime="${r.date}">${esc(pressMonth(lang, r.date))}</time>` : ''}<span>${esc(T.unedited)}</span></footer>
+      </div>
+    </article>`;
+  }).join('\n');
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: T.title.replace(/ \| Studio CAVA$/, ''), description: T.description, inLanguage: t.lang,
+        isPartOf: { '@id': `${ORIGIN}/#website` }, about: { '@id': `${ORIGIN}/#studio` }, breadcrumb: { '@id': `${url}#breadcrumb` } },
+      { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Studio CAVA', item: `${ORIGIN}/${t.dir}` },
+        { '@type': 'ListItem', position: 2, name: T.link, item: url } ] },
+    ],
+  };
+  return head(lang, { title: T.title, description: T.description, paths, image: 'assets/img/process/G7-1600.webp', up, jsonld: ld }) + `<div id="top"></div>
+${bar(lang, up, paths, '')}
+<main class="page">
+  <article class="mf rvp" aria-labelledby="rvp-title">
+    <header class="mf__head grid">
+      <p class="label mf__label">${T.label}</p>
+      <h1 class="display mf__title" id="rvp-title"><span>${esc(T.h1[0])}</span><span class="right">${esc(T.h1[1])}</span></h1>
+      <p class="large mf__intro">${esc(T.intro)}</p>
+    </header>
+    <div class="rvp__list">
+${items}
+    </div>
+    <p class="rvp__note grid"><span>${esc(T.note)}</span></p>
+  </article>
+${contact(lang, t.wa.general, up, '', studio[lang].closing)}</main>
+${footer(lang, up, paths)}${waButton(lang, t.wa.general)}${end}`;
+}
+
 const recPressCards = (lang, up, it) => it.press.map((pr) => `          <li><a class="pcard" href="${pr.url}" target="_blank" rel="noopener"${pr.lang && pr.lang !== lang ? ` hreflang="${pr.lang}"` : ''}>
             <span class="pcard__img"><img src="${up}assets/img/recognition/${pr.image}.webp?v=${assetVer(`assets/img/recognition/${pr.image}.webp`)}" width="800" height="600" loading="lazy" decoding="async" alt=""></span>
             <span class="pcard__body">
@@ -1400,7 +1528,7 @@ ${archSection(lang, up, { label: A.label, h2: A.h2, facts: A.facts, bio: A.bio, 
 ${d.together.items.map(([h, x], i) => `      <li><span class="label st-tog__n">(${pad(i + 1)})</span><h3 class="st-tog__t">${esc(h)}</h3><p>${esc(x)}</p></li>`).join('\n')}
     </ol>
   </section>
-  <article class="mf" aria-labelledby="mf-title">
+${studioReview(lang, up)}  <article class="mf" aria-labelledby="mf-title">
     <header class="mf__head grid">
       <span class="label mf__label">${d.label}</span>
       <h2 class="display mf__title st-title" id="mf-title"><span>${esc(d.h1[0])}</span><span class="indent-2">${esc(d.h1[1])}</span></h2>
@@ -3569,6 +3697,7 @@ function sitemap() {
     ...(booking ? [{ en: bookPath('en'), es: bookPath('es') }] : []),
     ...(permitGuide ? [{ en: permitPath('en'), es: permitPath('es') }] : []),
     { en: privacyPath('en'), es: privacyPath('es') },
+    ...(reviews.length ? [{ en: reviewsPath('en'), es: reviewsPath('es') }] : []),
     ...(press.length || publications().length ? [{ en: pressPath('en'), es: pressPath('es') }] : []),
     ...expressions.map((x) => ({ en: exprPath('en', x), es: exprPath('es', x) })),
   ];
@@ -3718,6 +3847,8 @@ function homeCounts() {
     // the services list, from data/services.json: between its markers, or first put before the process
     .replace(/<!-- services -->[\s\S]*?<!-- \/services -->|(?=  <section class="process grid")/, (m) => (services.length ? servicesHome('en', '', 'services/') + (m ? '' : '\n\n') : m))
     .replace(/<!-- process -->[\s\S]*?<!-- \/process -->/, () => (proc ? processSteps('en', 'studio/') : ''))
+    // the featured client review: between its markers, or first put before the closing statement
+    .replace(/  <!-- review -->[\s\S]*?<!-- \/review -->\n\n|(?=  <section class="cta cq")/, () => `  ${homeReview('en', '')}\n\n`)
     .replace(/<!-- ld -->[\s\S]*?<!-- \/ld -->/, () => studioLd('en'))
     .replace(/<!-- measure -->[\s\S]*?<!-- \/measure -->\n?|(?=<\/head>)/, () => `<!-- measure -->\n${measureTags('')}<!-- /measure -->\n`)
     .replace(/<!-- elsewhere -->[\s\S]*?<!-- \/elsewhere -->/, () => elsewhereGroup('en'))
@@ -3760,6 +3891,7 @@ function homeEs() {
     if (u.startsWith('services/')) return `servicios/${u.slice('services/'.length)}`;
     if (u.startsWith('portal/')) return u;
     if (u === 'privacy/') return 'privacidad/';
+    if (u === 'reviews/' || u.startsWith('reviews/#')) return `resenas/${u.slice('reviews/'.length)}`;
     if (u === 'press/') return 'prensa/';
     return `../${u}`;
   };
@@ -3770,9 +3902,11 @@ function homeEs() {
   // the services list is written from data in each language, not translated pair by pair
   html = html.replace(/(assets\/js\/renders\.es\.js)\?v=[0-9a-f]+/, (m, url) => `${url}?v=${assetVer(url)}`);
   if (services.length) html = html.replace(/<!-- services -->[\s\S]*?<!-- \/services -->/, servicesHome('es', '../', 'servicios/'));
+  html = html.replace(/<!-- review -->[\s\S]*?<!-- \/review -->/, () => homeReview('es', '../', 'resenas/'));
   if (proc) html = html.replace(/<!-- process -->[\s\S]*?<!-- \/process -->/, () => processSteps('es', `${UI.es.studioDir}/`)).replace(/<!-- process-fig -->[\s\S]*?<!-- \/process-fig -->/, () => processFigure('es', '../'));
   // project names and photo credits read the same in both languages
-  const names = new Set([...projects.map((p) => p.name), ...Object.values(proc?.images ?? {}).filter((im) => im.by).map((im) => `${im.by}, ${im.site}`)]);
+  // project names, reviewers' names and photo credits read the same in both languages
+  const names = new Set([...projects.map((p) => p.name), ...reviews.map((r) => r.name), ...Object.values(proc?.images ?? {}).filter((im) => im.by).map((im) => `${im.by}, ${im.site}`)]);
   const enTexts = texts(en);
   const left = [...texts(html)].filter((t) => enTexts.has(t) && !SAME.has(t) && !names.has(t));
   if (missing.length || left.length) {
@@ -4138,6 +4272,7 @@ ${permitGuide ? L(permitPath('en'), 'Permit route') : ''}
 ${L(studioPath('en'), 'Studio')}: founded in 2020 by architect Carlos Vinocour with architect Melissa Araya
 ${L(founderPath('en'), 'Carlos Vinocour, founder')}: ${studio.en.architect.full.bio.slice(0, 4).join(' ')}
 ${press.length || publications().length ? L(pressPath('en'), 'Press and publications') : ''}
+${reviews.length ? L(reviewsPath('en'), 'Client reviews', 'in full, as the clients published them, with links to the originals') : ''}
 `.replace(/\n{3,}/g, '\n\n');
 }
 
@@ -4194,6 +4329,7 @@ for (const lang of ['en', 'es']) {
   for (const [from, to] of Object.entries(RENAMED)) write(`${projectPath(lang, from)}index.html`, forward(projectPath(lang, to), `../${to}/`));
   if (permitGuide) write(`${permitPath(lang)}index.html`, permitPage(lang));
   write(`${privacyPath(lang)}index.html`, privacyPage(lang));
+  if (reviews.length) write(`${reviewsPath(lang)}index.html`, reviewsPage(lang));
   if (press.length || publications().length) write(`${pressPath(lang)}index.html`, pressPage(lang));
   expressions.forEach((x) => write(`${exprPath(lang, x)}index.html`, expressionPage(lang, x)));
   if (services.length) {
@@ -4367,6 +4503,7 @@ ${(x.links ?? []).map((l) => `      <li><a class="ulink" href="${up}${l.href[lan
   const intro = cut('  <section class="proj__text', '  <section class="works"');
   const works = cut('  <section class="works"', '  <section class="interiors');
   const detail = cut('  <section class="interiors', '  <section class="svc-home grid" aria-labelledby="xp-svc">') + cut('  <nav class="tw__sec grid" aria-labelledby="xp-towns">', '  <section class="cta');
+  html = html.replace(/  <!-- review -->[\s\S]*?<!-- \/review -->\n\n/, '');
   swap(/<main class="page">/, `<main class="page xp" data-expression="${x.key}">`);
   swap(/  <section class="about"[\s\S]*?<\/section>\n/, intro);
   swap(/  <section class="works"[\s\S]*?<\/section>\n/, works);

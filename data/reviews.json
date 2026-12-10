@@ -1,0 +1,29 @@
+{
+  "_rules": "Only authentic reviews the owner approved. 'text' is exactly as published (typos included); 'text_es' is Studio CAVA's translation and is labelled as such on the page. Every excerpt must be a literal part of its text (the build checks). date, rating and project stay null until verified; nothing is inferred. No review or rating markup goes into the structured data.",
+  "items": [
+    {
+      "id": "tom-ammirati",
+      "name": "Tom Ammirati",
+      "source": "Google",
+      "source_url": "https://maps.app.goo.gl/ZsJhRwqpspJtq4if7",
+      "language": "en",
+      "date": null,
+      "rating": null,
+      "project": null,
+      "project_note": "The review names a residential project in Playa Grande. Which CAVA project it is has not been confirmed, so no project page is linked.",
+      "approved": { "by": "Carlos Vinocour", "on": "2026-12-10" },
+      "text": "I had an excellent and highly enjoyable experience working with on my resdential project in Playa Grande. Our collaboration was a true partnership, inspirational, collaborative and successful. The entire project from initial design thru final completion was as smooth as possible. Considering I was remote, I put full trust in the design Team and recommended builder. The end result speaks for itself. Most importantly, not only was a beautiful residence built harmonizimg within the land, but lasting friendships were created with the ʻentire project Team. I am grateful for the experience and the Team that made it possible.",
+      "text_es": "Tuve una experiencia excelente y muy agradable trabajando en mi proyecto residencial en Playa Grande. Nuestra colaboración fue una verdadera alianza: inspiradora, colaborativa y exitosa. Todo el proyecto, desde el diseño inicial hasta la terminación, fue lo más fluido posible. Como yo estaba a distancia, confié plenamente en el equipo de diseño y en el constructor recomendado. El resultado habla por sí solo. Y lo más importante: no solo se construyó una residencia hermosa, en armonía con el terreno, sino que nacieron amistades duraderas con todo el equipo del proyecto. Estoy agradecido por la experiencia y por el equipo que la hizo posible.",
+      "google_attributes": {
+        "language": "es",
+        "price": "Precio increíble",
+        "services": ["Representaciones arquitectónicas en 3D", "Gestión de proyectos", "Asesoramiento sobre arquitectura", "Asistencia para la aprobación de planificación y zonificación", "Diseño personalizado de casas", "Construcción de viviendas y reformas", "Análisis de códigos de construcción y coordinación de permisos", "Servicios de diseño arquitectónico"],
+        "style": "Moderno"
+      },
+      "excerpts": {
+        "home": { "en": "Our collaboration was a true partnership, inspirational, collaborative and successful. The entire project from initial design thru final completion was as smooth as possible.", "es": "Nuestra colaboración fue una verdadera alianza: inspiradora, colaborativa y exitosa. Todo el proyecto, desde el diseño inicial hasta la terminación, fue lo más fluido posible." },
+        "studio": { "en": "Considering I was remote, I put full trust in the design Team and recommended builder. The end result speaks for itself.", "es": "Como yo estaba a distancia, confié plenamente en el equipo de diseño y en el constructor recomendado. El resultado habla por sí solo." }
+      }
+    }
+  ]
+}

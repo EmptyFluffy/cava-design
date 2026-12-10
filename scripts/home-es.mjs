@@ -117,7 +117,8 @@ export const PAIRS = [
   ['<dt>A:</dt>', '<dt>D:</dt>'],
   ['Monday to Friday, 8:00 to 17:00', 'Lunes a viernes, 8:00 a 17:00'],
   ['Back to top ↑', 'Volver arriba ↑'],
-  ['>Privacy</a></p>', '>Privacidad</a></p>'],
+  ['>Privacy</a> · ', '>Privacidad</a> · '],
+  ['>Client reviews</a></p>', '>Reseñas de clientes</a></p>'],
   ['>Work with us: careers@cava.design →</a>', '>Trabaje con nosotros: careers@cava.design →</a>'],
 
   // ---------- enquiry ----------

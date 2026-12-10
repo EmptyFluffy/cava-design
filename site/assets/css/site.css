@@ -2749,3 +2749,47 @@ body.dark { background: #080807; color: #fcfcfc; color-scheme: dark; }
 .proj__sub { margin-top: 0.75rem; max-width: 32ch; color: var(--dark-grey); }
 /* the link from the studio page's architect block to the full bio (/studio/carlos-vinocour/) */
 .st-arch__more { margin: 1.6rem 0 0; }
+
+/* ---------- client reviews (data/reviews.json): the home's featured review, the Studio page's aside, /reviews/ ----------
+   Editorial, not testimonial cards: a label, a rule, the words at a reading size, the name and where it was published.
+   No stars, no avatars, no oversized quotation marks. */
+.rv { padding: var(--pad-v) var(--margin); row-gap: var(--s-3); align-items: center; }
+.rv__label { grid-column: 1 / -1; align-self: start; padding-bottom: 1rem; border-bottom: 1px solid var(--grey); }
+.rv__fig { grid-column: 1 / span 5; margin: 0; }
+.rv__fig img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 1066; object-fit: cover; }
+.rv__figcap { margin-top: 0.75rem; color: var(--dark-grey); }
+.rv__body { grid-column: 7 / -1; display: grid; gap: var(--s-2); }
+.rv__h { margin: 0; text-wrap: balance; }
+.rv__quote, .st-rv__quote { margin: 0; display: grid; gap: 1.25rem; }
+.rv__quote blockquote, .st-rv__quote blockquote { margin: 0; }
+.rv__quote blockquote p, .st-rv__quote blockquote p { margin: 0; max-width: 34ch; font-size: var(--f-h4); font-weight: var(--w-text); line-height: 1.2; letter-spacing: -0.02em; text-wrap: pretty; }
+.rv__by, .st-rv__by { display: grid; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid var(--grey); }
+.rv__name, .st-rv__name { font-size: var(--f-large); font-weight: var(--w-strong); letter-spacing: -0.02em; line-height: 1.15; }
+.rv__meta, .st-rv__meta { color: var(--dark-grey); }
+.rv cite, .st-rv cite, .rvp cite { font-style: normal; }
+.footer__rv { white-space: nowrap; }   /* on a phone the link takes its own line whole */
+.rv__more, .st-rv__more { margin: 0; }
+.st-rv { margin: 0 var(--margin); padding: var(--s-3) 0 var(--pad-v); border-top: 1px solid var(--grey); row-gap: var(--s-2); align-items: start; }
+.st-rv__label { grid-column: 1 / span 4; margin: 0; }
+.st-rv__quote, .st-rv__more { grid-column: 5 / -1; }
+.st-rv__quote { max-width: 46rem; }
+.rvp__list { margin-top: var(--s-2); }
+.rvp__item { padding: var(--s-3) 0 var(--s-4); border-top: 1px solid var(--grey); row-gap: var(--s-2); align-items: start; scroll-margin-top: 5rem; }
+.rvp__n { grid-column: 1 / span 4; color: var(--dark-grey); }
+.rvp__body { grid-column: 5 / -1; display: grid; gap: 1.1rem; max-width: 52rem; }
+.rvp__name { margin: 0; font-size: var(--f-h4); font-weight: var(--w-strong); letter-spacing: -0.03em; line-height: 1.05; }
+.rvp__tag { margin: 0.5rem 0 -0.35rem; color: var(--dark-grey); }
+.rvp__tr, .rvp__text p { margin: 0; text-wrap: pretty; }
+.rvp__text { margin: 0; }
+.rvp__text p.large { line-height: 1.35; }
+.rvp__text--orig p { color: var(--dark-grey); line-height: 1.45; }
+.rvp__src { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; padding-top: 1rem; border-top: 1px solid var(--grey); color: var(--dark-grey); }
+.rvp__note { margin: var(--s-2) 0 0; }
+.rvp__note > span { grid-column: 5 / -1; max-width: 46rem; color: var(--dark-grey); font-size: var(--f-small); line-height: 1.4; }
+@media (max-width: 767px) {
+  .rv { align-items: start; row-gap: var(--s-2); }
+  .rv__fig, .rv__body { grid-column: 1 / -1; }
+  .rv__body { order: 1; }
+  .rv__fig { order: 2; }
+  .st-rv__label, .st-rv__quote, .st-rv__more, .rvp__n, .rvp__body, .rvp__note > span { grid-column: 1 / -1; }
+}
