@@ -2237,6 +2237,8 @@ ${footer(lang, up, paths)}${waButton(lang, UI[lang].wa.general)}${end}`;
 const COSTS_PATH = join(ROOT, 'data', 'costs.json');
 const costs = existsSync(COSTS_PATH) ? JSON.parse(readFileSync(COSTS_PATH, 'utf8')) : null;
 const estimatorPath = (lang) => (lang === 'en' ? 'tools/cost-estimator/' : 'es/herramientas/estimador-de-costos/');
+// the year the rates are from, for the titles and descriptions that name it
+const COST_YEAR = costs?.updated?.slice(0, 4) ?? '';
 const ET = {
   en: {
     title: 'Building cost estimator for Costa Rica | Studio CAVA',
@@ -2252,6 +2254,9 @@ const ET = {
     resultLabel: '(Estimate)', hard: 'Construction', soft: 'Design, permits and taxes', parts: '(Construction, by part)', softs: '(Design, permits and taxes)',
     massing: '(The volume)', likelyL: 'Likely', allIn: 'All in, a m² built', softShort: 'Fees, permits, VAT', schedule: '(Schedule)', dry: 'Dry season', flags: '(To keep in mind)',
     copy: 'Copy the link', print: 'Print or save as PDF', whatsapp: 'Send it to the studio on WhatsApp',
+    talk: 'Talk it over on WhatsApp', call: 'Book a free call', talkNote: 'WhatsApp opens with your estimate already written; you decide whether to send it.',
+    closeH: ['From an estimate', 'to your house'],
+    closeLead: 'This estimate gives you the order of magnitude. The real number depends on your lot and on what you want to build on it: we go over it with you in a free call, with this estimate in hand.',
     noscript: 'The estimator needs JavaScript.', failed: 'The estimator did not load. Try again in a moment.',
     method: '(How we estimate)', methodTitle: 'Where the numbers come from',
     sticky: 'Estimate',
@@ -2265,7 +2270,7 @@ const ET = {
   },
   es: {
     title: 'Estimador de costos de construcción en Costa Rica | Studio CAVA',
-    description: 'Cuánto cuesta construir una casa, una villa o un hotel en Costa Rica, pueblo por pueblo: valores de Hacienda, honorarios del CFIA, IVA y cronograma.',
+    description: `Calcule cuánto cuesta construir su casa en Costa Rica en ${COST_YEAR}: el m² en colones o dólares, pueblo por pueblo, con diseño, permisos del CFIA, IVA y cronograma.`,
     label: '(Herramienta)', h1: ['Estimador', 'de costos'],
     intro: 'Cuánto cuesta construir una casa, un hotel o cualquier otra edificación en Costa Rica, y cuánto tarda, en unas pocas decisiones. Los números salen del Ministerio de Hacienda, del CFIA y de constructores, y cada uno tiene su fuente abajo.',
     where: 'Dónde', other: 'En otro lugar de Costa Rica', what: 'Qué va a construir', typeSearch: 'Escriba para buscar: casa, cabinas, restaurante…', typeNone: 'Nada con ese nombre. Pruebe casa, hotel, cabinas o bodega.', typeSingle: 'Hacienda da un solo valor para este tipo, así que el acabado no lo cambia.',
@@ -2277,6 +2282,9 @@ const ET = {
     resultLabel: '(Estimación)', hard: 'Construcción', soft: 'Diseño, permisos e impuestos', parts: '(Construcción, por partida)', softs: '(Diseño, permisos e impuestos)',
     massing: '(El volumen)', likelyL: 'Probable', allIn: 'Todo incluido, por m²', softShort: 'Honorarios e IVA', schedule: '(Cronograma)', dry: 'Época seca', flags: '(A tomar en cuenta)',
     copy: 'Copiar el enlace', print: 'Imprimir o guardar en PDF', whatsapp: 'Enviarla al estudio por WhatsApp',
+    talk: 'Conversarla por WhatsApp', call: 'Agendar una llamada gratis', talkNote: 'WhatsApp se abre con su estimación ya escrita; usted decide si la envía.',
+    closeH: ['De la estimación', 'a su casa'],
+    closeLead: 'Esta estimación le da el orden de magnitud. El número real depende de su lote y de lo que quiera construir en él: lo revisamos con usted en una llamada gratis, con esta estimación a mano.',
     noscript: 'El estimador necesita JavaScript.', failed: 'El estimador no cargó. Intente de nuevo en un momento.',
     method: '(Cómo estimamos)', methodTitle: 'De dónde salen los números',
     sticky: 'Estimación',
@@ -2421,6 +2429,11 @@ ${land ? `          <label><input type="checkbox" name="land"${on('land')}> ${E.
             <div class="est__stat"><dt class="label">${E.allIn}</dt><dd data-est-perm2></dd><dd class="est__stat-sub" data-est-perft2></dd></div>
           </dl>
         </section>
+        <div class="est__cta">
+          <a class="btn btn--dark" data-est-wa data-wa-from="estimate_panel" data-phone="${WHATSAPP}" href="${wa(UI[lang].wa.general)}" target="_blank" rel="noopener">${E.talk} <span class="btn__dot" aria-hidden="true"></span></a>
+${booking ? `          <a class="btn btn--light" data-est-book href="${up}${bookPath(lang)}">${E.call} <span class="btn__dot" aria-hidden="true"></span></a>
+` : ''}          <p class="note est__cta-note">${E.talkNote}</p>
+        </div>
         <figure class="est__vol" aria-labelledby="est-massing-t">
           <svg class="est__massing" data-est-massing role="img" aria-label="${E.massing}"></svg>
           <figcaption class="est__vol-cap"><span class="label" id="est-massing-t">${E.massing}</span><span class="note" data-est-massing-cap></span></figcaption>
@@ -2464,24 +2477,34 @@ ${land ? `            <li><a class="ulink" href="${up}${landPath(lang)}">${esc(L
           </ul>
         </section>
         <div class="est__actions">
-          <a class="btn btn--dark" data-est-wa data-phone="${WHATSAPP}" href="${wa(UI[lang].wa.general)}" target="_blank" rel="noopener">${E.whatsapp} <span class="btn__dot" aria-hidden="true"></span></a>
-${booking ? `          <a class="btn btn--light" data-est-book href="${up}${bookPath(lang)}">${lang === 'en' ? 'Book a free call about it' : 'Agendar una llamada gratis sobre esto'} <span class="btn__dot" aria-hidden="true"></span></a>
-` : ''}          <button class="btn btn--light" type="button" data-est-copy>${E.copy}</button>
+          <button class="btn btn--light" type="button" data-est-copy>${E.copy}</button>
           <button class="btn btn--light" type="button" data-est-print>${E.print}</button>
         </div>
       </div>
     </div>
-${pg?.extra ?? ''}    <section class="related est__work" aria-labelledby="est-work-t">
-      <div class="related__head"><h2 class="label" id="est-work-t">${E.work}</h2><a class="label ulink" href="${up}${projectsPath(lang)}">${E.allWork} →</a></div>
-      <ol class="cards cards--three">
-${work.map((p) => `        <li class="card" data-area="${p.builtArea}" data-kind="${kindOf(p)}">
-          <a class="card__link" href="${up}${projectPath(lang, p.slug)}">
-            <span class="card__media">${picture(up, p.slug, 1, altOf(lang, p, 1), '(min-width: 768px) 31vw, 92vw')}</span>
-            <span class="card__cap label"><span class="card__name">${esc(p.name)}</span><span class="card__meta">${esc(`${group(lang, p.builtArea)} m² · ${placeOf(lang, p)}`)}</span></span>
-          </a>
-        </li>`).join('\n')}
-      </ol>
-    </section>
+${pg?.extra ?? ''}    <section class="est__close" aria-labelledby="est-close-t">
+      <div class="est__close-head grid">
+        <h2 class="display est__close-title" id="est-close-t"><span>${esc(E.closeH[0])}</span> <span class="right">${esc(E.closeH[1])}</span></h2>
+        <div class="est__close-text">
+          <p class="large">${esc(E.closeLead)}</p>
+          <p class="est__close-cta"><a class="btn btn--dark" data-est-wa data-wa-from="estimate_close" data-phone="${WHATSAPP}" href="${wa(UI[lang].wa.general)}" target="_blank" rel="noopener">${E.talk} <span class="btn__dot" aria-hidden="true"></span></a>${booking ? ` <a class="btn btn--light" data-est-book href="${up}${bookPath(lang)}">${E.call} <span class="btn__dot" aria-hidden="true"></span></a>` : ''}</p>
+        </div>
+      </div>
+      <div class="related est__work">
+        <div class="related__head"><h3 class="label" id="est-work-t">${E.work}</h3><a class="label ulink" href="${up}${projectsPath(lang)}">${E.allWork} →</a></div>
+        <div class="mosaic est__mosaic">
+          <ol class="mosaic__row">
+${work.map((p) => `            <li class="mtile" style="--r: ${+(sizes[`${p.slug}/1`][0] / sizes[`${p.slug}/1`][1]).toFixed(2)}" data-area="${p.builtArea}" data-kind="${kindOf(p)}">
+              <a class="mtile__link" href="${up}${projectPath(lang, p.slug)}">
+                ${picture(up, p.slug, 1, altOf(lang, p, 1), '(min-width: 768px) 48vw, 92vw')}
+                <span class="mtile__cap label"><span class="mtile__name">${esc(p.name)}</span><span class="mtile__meta">${esc(`${group(lang, p.builtArea)} m² · ${placeOf(lang, p)}`)}</span></span>
+              </a>
+            </li>`).join('\n')}
+          </ol>
+          <ol class="mosaic__row"></ol>
+        </div>
+      </div>
+${studioReview(lang, up)}    </section>
     <p class="est__sticky label" aria-hidden="true"><span>${E.sticky}</span><b data-est-sticky></b></p>
     <footer class="est__print-foot" aria-hidden="true">
       <p>${lang === 'en' ? 'An estimate to start a budget, not a quote: a builder prices drawings. Reopen and change it at' : 'Una estimación para empezar un presupuesto, no una cotización: un constructor cotiza planos. Ábrala y cámbiela en'} <span data-est-print-url></span></p>
@@ -3054,8 +3077,8 @@ const usdK = (n) => `US$${(Math.round(n / 1000) * 1000).toLocaleString('en-US')}
 const TC = {
   en: {
     link: (n) => `What it costs to build in ${n}`,
-    title: (n) => `Cost to build a house in ${n}, Costa Rica | Studio CAVA`,
-    description: (n, e) => `A 250 m² house with a pool in ${n} costs about ${usdK(e.total[0])} to ${usdK(e.total[2])} to build, with design, permits and VAT. Change the size and finish.`,
+    title: (n) => `Cost to build a house in ${n}, Costa Rica (${COST_YEAR}) | Studio CAVA`,
+    description: (n, e, s) => `In ${n}, an architect-designed house comes to about US$${perFt2(s)} a sq ft with a standard finish and US$${perFt2(e)} with a high one, with design, permits and VAT.`,
     label: '(Estimator)', h1: (n) => ['Cost to build', `in ${n}`],
     intro: (n, e) => `A 250 m² house with a high finish and a pool in ${n} comes to about ${usdK(e.total[0])} to ${usdK(e.total[2])}, likely ${usdK(e.total[1])}, with design, permits, VAT and a reserve. Change anything below and the numbers follow.`,
     facts: (n) => `(${n}, in numbers)`, rate: 'Construction, high finish', landM: 'Land, lots for sale', landO: 'Land, Hacienda residential values', dry: 'Dry season', rainDays: 'Days of heavy rain a year', permits: 'Permits', drive: 'From Liberia airport',
@@ -3081,7 +3104,7 @@ const TC = {
   es: {
     link: (n) => `Cuánto cuesta construir en ${n}`,
     title: (n) => `Cuánto cuesta construir una casa en ${n}, Costa Rica | Studio CAVA`,
-    description: (n, e) => `Una casa de 250 m² con piscina en ${n} cuesta de ${usdK(e.total[0])} a ${usdK(e.total[2])}, con diseño, permisos e IVA. Cambie el tamaño y los acabados.`,
+    description: (n, e, s) => `En ${n}, una casa diseñada por un arquitecto sale en unos ₡${perM2Crc(s)} el m² con acabados estándar y ₡${perM2Crc(e)} con altos, con diseño, permisos e IVA.`,
     label: '(Estimador)', h1: (n) => ['Construir', `en ${n}`],
     intro: (n, e) => `Una casa de 250 m² con acabados altos y piscina en ${n} sale en unos ${usdK(e.total[0])} a ${usdK(e.total[2])}, lo probable ${usdK(e.total[1])}, con diseño, permisos, IVA y una reserva. Cambie lo que quiera abajo y los números lo siguen.`,
     facts: (n) => `(${n}, en números)`, rate: 'Construcción, acabados altos', landM: 'Terreno, lotes en venta', landO: 'Terreno, valores residenciales de Hacienda', dry: 'Época seca', rainDays: 'Días de lluvia fuerte al año', permits: 'Permisos', drive: 'Desde el aeropuerto de Liberia',
@@ -3105,6 +3128,10 @@ const TC = {
     },
   },
 };
+// the likely all-in figure a m², as a search result can show it: a sq ft in dollars, a m² in colones
+// (the town pages price the default house, EST_DEFAULT)
+const perFt2 = (e, area = EST_DEFAULT.area) => Math.round(e.total[1] / area / 10.7639).toLocaleString('en-US');
+const perM2Crc = (e, area = EST_DEFAULT.area) => (Math.round((e.total[1] / area) * costs.fx.crcPerUsd / 1000) * 1000).toLocaleString('en-US');
 const TOWN_COST_NOTES = join(ROOT, 'data', 'town-cost-notes.json');
 const townCostNotes = existsSync(TOWN_COST_NOTES) ? JSON.parse(readFileSync(TOWN_COST_NOTES, 'utf8')).towns : {};
 function townCostPage(lang, t) {
@@ -3171,13 +3198,13 @@ ${land?.towns[t.slug] ? `        <li><a class="ulink" href="${up}${landTownPath(
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebPage', name: C.title(t.name).split(' | ')[0], description: C.description(t.name, e), inLanguage: lang, url: `${ORIGIN}/${paths[lang]}` },
+      { '@type': 'WebPage', name: C.title(t.name).split(' | ')[0], description: C.description(t.name, e, es), inLanguage: lang, url: `${ORIGIN}/${paths[lang]}` },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Studio CAVA', item: `${ORIGIN}/${UI[lang].dir}` }, { '@type': 'ListItem', position: 2, name: ET[lang].h1.join(' '), item: `${ORIGIN}/${estimatorPath(lang)}` }, { '@type': 'ListItem', position: 3, name: t.name, item: `${ORIGIN}/${paths[lang]}` }] },
       { '@type': 'FAQPage', mainEntity: Q.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
   };
   return estimatorPage(lang, {
-    paths, title: C.title(t.name), description: C.description(t.name, e), h1: C.h1(t.name), intro: C.intro(t.name, e),
+    paths, title: C.title(t.name), description: C.description(t.name, e, es), h1: C.h1(t.name), intro: C.intro(t.name, e),
     preset: base, town: t, extra, ld, cls: 'est--town', wa: C.wa(t.name), q: `?town=${t.slug}`,
   });
 }
@@ -3237,7 +3264,7 @@ const LTT = {
     wa: (n) => `Hi Studio CAVA, I am looking at land in ${n} and would like to talk about it.`,
   },
   es: {
-    title: (n) => `Precio del terreno en ${n}, Costa Rica: valor por m² | Studio CAVA`,
+    title: (n) => `Valor del metro cuadrado de terreno en ${n}, Costa Rica | Studio CAVA`,
     description: (n, txt) => `Terreno en ${n}: ${txt} Cada zona en un mapa, con el año de su edición.`,
     label: '(Precio del terreno)', h1: (n) => ['Terreno', `en ${n}`],
     introO: (n, lo, hi, y) => `En ${n}, el Ministerio de Hacienda valora el terreno residencial y del centro en ₡${lo.toLocaleString('en-US')} a ₡${hi.toLocaleString('en-US')} el m² (US$${Math.round(lo / costs.fx.crcPerUsd)} a ${Math.round(hi / costs.fx.crcPerUsd).toLocaleString('en-US')}), en su edición ${y}.`,
@@ -3290,7 +3317,7 @@ function landTownPage(lang, t) {
   const mk = L.market ? L.market.median.toLocaleString('en-US') : null;
   const desc = t.slug === 'papagayo' || !pick.length ? E.description(t.name, intro.trim()) : lang === 'en'
     ? `Land prices in ${t.name}, Costa Rica: the Ministry of Finance values a m² at US$${usd(Math.min(...pick))} to ${usd(Math.max(...pick))} (${year})${mk ? `; lots for sale ask a median of US$${mk} a m²` : ''}.`
-    : `Precio del terreno en ${t.name}, Costa Rica: Hacienda valora el m² en US$${usd(Math.min(...pick))} a ${usd(Math.max(...pick))} (${year})${mk ? `; los lotes en venta piden una mediana de US$${mk} el m²` : ''}.`;
+    : `Hacienda valora el m² de terreno en ${t.name} en ₡${Math.min(...pick).toLocaleString('en-US')} a ₡${Math.max(...pick).toLocaleString('en-US')} (${year})${mk ? `; los lotes en venta piden una mediana de ₡${(Math.round((L.market.median * fx) / 1000) * 1000).toLocaleString('en-US')} (US$${mk})` : ''}. Mapa por zona.`;
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [

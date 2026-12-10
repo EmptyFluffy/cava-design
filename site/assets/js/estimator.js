@@ -41,7 +41,10 @@
     landNote: (t, L) => L.src === 'market' ? `Terreno a lo que piden los lotes en ${t}: US$${L.r[0]} a ${L.r[2]} el m², la mitad central de ${L.n} lotes en venta (octubre de 2026).` : `En ${t} hay pocos lotes anunciados: el terreno va a los valores residenciales de Hacienda, US$${L.r[0]} a ${L.r[2]} el m² (edición ${L.y}).`,
     landPapagayo: 'En la Península Papagayo el terreno es una concesión del ICT, no se compra: queda fuera.',
     landNone: 'Aquí no tenemos un precio del terreno con fuente: queda fuera.',
-    share: 'Enlace copiado', wa: (sum) => `Hola Studio CAVA, hice una estimación en su sitio: ${sum}. Quisiera conversar sobre el proyecto.`,
+    share: 'Enlace copiado',
+    wa: (what, fig, url) => `Hola Studio CAVA, hice una estimación en su sitio y me gustaría conversarla.\n\n${what}\nEstimación: ${fig}\n\n${url}`,
+    what: (type, area, town, storeys, finish, pool, condo) => `${type} de ${area} m² en ${town}${storeys > 1 ? `, ${storeys} pisos` : ''}, ${finish}${pool ? `, piscina de ${pool} m²` : ''}${condo ? ', en condominio' : ''}`,
+    finish: { standard: 'acabados estándar', high: 'acabados altos', luxury: 'acabados de lujo' }, figure: (lo, hi, mid) => `${lo} a ${hi} (lo probable, ${mid})`,
     ft2: 'pie²',
   } : {
     months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -71,7 +74,10 @@
     landNote: (t, L) => L.src === 'market' ? `Land at what lots ask in ${t}: US$${L.r[0]} to ${L.r[2]} a m², the middle half of ${L.n} lots for sale (October 2026).` : `Few lots are listed in ${t}: the land goes at Hacienda's residential values, US$${L.r[0]} to ${L.r[2]} a m² (${L.y} edition).`,
     landPapagayo: 'In Península Papagayo the land is an ICT concession and is not sold: it is left out.',
     landNone: 'We have no sourced land price here: it is left out.',
-    share: 'Link copied', wa: (sum) => `Hi Studio CAVA, I made an estimate on your site: ${sum}. I would like to talk about the project.`,
+    share: 'Link copied',
+    wa: (what, fig, url) => `Hi Studio CAVA, I made an estimate on your site and would like to talk it over.\n\n${what}\nEstimate: ${fig}\n\n${url}`,
+    what: (type, area, town, storeys, finish, pool, condo) => `A ${area} m² ${type.toLowerCase()} in ${town}${storeys > 1 ? `, ${storeys} storeys` : ''}, ${finish}${pool ? `, a ${pool} m² pool` : ''}${condo ? ', in a condominium' : ''}`,
+    finish: { standard: 'standard finish', high: 'high finish', luxury: 'luxury finish' }, figure: (lo, hi, mid) => `${lo} to ${hi} (likely ${mid})`,
     ft2: 'ft²',
   };
 
@@ -498,15 +504,18 @@
   function renderWork(e) {
     const kind = prog().group === 'homes' ? 'house' : 'hotel';
     const cards = $$('.est__work [data-area]');
+    if (!cards.length) return;
     const ranked = cards.map((c) => ({ c, d: (c.dataset.kind === kind ? 0 : 10) + Math.abs(Math.log(+c.dataset.area / e.area)) })).sort((a, b) => a.d - b.d);
-    const show = new Set(ranked.slice(0, 3).map((x) => x.c));
-    const ol = cards[0]?.parentElement;
-    for (const { c } of ranked) { c.hidden = !show.has(c); ol.appendChild(c); }
+    const rows = $$('.est__work .mosaic__row');
+    const n = rows.length > 1 ? 4 : 3;
+    ranked.forEach(({ c }, i) => { c.hidden = i >= n; (rows.length > 1 ? rows[i < 2 ? 0 : 1] : cards[0].parentElement).appendChild(c); });
   }
 
-  function summary(e) {
-    const town = e.town ? e.town.name : (ES ? 'Costa Rica' : 'Costa Rica');
-    return `${num(e.area)} m², ${$(`[name=quality]:checked + span`)?.textContent ?? state.quality}, ${town}, ${money(e.total[0])} ${ES ? 'a' : 'to'} ${money(e.total[2])}`;
+  // the WhatsApp message: what they priced, in their words, and the link that reopens it
+  function waText(e) {
+    const town = e.town ? e.town.name : 'Costa Rica';
+    const what = T.what(prog()[ES ? 'es' : 'en'], num(e.area), town, +state.storeys, T.finish[state.quality] ?? state.quality, +state.pool, state.condo === '1');
+    return T.wa(what, T.figure(money(e.total[0]), money(e.total[2]), money(e.total[1])), location.href);
   }
 
   function update() {
@@ -532,10 +541,15 @@
     if (pd && !pd.textContent) pd.textContent = new Intl.DateTimeFormat(ES ? 'es-CR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
     const pu = $('[data-est-print-url]');
     if (pu) pu.textContent = location.href;
-    const book = $('[data-est-book]');
-    if (book) { book.dataset.base ||= book.getAttribute('href'); book.href = `${book.dataset.base}?town=${encodeURIComponent(state.town)}&est=${encodeURIComponent(location.href)}`; }
-    const wa = $('[data-est-wa]');
-    wa.href = `https://wa.me/${wa.dataset.phone}?text=${encodeURIComponent(T.wa(summary(e)) + ' ' + location.href)}`;
+    for (const book of $$('[data-est-book]')) { book.dataset.base ||= book.getAttribute('href'); book.href = `${book.dataset.base}?town=${encodeURIComponent(state.town)}&est=${encodeURIComponent(location.href)}`; }
+    const msg = encodeURIComponent(waText(e));
+    const phone = $('[data-est-wa]')?.dataset.phone;
+    // the floating button too, so a phone that never scrolls to the buttons still sends the estimate
+    for (const a of [...$$('[data-est-wa]'), ...document.querySelectorAll('a.wa')]) {
+      a.href = `https://wa.me/${a.dataset.phone || phone}?text=${msg}`;
+      a.dataset.waFrom ||= 'estimate_floating';
+      a.dataset.estTown = state.town; a.dataset.estType = state.type; a.dataset.estArea = String(state.area);
+    }
   }
 
   // a part pointed at in the bar or in the list lights up in both

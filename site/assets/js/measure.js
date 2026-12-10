@@ -36,7 +36,11 @@
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href');
-    if (/^https:\/\/wa\.me\//.test(href)) send('whatsapp_click', { link_location: a.dataset.wa !== undefined ? 'floating_button' : 'page' });
+    // the estimator's buttons say where they are and what was priced (a town, a type, an area: nothing personal)
+    if (/^https:\/\/wa\.me\//.test(href)) send('whatsapp_click', {
+      link_location: a.dataset.waFrom || (a.dataset.wa !== undefined ? 'floating_button' : 'page'),
+      ...(a.dataset.estTown ? { estimate_town: a.dataset.estTown, estimate_type: a.dataset.estType, estimate_area: Number(a.dataset.estArea) } : {}),
+    });
     else if (/^mailto:/.test(href)) send('email_click');
     else if (/^tel:/.test(href)) send('phone_click');
   }, true);

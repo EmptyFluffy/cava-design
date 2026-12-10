@@ -1076,6 +1076,22 @@ textarea.input.enq__brief { height: 6rem; }
 .est__combo-opt[aria-selected="true"] span { font-weight: var(--w-strong); }
 .est__combo-none { padding: 0.6rem 0.9rem; }
 .est__work .card[hidden] { display: none; }
+/* the next step, right under the estimate: one tap to WhatsApp with the estimate written out */
+.est__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.est__cta-note { flex-basis: 100%; margin: 0.15rem 0 0; }
+/* the close of the page: from an estimate to a house, our work nearest in size, a client's words */
+.est__close { padding-top: var(--pad-v); }
+.est__close-head { padding: 0 var(--margin) var(--s-3); row-gap: var(--s-2); align-items: end; }
+/* the same size as the estimator's own title, so the close answers the head */
+.est__close-title { grid-column: 1 / span 6; margin: 0; padding-right: 2rem; font-size: clamp(2rem, 1rem + 3.6vw, 4.8rem); }
+.est__close-text { grid-column: 7 / -1; display: grid; gap: 1.5rem; }
+.est__close-text .large { margin: 0; max-width: 40rem; }
+.est__close-cta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+.est__mosaic { margin: 0; }
+.est__work .mtile[hidden] { display: none; }
+@media (max-width: 767px) {
+  .est__close-title, .est__close-text { grid-column: 1 / -1; }
+}
 
 /* photos of Costa Rica: a full-width band, credit underneath */
 .place { margin: 0 var(--margin) var(--s-3); }
@@ -1685,7 +1701,7 @@ button.bk__day[aria-pressed="true"] { background: var(--black); color: var(--whi
   .bar, .wa, .footer, .reach, .cmap, .float, #top { display: none !important; }
   /* everything but the estimate itself */
   .est > :not(.est__print-head):not(.est__app):not(.est__out):not(.est__print-foot) { display: none !important; }
-  .est__form, .est__actions, .est__budget, .est__guides, .est__work, .est__sticky, .est__method, .est__scope + .note { display: none !important; }
+  .est__form, .est__actions, .est__cta, .est__budget, .est__guides, .est__work, .est__sticky, .est__method, .est__scope + .note { display: none !important; }
   .est__print-head { display: grid; grid-template-columns: auto 1fr auto; gap: 4mm; align-items: center; padding-bottom: 4mm; margin-bottom: 5mm; border-bottom: 1px solid #080807; }
   .est__print-head img { width: 11mm; height: 11mm; }
   .est__print-head p { margin: 0; }
