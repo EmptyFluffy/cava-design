@@ -1184,7 +1184,7 @@ const RV = {
     title: 'Client reviews | Studio CAVA',
     description: 'What clients say about working with Studio CAVA, architects in Costa Rica: their reviews in full, exactly as published, with a link to each original.',
     review: (s) => `${s} review`, unedited: 'Published text, unedited.',
-    excerpt: 'Excerpt', full: 'Read the full review', aside: "(In a client's words)",
+    excerpt: 'Excerpt', full: 'Read the full review', aside: "(In a client's words)", all: 'All our reviews on Google Maps',
     figcap: 'Working notes over a floor plan', project: 'The project',
     translation: '(English translation by Studio CAVA)', original: (l) => `(Original in ${{ en: 'English', es: 'Spanish' }[l]})`,
     note: 'We only publish reviews our clients wrote themselves, with a link to where they first published them. Each text appears exactly as written; excerpts and translations say so.',
@@ -1195,7 +1195,7 @@ const RV = {
     title: 'Reseñas de clientes | Studio CAVA',
     description: 'Lo que cuentan los clientes de Studio CAVA, arquitectos en Costa Rica, sobre trabajar con el estudio: sus reseñas completas, tal como las publicaron.',
     review: (s) => `Reseña en ${s}`, unedited: 'Texto tal como se publicó, sin editar.',
-    excerpt: 'Fragmento traducido del inglés', full: 'Leer la reseña completa', aside: '(En palabras de un cliente)',
+    excerpt: 'Fragmento traducido del inglés', full: 'Leer la reseña completa', aside: '(En palabras de un cliente)', all: 'Todas nuestras reseñas en Google Maps',
     translation: '(Traducción al español de Studio CAVA)', original: (l) => `(Original en ${{ en: 'inglés', es: 'español' }[l]})`,
     figcap: 'Notas de trabajo sobre una planta', project: 'El proyecto',
     note: 'Solo publicamos reseñas que escribieron nuestros clientes, con un enlace al lugar donde las publicaron. Cada texto aparece tal como lo escribieron; los fragmentos y las traducciones lo indican.',
@@ -1305,7 +1305,7 @@ ${bar(lang, up, paths, '')}
     <div class="rvp__list">
 ${items}
     </div>
-    <p class="rvp__note grid"><span>${esc(T.note)}</span></p>
+${(() => { const g = profiles.find((x) => x.name === 'Google Maps'); return g ? `    <p class="label rvp__all grid"><span><a class="ulink" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(T.all)} ↗</a></span></p>\n` : ''; })()}    <p class="rvp__note grid"><span>${esc(T.note)}</span></p>
   </article>
 ${contact(lang, t.wa.general, up, '', studio[lang].closing)}</main>
 ${footer(lang, up, paths)}${waButton(lang, t.wa.general)}${end}`;
