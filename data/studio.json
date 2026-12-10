@@ -21,7 +21,7 @@
     },
     "architect": {
       "label": "(The architect)",
-      "h2": "A personal practice.",
+      "h2": "Who designs your house.",
       "name": "Carlos Vinocour",
       "role": "Founder & Architect",
       "bio": [
@@ -55,8 +55,8 @@
     },
     "together": {
       "label": "(Working together)",
-      "h2": "Your project, personally guided.",
-      "intro": "Good architecture is collaborative. We believe the best results come from a close working relationship, where your ideas remain central and every design decision has a clear purpose.",
+      "h2": "How we work with you.",
+      "intro": "Three things you can count on.",
       "items": [
         [
           "A direct relationship",
@@ -297,7 +297,7 @@
     },
     "architect": {
       "label": "(El arquitecto)",
-      "h2": "Un estudio con nombre y apellido.",
+      "h2": "Quién diseña su casa.",
       "name": "Carlos Vinocour",
       "role": "Fundador y arquitecto",
       "bio": [
@@ -328,8 +328,8 @@
     },
     "together": {
       "label": "(Trabajar juntos)",
-      "h2": "Su proyecto, acompañado de cerca.",
-      "intro": "La buena arquitectura se hace en conjunto. Creemos que los mejores resultados salen de una relación cercana, donde sus ideas siguen en el centro y cada decisión de diseño tiene un propósito claro.",
+      "h2": "Cómo trabajamos con usted.",
+      "intro": "Tres cosas con las que puede contar.",
       "items": [
         [
           "Una relación directa",
