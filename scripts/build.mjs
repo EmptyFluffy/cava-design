@@ -1278,7 +1278,7 @@ ${translated ? `        <p class="label rvp__tag">${T.translation}</p>
         <p class="large rvp__tr" lang="${lang}">${esc(r[`text_${lang}`])}</p>
         <p class="label rvp__tag">${T.original}</p>
 ` : ''}        <blockquote class="rvp__text${translated ? ' rvp__text--orig' : ''}" cite="${esc(r.source_url)}" lang="${r.language}"><p${translated ? '' : ' class="large"'}>${esc(r.text)}</p></blockquote>
-        <footer class="label rvp__src">${reviewStars(lang, r)}<cite><a class="ulink" href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(T.review(r.source))} ↗</a></cite>${r.date ? `<time datetime="${r.date}">${esc(pressMonth(lang, r.date))}</time>` : ''}<span>${esc(T.unedited)}</span>${r.project ? `<a class="ulink" href="${up}${projectPath(lang, r.project)}">${esc(T.project)}: ${esc(bySlug.get(r.project).name)} →</a>` : ''}</footer>
+        <footer class="label rvp__src">${reviewStars(lang, r)}<cite><a class="ulink" href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(T.review(r.source))} ↗</a></cite>${r.date ? `<time datetime="${r.date.slice(0, 7)}">${esc(pressMonth(lang, r.date))}</time>` : ''}<span>${esc(T.unedited)}</span>${r.project ? `<a class="ulink" href="${up}${projectPath(lang, r.project)}">${esc(T.project)}: ${esc(bySlug.get(r.project).name)} →</a>` : ''}</footer>
       </div>
     </article>`;
   }).join('\n');

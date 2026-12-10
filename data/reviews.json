@@ -3,11 +3,12 @@
   "items": [
     {
       "id": "tom-ammirati",
-      "name": "Tom Ammirati",
+      "name": "Thomas Ammirati",
       "source": "Google",
       "source_url": "https://maps.app.goo.gl/ZsJhRwqpspJtq4if7",
       "language": "en",
-      "date": null,
+      "date": "2026-12-08",
+      "date_note": "Google showed the review as posted two days before 2026-12-10; shown by month only.",
       "rating": 5,
       "rating_note": "5 out of 5 on Google, confirmed by Carlos Vinocour on 2026-12-10. Shown as small stars only; never in the structured data.",
       "project": "kauhane-house",
