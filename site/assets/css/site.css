@@ -2776,7 +2776,11 @@ body.dark { background: #080807; color: #fcfcfc; color-scheme: dark; }
 .rvp__list { margin-top: var(--s-2); }
 .rvp__item { padding: var(--s-3) 0 var(--s-4); border-top: 1px solid var(--grey); row-gap: var(--s-2); align-items: start; scroll-margin-top: 5rem; }
 .rvp__n { grid-column: 1 / span 4; color: var(--dark-grey); }
-.rvp__body { grid-column: 5 / -1; display: grid; gap: 1.1rem; max-width: 52rem; }
+.rvp__body { grid-column: 5 / -1; grid-row: 1 / span 2; display: grid; gap: 1.1rem; max-width: 52rem; }
+/* the reviewer's house, once confirmed, under the number */
+.rvp__fig { grid-column: 1 / span 4; grid-row: 2; margin: 0; max-width: 26rem; }
+.rvp__fig img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.rvp__figcap { margin-top: 0.75rem; color: var(--dark-grey); }
 .rvp__name { margin: 0; font-size: var(--f-h4); font-weight: var(--w-strong); letter-spacing: -0.03em; line-height: 1.05; }
 .rvp__tag { margin: 0.5rem 0 -0.35rem; color: var(--dark-grey); }
 .rvp__tr, .rvp__text p { margin: 0; text-wrap: pretty; }
@@ -2792,4 +2796,6 @@ body.dark { background: #080807; color: #fcfcfc; color-scheme: dark; }
   .rv__body { order: 1; }
   .rv__fig { order: 2; }
   .st-rv__label, .st-rv__quote, .st-rv__more, .rvp__n, .rvp__body, .rvp__note > span { grid-column: 1 / -1; }
+  .rvp__body { grid-row: auto; order: 1; }
+  .rvp__fig { grid-column: 1 / -1; grid-row: auto; order: 2; max-width: none; }
 }

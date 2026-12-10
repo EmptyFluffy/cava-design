@@ -1169,6 +1169,8 @@ const REVIEWS_PATH = join(ROOT, 'data', 'reviews.json');
 const reviews = existsSync(REVIEWS_PATH) ? JSON.parse(readFileSync(REVIEWS_PATH, 'utf8')).items.filter((r) => r.approved) : [];
 for (const r of reviews) {
   for (const k of ['id', 'name', 'source', 'source_url', 'language', 'text']) if (!r[k]) throw new Error(`data/reviews.json: ${r.id ?? '?'} has no ${k}`);
+  if (r.project && !bySlug.has(r.project)) throw new Error(`data/reviews.json: ${r.id} names a project that does not exist (${r.project})`);
+  if (r.image && (!r.project || !r.image.startsWith(`${r.project}/`) || !sizes[r.image])) throw new Error(`data/reviews.json: ${r.id}'s image must be one of its own project's (${r.image})`);
   for (const [where, ex] of Object.entries(r.excerpts ?? {})) {
     if (ex.en && !r.text.includes(ex.en)) throw new Error(`data/reviews.json: the ${where} excerpt of ${r.id} is not word for word in its text`);
     if (ex.es && !(r.text_es ?? '').includes(ex.es)) throw new Error(`data/reviews.json: the ${where} Spanish excerpt of ${r.id} is not word for word in its translation`);
@@ -1183,7 +1185,7 @@ const RV = {
     description: 'What clients say about working with Studio CAVA, architects in Costa Rica: their reviews in full, exactly as published, with a link to each original.',
     review: (s) => `${s} review`, unedited: 'Published text, unedited.',
     excerpt: 'Excerpt', full: 'Read the full review', aside: "(In a client's words)",
-    figcap: 'Working notes over a floor plan',
+    figcap: 'Working notes over a floor plan', project: 'The project',
     note: 'We only publish reviews our clients wrote themselves, with a link to where they first published them. Each text appears exactly as written; excerpts and translations say so.',
   },
   es: {
@@ -1194,7 +1196,7 @@ const RV = {
     review: (s) => `Reseña en ${s}`, unedited: 'Texto tal como se publicó, sin editar.',
     excerpt: 'Fragmento traducido del inglés', full: 'Leer la reseña completa', aside: '(En palabras de un cliente)',
     translation: '(Traducción al español de Studio CAVA)', original: '(Original en inglés)',
-    figcap: 'Notas de trabajo sobre una planta',
+    figcap: 'Notas de trabajo sobre una planta', project: 'El proyecto',
     note: 'Solo publicamos reseñas que escribieron nuestros clientes, con un enlace al lugar donde las publicaron. Cada texto aparece tal como lo escribieron; los fragmentos y las traducciones lo indican.',
   },
 };
@@ -1211,6 +1213,21 @@ function reviewQuote(lang, up, r, where, cls) {
       <figcaption class="${cls}__by"><span class="${cls}__name">${esc(r.name)}</span><span class="label ${cls}__meta"><cite>${esc(T.review(r.source))}</cite> · ${esc(excerptLabel(lang, r))}</span></figcaption>
     </figure>`;
 }
+// the review's picture: its house, named and linked, once the project is confirmed; until then the studio's own
+// working notes, so no house is passed off as the reviewer's
+function reviewFigure(lang, up, r, cls) {
+  if (r.image) {
+    const [slug, n] = r.image.split('/'), p = bySlug.get(slug);
+    return `<figure class="${cls}__fig">
+      ${picture(up, slug, Number(n), altOf(lang, p, Number(n)), '(min-width: 768px) 40vw, 92vw')}
+      <figcaption class="label ${cls}__figcap"><a class="ulink" href="${up}${projectPath(lang, slug)}">${esc(p.name)}</a><span aria-hidden="true">, </span><span>${esc(placeOf(lang, p))}</span></figcaption>
+    </figure>`;
+  }
+  return `<figure class="${cls}__fig">
+      ${procImg(lang, up, 'G7', '(min-width: 768px) 40vw, 92vw')}
+      <figcaption class="label ${cls}__figcap">${esc(RV[lang].figcap)}</figcaption>
+    </figure>`;
+}
 // the home, just before the closing statement (between <!-- review --> markers in site/index.html)
 function homeReview(lang, up, page = `${up}${reviewsPath(lang)}`) {
   const r = featuredReview, T = RV[lang];
@@ -1218,10 +1235,7 @@ function homeReview(lang, up, page = `${up}${reviewsPath(lang)}`) {
   return `<!-- review -->
   <section class="rv grid" id="reviews" aria-labelledby="rv-title">
     <span class="label rv__label">${T.label}</span>
-    <figure class="rv__fig">
-      ${procImg(lang, up, 'G7', '(min-width: 768px) 40vw, 92vw')}
-      <figcaption class="label rv__figcap">${esc(T.figcap)}</figcaption>
-    </figure>
+    ${reviewFigure(lang, up, r, 'rv')}
     <div class="rv__body">
       <h2 class="h3 rv__h" id="rv-title">${esc(T.h2)}</h2>
     ${reviewQuote(lang, up, r, 'home', 'rv')}
@@ -1250,13 +1264,14 @@ function reviewsPage(lang) {
     const translated = lang !== r.language && r[`text_${lang}`];
     return `    <article class="rvp__item grid" id="${r.id}" aria-labelledby="rv-${r.id}">
       <span class="label rvp__n">(${pad(i + 1)})</span>
-      <div class="rvp__body">
+${r.image ? `      ${reviewFigure(lang, up, r, 'rvp')}
+` : ''}      <div class="rvp__body">
         <h2 class="rvp__name" id="rv-${r.id}">${esc(r.name)}</h2>
 ${translated ? `        <p class="label rvp__tag">${T.translation}</p>
         <p class="large rvp__tr" lang="${lang}">${esc(r[`text_${lang}`])}</p>
         <p class="label rvp__tag">${T.original}</p>
 ` : ''}        <blockquote class="rvp__text${translated ? ' rvp__text--orig' : ''}" cite="${esc(r.source_url)}" lang="${r.language}"><p${translated ? '' : ' class="large"'}>${esc(r.text)}</p></blockquote>
-        <footer class="label rvp__src"><cite><a class="ulink" href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(T.review(r.source))} ↗</a></cite>${r.date ? `<time datetime="${r.date}">${esc(pressMonth(lang, r.date))}</time>` : ''}<span>${esc(T.unedited)}</span></footer>
+        <footer class="label rvp__src"><cite><a class="ulink" href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(T.review(r.source))} ↗</a></cite>${r.date ? `<time datetime="${r.date}">${esc(pressMonth(lang, r.date))}</time>` : ''}<span>${esc(T.unedited)}</span>${r.project ? `<a class="ulink" href="${up}${projectPath(lang, r.project)}">${esc(T.project)}: ${esc(bySlug.get(r.project).name)} →</a>` : ''}</footer>
       </div>
     </article>`;
   }).join('\n');
