@@ -1186,6 +1186,7 @@ const RV = {
     review: (s) => `${s} review`, unedited: 'Published text, unedited.',
     excerpt: 'Excerpt', full: 'Read the full review', aside: "(In a client's words)",
     figcap: 'Working notes over a floor plan', project: 'The project',
+    translation: '(English translation by Studio CAVA)', original: (l) => `(Original in ${{ en: 'English', es: 'Spanish' }[l]})`,
     note: 'We only publish reviews our clients wrote themselves, with a link to where they first published them. Each text appears exactly as written; excerpts and translations say so.',
   },
   es: {
@@ -1195,7 +1196,7 @@ const RV = {
     description: 'Lo que cuentan los clientes de Studio CAVA, arquitectos en Costa Rica, sobre trabajar con el estudio: sus reseñas completas, tal como las publicaron.',
     review: (s) => `Reseña en ${s}`, unedited: 'Texto tal como se publicó, sin editar.',
     excerpt: 'Fragmento traducido del inglés', full: 'Leer la reseña completa', aside: '(En palabras de un cliente)',
-    translation: '(Traducción al español de Studio CAVA)', original: '(Original en inglés)',
+    translation: '(Traducción al español de Studio CAVA)', original: (l) => `(Original en ${{ en: 'inglés', es: 'español' }[l]})`,
     figcap: 'Notas de trabajo sobre una planta', project: 'El proyecto',
     note: 'Solo publicamos reseñas que escribieron nuestros clientes, con un enlace al lugar donde las publicaron. Cada texto aparece tal como lo escribieron; los fragmentos y las traducciones lo indican.',
   },
@@ -1276,7 +1277,7 @@ ${r.image ? `      ${reviewFigure(lang, up, r, 'rvp')}
         <h2 class="rvp__name" id="rv-${r.id}">${esc(r.name)}</h2>
 ${translated ? `        <p class="label rvp__tag">${T.translation}</p>
         <p class="large rvp__tr" lang="${lang}">${esc(r[`text_${lang}`])}</p>
-        <p class="label rvp__tag">${T.original}</p>
+        <p class="label rvp__tag">${T.original(r.language)}</p>
 ` : ''}        <blockquote class="rvp__text${translated ? ' rvp__text--orig' : ''}" cite="${esc(r.source_url)}" lang="${r.language}"><p${translated ? '' : ' class="large"'}>${esc(r.text)}</p></blockquote>
         <footer class="label rvp__src">${reviewStars(lang, r)}<cite><a class="ulink" href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(T.review(r.source))} ↗</a></cite>${r.date ? `<time datetime="${r.date.slice(0, 7)}">${esc(pressMonth(lang, r.date))}</time>` : ''}<span>${esc(T.unedited)}</span>${r.project ? `<a class="ulink" href="${up}${projectPath(lang, r.project)}">${esc(T.project)}: ${esc(bySlug.get(r.project).name)} →</a>` : ''}</footer>
       </div>

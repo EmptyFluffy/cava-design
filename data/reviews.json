@@ -10,7 +10,7 @@
       "date": "2026-12-08",
       "date_note": "Google showed the review as posted two days before 2026-12-10; shown by month only.",
       "rating": 5,
-      "rating_note": "5 out of 5 on Google, confirmed by Carlos Vinocour on 2026-12-10. Shown as small stars only; never in the structured data.",
+      "rating_note": "5 out of 5 on Google, checked on Google Maps on 2026-12-10 (and confirmed by Carlos Vinocour). Shown as small stars only; never in the structured data.",
       "project": "kauhane-house",
       "image": "kauhane-house/20",
       "project_note": "Confirmed by Carlos Vinocour on 2026-12-10: the residential project in Playa Grande is Kauhane House. The project page itself does not name the client.",
@@ -45,6 +45,63 @@
           "es": "Como yo estaba a distancia, confié plenamente en el equipo de diseño y en el constructor recomendado. El resultado habla por sí solo."
         }
       }
+    },
+    {
+      "id": "abigail-rose",
+      "name": "Abigail Rose",
+      "source": "Google",
+      "source_url": "https://share.google/ZpFCCAopqVrelyVUq",
+      "language": "en",
+      "date": null,
+      "date_note": "Google showed it as posted 'a month ago' on 2026-12-10, which does not fix the month, so no date is shown.",
+      "rating": 5,
+      "rating_note": "5 out of 5 on Google, checked on Google Maps on 2026-12-10.",
+      "project": null,
+      "approved": {
+        "by": "Carlos Vinocour",
+        "on": "2026-12-10"
+      },
+      "text": "Beautiful designs and great service!!",
+      "text_es": "¡¡Diseños hermosos y un gran servicio!!",
+      "excerpts": {}
+    },
+    {
+      "id": "grace-celebertti",
+      "name": "Grace Celebertti",
+      "source": "Google",
+      "source_url": "https://share.google/myojthAdYsJfV8V3M",
+      "language": "en",
+      "date": null,
+      "date_note": "Google showed it as posted 'a month ago' on 2026-12-10, which does not fix the month, so no date is shown.",
+      "rating": 5,
+      "rating_note": "5 out of 5 on Google, checked on Google Maps on 2026-12-10.",
+      "project": null,
+      "approved": {
+        "by": "Carlos Vinocour",
+        "on": "2026-12-10"
+      },
+      "text": "excellent team. they were easy to work with and did a great job with my house",
+      "text_es": "Excelente equipo. Fue fácil trabajar con ellos e hicieron un gran trabajo con mi casa.",
+      "excerpts": {}
+    },
+    {
+      "id": "d-molina",
+      "name": "D. Molina",
+      "source": "Google",
+      "source_url": "https://share.google/XvU2yFgMdsdxdYtNT",
+      "language": "es",
+      "date": null,
+      "date_note": "Google showed it as posted 'a month ago' on 2026-12-10, which does not fix the month, so no date is shown.",
+      "rating": 5,
+      "rating_note": "5 out of 5 on Google, checked on Google Maps on 2026-12-10.",
+      "project": null,
+      "approved": {
+        "by": "Carlos Vinocour",
+        "on": "2026-12-10"
+      },
+      "text": "Excelente equipo de diseño, fueron muy eficientes con el proceso de permisos y construcción. Me ayudaron mucho en la renovación de mi casa en Cartago.",
+      "text_en": "An excellent design team; they were very efficient with the permit and construction process. They helped me a lot with the renovation of my house in Cartago.",
+      "excerpts": {}
     }
   ]
 }
