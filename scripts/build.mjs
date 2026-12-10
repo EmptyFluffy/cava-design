@@ -1176,6 +1176,14 @@ for (const r of reviews) {
     if (ex.es && !(r.text_es ?? '').includes(ex.es)) throw new Error(`data/reviews.json: the ${where} Spanish excerpt of ${r.id} is not word for word in its translation`);
   }
 }
+// a thematic home page carries a review only when it shows the reviewer's house (`review` in data/expressions.json)
+for (const x of expressions.filter((o) => o.review)) {
+  const r = reviews.find((o) => o.id === x.review.id), at = `data/expressions.json: ${x.key}'s review`;
+  if (!r) throw new Error(`${at} (${x.review.id}) is not an approved review`);
+  if (!r.excerpts?.[x.review.excerpt]) throw new Error(`${at} names an excerpt it does not have (${x.review.excerpt})`);
+  if (!r.project || !x.projects.some((o) => o.slug === r.project)) throw new Error(`${at} is about a house this page does not show (${r.project})`);
+  if (x.review.image && !sizes[`${r.project}/${x.review.image}`]) throw new Error(`${at} names a photo its house does not have (${x.review.image})`);
+}
 const reviewsPath = (lang) => (lang === 'en' ? 'reviews/' : 'es/resenas/');
 const RV = {
   en: {
@@ -1223,9 +1231,9 @@ function reviewQuote(lang, up, r, where, cls) {
 }
 // the review's picture: its house, named and linked, once the project is confirmed; until then the studio's own
 // working notes, so no house is passed off as the reviewer's
-function reviewFigure(lang, up, r, cls) {
-  if (r.image) {
-    const [slug, n] = r.image.split('/'), p = bySlug.get(slug);
+function reviewFigure(lang, up, r, cls, image = r.image) {
+  if (image) {
+    const [slug, n] = image.split('/'), p = bySlug.get(slug);
     return `<figure class="${cls}__fig">
       ${picture(up, slug, Number(n), altOf(lang, p, Number(n)), '(min-width: 768px) 40vw, 92vw')}
       <figcaption class="label ${cls}__figcap"><a class="ulink" href="${up}${projectPath(lang, slug)}">${esc(p.name)}</a><span aria-hidden="true">, </span><span>${esc(placeOf(lang, p))}</span></figcaption>
@@ -1236,17 +1244,18 @@ function reviewFigure(lang, up, r, cls) {
       <figcaption class="label ${cls}__figcap">${esc(RV[lang].figcap)}</figcaption>
     </figure>`;
 }
-// the home, just before the closing statement (between <!-- review --> markers in site/index.html)
-function homeReview(lang, up, page = `${up}${reviewsPath(lang)}`) {
-  const r = featuredReview, T = RV[lang];
-  if (!r || !r.excerpts?.home) return '<!-- review --><!-- /review -->';
+// the home, just before the closing statement (between <!-- review --> markers in site/index.html); the thematic
+// homes put theirs in the same place, with the excerpt and photo their data names
+function homeReview(lang, up, page = `${up}${reviewsPath(lang)}`, r = featuredReview, where = 'home', image = r?.image) {
+  const T = RV[lang];
+  if (!r || !r.excerpts?.[where]) return '<!-- review --><!-- /review -->';
   return `<!-- review -->
   <section class="rv grid" id="reviews" aria-labelledby="rv-title">
     <span class="label rv__label">${T.label}</span>
-    ${reviewFigure(lang, up, r, 'rv')}
+    ${reviewFigure(lang, up, r, 'rv', image)}
     <div class="rv__body">
       <h2 class="h3 rv__h" id="rv-title">${esc(T.h2)}</h2>
-    ${reviewQuote(lang, up, r, 'home', 'rv')}
+    ${reviewQuote(lang, up, r, where, 'rv')}
       <p class="label rv__more"><a class="ulink" href="${page}#${r.id}">${esc(T.full)} →</a></p>
     </div>
   </section>
@@ -4526,7 +4535,9 @@ ${(x.links ?? []).map((l) => `      <li><a class="ulink" href="${up}${l.href[lan
   const intro = cut('  <section class="proj__text', '  <section class="works"');
   const works = cut('  <section class="works"', '  <section class="interiors');
   const detail = cut('  <section class="interiors', '  <section class="svc-home grid" aria-labelledby="xp-svc">') + cut('  <nav class="tw__sec grid" aria-labelledby="xp-towns">', '  <section class="cta');
-  html = html.replace(/  <!-- review -->[\s\S]*?<!-- \/review -->\n\n/, '');
+  // the review the page names, where the home has its own; a page without one has none
+  const rv = x.review && reviews.find((o) => o.id === x.review.id);
+  html = html.replace(/  <!-- review -->[\s\S]*?<!-- \/review -->\n\n/, () => (rv ? `  ${homeReview(lang, up, undefined, rv, x.review.excerpt, x.review.image ? `${rv.project}/${x.review.image}` : rv.image)}\n\n` : ''));
   swap(/<main class="page">/, `<main class="page xp" data-expression="${x.key}">`);
   swap(/  <section class="about"[\s\S]*?<\/section>\n/, intro);
   swap(/  <section class="works"[\s\S]*?<\/section>\n/, works);

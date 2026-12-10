@@ -212,7 +212,12 @@
       "linkFrom": [
         "service:architecture",
         "service:interiors"
-      ]
+      ],
+      "review": {
+        "id": "tom-ammirati",
+        "excerpt": "home",
+        "image": 20
+      }
     },
     {
       "key": "tropical",
@@ -431,7 +436,12 @@
       "linkFrom": [
         "service:sustainable-design",
         "service:architecture"
-      ]
+      ],
+      "review": {
+        "id": "tom-ammirati",
+        "excerpt": "home",
+        "image": 17
+      }
     },
     {
       "key": "hospitality",
@@ -885,7 +895,12 @@
         "service:permits",
         "service:lot-study",
         "service:construction-supervision"
-      ]
+      ],
+      "review": {
+        "id": "tom-ammirati",
+        "excerpt": "studio",
+        "image": 9
+      }
     }
   ]
 }
