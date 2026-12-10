@@ -1206,11 +1206,18 @@ const featuredReview = reviews[0] ?? null;
 const quoteIn = (lang, r, where) => (lang === r.language ? r.excerpts[where].en : r.excerpts[where][lang]);
 const quoteLang = (lang, r) => (lang === r.language ? r.language : lang);
 const excerptLabel = (lang, r) => (lang === r.language ? RV[lang].excerpt : RV[lang].excerpt);
+// five small stars, filled to the rating, read out as words; never in the structured data
+const STAR = 'M12 2.6l2.9 6 6.6.95-4.8 4.65 1.13 6.55L12 17.65 6.17 20.75 7.3 14.2 2.5 9.55l6.6-.95z';
+function reviewStars(lang, r) {
+  if (!r.rating) return '';
+  const label = lang === 'en' ? `Rated ${r.rating} out of 5` : `Calificación: ${r.rating} de 5`;
+  return `<span class="rv-stars" role="img" aria-label="${label}"><svg viewBox="0 0 124 24" aria-hidden="true" focusable="false">${[0, 1, 2, 3, 4].map((i) => `<path d="${STAR}" transform="translate(${i * 25} 0)"${i < r.rating ? '' : ' class="rv-stars__off"'}/>`).join('')}</svg></span>`;
+}
 function reviewQuote(lang, up, r, where, cls) {
   const T = RV[lang];
   return `<figure class="${cls}__quote">
       <blockquote${lang === r.language ? ` cite="${esc(r.source_url)}"` : ''} lang="${quoteLang(lang, r)}"><p>“${esc(quoteIn(lang, r, where))}”</p></blockquote>
-      <figcaption class="${cls}__by"><span class="${cls}__name">${esc(r.name)}</span><span class="label ${cls}__meta"><cite>${esc(T.review(r.source))}</cite> · ${esc(excerptLabel(lang, r))}</span></figcaption>
+      <figcaption class="${cls}__by"><span class="${cls}__name">${esc(r.name)}</span><span class="label ${cls}__meta">${reviewStars(lang, r)}<cite>${esc(T.review(r.source))}</cite> · ${esc(excerptLabel(lang, r))}</span></figcaption>
     </figure>`;
 }
 // the review's picture: its house, named and linked, once the project is confirmed; until then the studio's own
@@ -1271,7 +1278,7 @@ ${translated ? `        <p class="label rvp__tag">${T.translation}</p>
         <p class="large rvp__tr" lang="${lang}">${esc(r[`text_${lang}`])}</p>
         <p class="label rvp__tag">${T.original}</p>
 ` : ''}        <blockquote class="rvp__text${translated ? ' rvp__text--orig' : ''}" cite="${esc(r.source_url)}" lang="${r.language}"><p${translated ? '' : ' class="large"'}>${esc(r.text)}</p></blockquote>
-        <footer class="label rvp__src"><cite><a class="ulink" href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(T.review(r.source))} ↗</a></cite>${r.date ? `<time datetime="${r.date}">${esc(pressMonth(lang, r.date))}</time>` : ''}<span>${esc(T.unedited)}</span>${r.project ? `<a class="ulink" href="${up}${projectPath(lang, r.project)}">${esc(T.project)}: ${esc(bySlug.get(r.project).name)} →</a>` : ''}</footer>
+        <footer class="label rvp__src">${reviewStars(lang, r)}<cite><a class="ulink" href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(T.review(r.source))} ↗</a></cite>${r.date ? `<time datetime="${r.date}">${esc(pressMonth(lang, r.date))}</time>` : ''}<span>${esc(T.unedited)}</span>${r.project ? `<a class="ulink" href="${up}${projectPath(lang, r.project)}">${esc(T.project)}: ${esc(bySlug.get(r.project).name)} →</a>` : ''}</footer>
       </div>
     </article>`;
   }).join('\n');

@@ -2767,7 +2767,12 @@ body.dark { background: #080807; color: #fcfcfc; color-scheme: dark; }
 .rv__name, .st-rv__name { font-size: var(--f-large); font-weight: var(--w-strong); letter-spacing: -0.02em; line-height: 1.15; }
 .rv__meta, .st-rv__meta { color: var(--dark-grey); }
 .rv cite, .st-rv cite, .rvp cite { font-style: normal; }
-.footer__rv { white-space: nowrap; }   /* on a phone the link takes its own line whole */
+.footer__rv { white-space: nowrap; }
+/* the rating: five small stars at the size of the label's capitals, in ink, before where it was published */
+.rv-stars { display: inline-block; vertical-align: -0.04em; margin-right: 0.65em; line-height: 0; }
+.rv-stars svg { display: block; height: 0.74em; width: auto; fill: var(--black); }
+.rv-stars__off { fill: var(--grey); }
+.rvp__src .rv-stars { align-self: center; margin-right: 0.25rem; }   /* on a phone the link takes its own line whole */
 .rv__more, .st-rv__more { margin: 0; }
 .st-rv { margin: 0 var(--margin); padding: var(--s-3) 0 var(--pad-v); border-top: 1px solid var(--grey); row-gap: var(--s-2); align-items: start; }
 .st-rv__label { grid-column: 1 / span 4; margin: 0; }
