@@ -4318,6 +4318,14 @@ ${projects.map((p) => L(projectPath('en', p.slug), p.name, `${p.type.toLowerCase
 ${L(servicesPath('en'), 'Services')}
 ${services.map((s) => L(servicePath('en', s), s.en.name)).join('\n')}
 
+## Specializations
+
+${expressions.flatMap((x) => ['en', 'es'].map((lang) => L(exprPath(lang, x), x.title[lang].replace(/ \| (?:Studio )?CAVA$/, '')))).join('\n')}
+
+## Project cost examples
+
+${scenarios.flatMap((sc) => ['en', 'es'].map((lang) => L(scenarioPath(lang, sc), sc[lang].name))).join('\n')}
+
 ## Building in Costa Rica
 
 ${L(townsPath('en'), 'Where we work', `${towns.length} towns, each with its climate, permits and costs`)}
