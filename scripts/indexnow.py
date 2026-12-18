@@ -125,6 +125,9 @@ def main():
     if not args.submit:
         print("\n".join(sorted(current | deleted)))
         return
+    if not current and not deleted:
+        print('No changed canonical URLs; no submission needed.')
+        return
     # Never submit preview URLs, and do not submit until the production key exists.
     key_url = f"{ORIGIN}/{KEY}.txt"
     for attempt in range(6):
