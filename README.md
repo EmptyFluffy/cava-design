@@ -71,6 +71,8 @@ python3 scripts/sun-map.py <unzipped Global Solar Atlas CR GeoTIFFs>  # overlay 
 
 **To add a town:** add it to `data/towns.json` (name, a geocoding query, region, whether it is on the coast), run the three commands, check the canton it found, commit. The text is written in `scripts/towns-text.mjs`. The build also writes `sitemap.xml` (every page with its pair in the other language) and `robots.txt`.
 
+**Editorial layout (one town at a time):** a town listed in `scripts/town-editorial.mjs` (today only Uvita) is built by `editorialTownPage()` instead of the standard layout: editorial sections and selected projects first, then the same climate, sun, wind, building and permit data grouped in one section with the long parts in `<details>`. It keeps the town's title, description, H1, JSON-LD and links, and loads `assets/css/town-editorial.css` on that page only, so every other page builds byte for byte the same. Remove the town's entry to go back to the standard layout.
+
 ## Guides
 
 Long pages with numbered sources live in `data/guides/*.json` (both languages; `"sources": "en"` reuses the English list, and each source may carry `title_es`, `publisher_es`, `date_es`). `[3]` in any text becomes a link to source 3. Each guide sets where it lives (`dir`): the permits guide under `/guides/`, the gated-communities guide under `/architects/`. A town can carry its own permits section (`extra` in `data/towns.json`, as Papagayo does) that replaces the usual steps and two of its answers. Guides list themselves on `/guides/`, on where we work, on every town page and in the footer.

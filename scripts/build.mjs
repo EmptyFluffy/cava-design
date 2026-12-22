@@ -22,6 +22,7 @@ import { PAIRS, SAME } from './home-es.mjs';
 import { sunFacts, path as sunPath, SOLSTICE_JUNE, EQUINOX_MARCH, SOLSTICE_DECEMBER } from './sun.mjs';
 import { route as permitRoute, render as permitRender, TOWN_MUNI } from './permit-route.mjs';
 import { T as TT, area as townArea, MONTHS, MONTHS_SHORT, climate, paragraphs, faq, num, duration } from './towns-text.mjs';
+import { EDITORIAL } from './town-editorial.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
@@ -204,7 +205,8 @@ const measureTags = (up) => (TRACK.ga4 || TRACK.ads
 `
   : '');
 
-function head(lang, { title, description, paths, image, up, script, jsonld }) {
+// `css`: stylesheets a page adds after site.css (assets/css/), e.g. a town page's editorial layer
+function head(lang, { title, description, paths, image, up, script, jsonld, css }) {
   const t = UI[lang];
   // an approved title (data/seo.json) is used exactly as written; any other past 60 characters loses the brand,
   // since Google cuts the title there and results show the site's name above it
@@ -235,7 +237,8 @@ function head(lang, { title, description, paths, image, up, script, jsonld }) {
 <script>(()=>{const d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');if(d.hasAttribute('data-pre')&&!sessionStorage.getItem('cava-pre'))d.classList.add('is-pre')}catch(e){}})()</script>
 <link rel="preload" href="${up}assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/css/site.css?v=${assetVer('assets/css/site.css')}">
-${[].concat(script ?? [], booking && ![].concat(script ?? []).includes('booking.js') ? ['book-sheet.js'] : [], 'accordion.js', 'titles.js', 'info-sheet.js', 'motion.js').map((s) => `<script defer src="${up}assets/js/${s}?v=${assetVer(`assets/js/${s}`)}"></script>
+${[].concat(css ?? []).map((f) => `<link rel="stylesheet" href="${up}assets/css/${f}?v=${assetVer(`assets/css/${f}`)}">
+`).join('')}${[].concat(script ?? [], booking && ![].concat(script ?? []).includes('booking.js') ? ['book-sheet.js'] : [], 'accordion.js', 'titles.js', 'info-sheet.js', 'motion.js').map((s) => `<script defer src="${up}assets/js/${s}?v=${assetVer(`assets/js/${s}`)}"></script>
 `).join('')}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>
 ` : ''}${measureTags(up)}</head>
 <body class="sub">
@@ -1678,24 +1681,29 @@ function roseSvg(lang, t, sh, max, season) {
   const [N, E, S, W] = L.sun.compass;
   return `<svg viewBox="-125 -125 250 250" role="img" aria-label="${esc(L.wind.aria(t, season.replace(/[()]/g, '').toLowerCase()))}">${rings}<path class="rose__axis" d="M0 -${R}V${R}M-${R} 0H${R}"/>${petals}${ringLabel}<text class="rose__card" x="0" y="-108">${N}</text><text class="rose__card" x="113" y="4">${E}</text><text class="rose__card" x="0" y="116">${S}</text><text class="rose__card" x="-113" y="4">${W}</text></svg>`;
 }
-function windSection(lang, t, d, c, P) {
-  if (!d.station.windOk) return '';
+// the roses for the dry and the rainy season (or the whole year), with their legend and source
+function windRoses(lang, t, d, c) {
   const L = TT[lang];
   const dry = c.dry ? Array.from({ length: c.dry.n }, (_, k) => (c.dry.start + k) % 12) : [];
   const wet = Array.from({ length: 12 }, (_, m) => m).filter((m) => !dry.includes(m));
   const seasons = dry.length ? [[L.wind.dry, dry], [L.wind.wet, wet]] : [[L.wind.all, wet]];
   const shares = seasons.map(([label, months]) => [label, roseShares(d, months)]);
   const max = Math.max(...shares.flatMap(([, sh]) => sh.dirs.map((b) => b.reduce((x, y) => x + y, 0))));
-  return `    <section class="tw__sec grid" aria-labelledby="wind-title">
-      <h2 class="label tw__label" id="wind-title">${L.labels ? L.labels(t).wind : L.wind.label}</h2>
-      <figure class="roses tw__fig">
+  return `      <figure class="roses tw__fig">
         <div class="roses__row${shares.length === 1 ? ' roses__row--one' : ''}">
 ${shares.map(([label, sh]) => `          <figure class="rose">${roseSvg(lang, t, sh, max, label)}<figcaption class="label"><span>${label}</span><span class="rose__calm">${L.wind.calm(Math.round(sh.calm * 100))}</span></figcaption></figure>`).join('\n')}
         </div>
         <p class="rose__legend label">${L.wind.speeds.map((x, b) => `<span class="rose__key"><i class="rose__b${b}"></i>${x}</span>`).join('')}</p>
         <figcaption class="note">${esc(L.wind.caption(d.station))}</figcaption>
       </figure>
-      <div class="tw__text">
+`;
+}
+function windSection(lang, t, d, c, P) {
+  if (!d.station.windOk) return '';
+  const L = TT[lang];
+  return `    <section class="tw__sec grid" aria-labelledby="wind-title">
+      <h2 class="label tw__label" id="wind-title">${L.labels ? L.labels(t).wind : L.wind.label}</h2>
+${windRoses(lang, t, d, c)}      <div class="tw__text">
 ${P.wind.map((x) => `        <p class="large">${esc(x)}</p>`).join('\n')}
       </div>
     </section>
@@ -1781,9 +1789,9 @@ function townBand(lang, up, t) {
 }
 // "Photo: Ana Pérez, CC BY-SA 4.0", for a photo whose licence asks for it
 const photoCredit = (lang, ph) => (ph?.license ? `${lang === 'en' ? 'Photo' : 'Foto'}: <a href="${esc(ph.url)}" target="_blank" rel="noopener">${esc(ph.by)}</a>, <a href="${esc(ph.license_url)}" target="_blank" rel="noopener">${esc(ph.license)}</a>, ${lang === 'en' ? 'cropped' : 'recortada'}` : '');
-function townHero(lang, up, t, muni, waText) {
+// `X`: the label, heading and text on the photo; a town with an editorial layer brings its own
+function townHero(lang, up, t, muni, waText, X = TT[lang].pitch(t, muni)) {
   const P = townPhoto(lang, up, t, { sz: '(min-width: 768px) 96vw, 100vw', eager: true });
-  const X = TT[lang].pitch(t, muni);
   const home = up + UI[lang].dir;
   const cap = P.project
     ? `<a href="${up}${projectPath(lang, P.project.slug)}">${esc(P.project.name)}</a>, ${lang === 'en' ? 'our project' : 'nuestro proyecto'}`
@@ -1859,6 +1867,9 @@ function townPage(lang, t) {
     ],
   };
   const fact = (k, v) => `        <div><dt>${k}</dt><dd>${esc(v)}</dd></div>`;
+  // a town with an editorial layer (scripts/town-editorial.mjs) keeps this head, data and structured data,
+  // and sets them out its own way
+  if (EDITORIAL[t.slug]?.[lang]) return editorialTownPage(lang, t, { L, d, c, s, muni, P, paths, up, waText, LB, work, est, Q, others, ld, fact });
   return head(lang, {
     title: L.title(t), description: L.description(t, d, c, muni), paths,
     image: `${imgBase(work[0].p.slug, 1)}-1600.webp`, up, script: ['project.js', 'climate-map.js', 'permit-flow.js'], jsonld: ld,
@@ -1973,17 +1984,231 @@ ${(Array.isArray(x.sources) ? x.sources : t.extra[x.sources].sources).map((s, k)
 `;
 }
 
+// A town page with an editorial layer (scripts/town-editorial.mjs). Same head, structured data, photo,
+// buttons, figures and tools as townPage(); the order changes: who we are and what we design there first,
+// then written sections that each stand on their own, our projects (with their real places), the studio,
+// working from abroad, the services, the lot and the cost, and the site data last, in one compact section
+// whose charts and tools open under <details>. Every town question stays word for word (the structured
+// data repeats them); the layer only adds its own.
+function editorialTownPage(lang, t, { L, d, c, s, muni, P, paths, up, waText, LB, work, est, Q, others, ld, fact }) {
+  const ED = EDITORIAL[t.slug][lang];
+  const fail = (m) => { throw new Error(`editorial ${t.slug} (${lang}): ${m}`); };
+  if (t.extra) fail('the layer does not set out a town\'s own permits section (data/towns.json "extra") yet');
+  const pr = (slug) => projects.find((p) => p.slug === slug) ?? fail(`no project ${slug}`);
+  const para = (x, ind) => `${ind}<p class="large">${esc(x)}</p>`;
+  const linkTo = (key) => {
+    if (key === 'studio') return studioPath(lang);
+    if (key === 'founder') return founderPath(lang);
+    if (key === 'intl') return exprPath(lang, expressions.find((x) => x.key === 'international') ?? fail('no international clients page'));
+    if (key.startsWith('service:')) return servicePath(lang, services.find((x) => x.slug.en === key.slice(8)) ?? fail(`no service ${key}`));
+    return fail(`unknown link ${key}`);
+  };
+  const linkList = (items, cls = 'te__links', ind = '        ') => (items.length ? `${ind}<ul class="${cls}">
+${items.map(([href, txt]) => `${ind}  <li><a class="ulink" href="${href}">${esc(txt)} →</a></li>`).join('\n')}
+${ind}</ul>
+` : '');
+  const figure = (f) => {
+    if (!f) return '';
+    const sz = '(min-width: 992px) 30vw, (min-width: 768px) 38vw, 92vw';
+    if (f.project) {
+      const p = pr(f.project);
+      return `      <figure class="te__fig">
+        ${picture(up, p.slug, f.n, altOf(lang, p, f.n), sz)}
+        <figcaption class="note te__cap"><a class="ulink" href="${up}${projectPath(lang, p.slug)}">${esc(p.name)}</a>, ${esc(tr(lang, p, 'location'))}</figcaption>
+      </figure>
+`;
+    }
+    return `      <figure class="te__fig">
+        ${procImg(lang, up, f.proc, sz)}
+        <figcaption class="note te__cap">${esc(f.cap)}</figcaption>
+      </figure>
+`;
+  };
+  const headOf = (x) => `      <div class="te__head">
+        <p class="label te__k">${esc(x.k)}</p>
+        <h2 class="te__h2" id="${x.id}-title">${esc(x.h2)}</h2>
+      </div>
+`;
+  // a written section: heading, paragraphs, links, and a photo when it has one
+  const section = (x, { p = x.p, links = (x.links ?? []).map(([k, txt]) => [up + linkTo(k), txt]) } = {}) => `    <section class="tw__sec grid te${x.fig ? '' : ' te--wide'}" id="${x.id}" aria-labelledby="${x.id}-title">
+${headOf(x)}      <div class="te__text">
+${p.map((y) => para(y, '        ')).join('\n')}
+${linkList(links)}      </div>
+${figure(x.fig)}    </section>
+`;
+
+  // our projects, each in its own place
+  const PJ = ED.projects;
+  const projectsSec = `    <section class="tw__sec grid te te--projects" id="${PJ.id}" aria-labelledby="${PJ.id}-title">
+${headOf(PJ)}      <div class="te__text te__text--wide">
+${para(PJ.intro, '        ')}
+      </div>
+      <ol class="te-proj" role="list">
+${PJ.items.map((it) => { const p = pr(it.slug); const href = up + projectPath(lang, p.slug); return `        <li class="te-proj__item">
+          <a class="te-proj__media" href="${href}" tabindex="-1" aria-hidden="true">${picture(up, p.slug, it.n, altOf(lang, p, it.n), '(min-width: 992px) 30vw, (min-width: 768px) 46vw, 92vw')}</a>
+          <div class="te-proj__body">
+            <h3 class="te-proj__h"><a class="ulink" href="${href}">${esc(p.name)}</a></h3>
+            <p class="label te-proj__place">${esc(it.place)}</p>
+${it.p.map((y) => `            <p>${esc(y)}</p>`).join('\n')}
+          </div>
+        </li>`; }).join('\n')}
+      </ol>
+    </section>
+`;
+
+  // the services, as the home page lists them
+  const S = SVT[lang];
+  const servicesSec = services.length ? `    <section class="tw__sec grid te te--svc" aria-labelledby="sv-title">
+      <div class="te__head sv__intro">
+        <h2 class="label" id="sv-title">${S.here(esc(t.name))}</h2>
+        <p class="sv__lead">${esc(S.lead)}</p>
+        <p class="sv__text">${esc(S.leadText)}</p>
+        <a class="label ulink sv__all" href="${up}${servicesPath(lang)}">${S.allSvc} →</a>
+      </div>
+      <ol class="svc-home__list te__svc">
+${services.map((x, i) => { const T = x[lang]; return `        <li><a class="svc-home__row" href="${up}${servicePath(lang, x)}"><span class="label">(${pad(i + 1)})</span><span class="svc-home__name">${esc(T.name)}</span><span class="svc-home__card">${esc(svcLocal(lang, t, muni, x, plain(T.card)))}</span><span class="svc-home__meta label">${esc(T.time)} · ${esc(T.fee)}</span><span class="svc-home__go" aria-hidden="true">→</span></a></li>`; }).join('\n')}
+      </ol>
+    </section>
+` : '';
+
+  // the cost: the estimator's figure first, the links the building section had
+  const CO = ED.costs;
+  const costLinks = [
+    ...(costs ? [[up + townCostPath(lang, t.slug), ET[lang].town(t.name)]] : []),
+    ...(land?.towns[t.slug] ? [[up + landTownPath(lang, t.slug), LT[lang].town(t.name)]] : []),
+  ];
+  const costsSec = section(CO, { p: [...(est ? [CO.lead(usdK(est.total[0]), usdK(est.total[2]))] : []), ...CO.p], links: costLinks });
+
+  // the site data: the facts, then six entries; the charts and the permit tool open under <details>
+  const TC = ED.tech;
+  const M = MONTHS[lang];
+  const pl = (xs) => xs.filter(Boolean).map((y) => para(y, '            ')).join('\n');
+  const more = (label, inner) => `
+          <details class="faq__item tc__more">
+            <summary class="faq__q"><span class="tc__more-t">${esc(label)}</span><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="faq__a tc__more-a">
+${inner}            </div>
+          </details>`;
+  const entry = (i, body, after = '', id = '') => `        <li class="tc__item"${id ? ` id="${id}"` : ''}>
+          <span class="label tc__n" aria-hidden="true">(${pad(i + 1)})</span>
+          <h3 class="tc__h">${esc(TC.titles[i])}</h3>
+          <div class="tc__body">
+${body}
+          </div>${after}
+        </li>`;
+  const rainYear = c.wet ? TC.rainYear(num(lang, c.total), c.wetShare, M[c.wet.start], M[(c.wet.start + c.wet.n - 1) % 12]) : null;
+  const tool = permitGuide && TOWN_MUNI[t.slug];
+  const PRL = PR[lang];
+  const guideLinks = guides.map((g) => [up + guidePath(lang, g), g[lang].link]);
+  const entries = [
+    entry(0, `${pl([[rainYear, P.year[0]].filter(Boolean).join(' '), ...P.year.slice(1), TC.rainMeans])}
+${rainChart(lang, t, d, c).replace(/\n$/, '')}`),
+    entry(1, pl(P.sun.slice(0, 2)), more(TC.more.sun, `${sunDiagram(lang, t, d)}      <div class="tw__text">
+${P.sun.slice(2).map((y) => para(y, '        ')).join('\n')}
+      </div>
+`)),
+    entry(2, pl(P.wind), d.station.windOk ? more(TC.more.wind, `${windRoses(lang, t, d, c)}${climateMap(lang, { center: d.coords, zoom: 8.2, where: t.name, pins: towns.map((o) => ({ n: o.name, c: townData.towns[o.slug].coords, h: o.slug === t.slug ? '' : `../${o.slug}/`, here: o.slug === t.slug })) })}`) : ''),
+    entry(3, pl(P.build)),
+    entry(4, [P.note, P.zmt].filter(Boolean).map((y) => `            <p class="large">${cite(y)}</p>`).join('\n')),
+    entry(5, tool
+      ? `${pl([PRL.hereText(t.name, muni)])}
+${linkList(guideLinks, 'tc__links', '            ').replace(/\n$/, '')}`
+      : `${pl([PRL.farText(t.name, muni)])}
+            <ol class="tw__steps">
+${P.steps.map(([h, x], i) => `              <li><span class="label">(${pad(i + 1)})</span><h4>${esc(h)}</h4><p>${esc(x)}</p></li>`).join('\n')}
+            </ol>
+${linkList(guideLinks, 'tc__links', '            ').replace(/\n$/, '')}`,
+    tool ? more(PRL.hereTitle(t.name), `              <p class="label prh__tool">${PRL.tool}</p>
+              <ol class="prh__how">
+${PRL.how.map((x, i) => `                <li><span class="label">(${i + 1})</span><span>${esc(x)}</span></li>`).join('\n')}
+              </ol>
+${permitWidget(lang, up, { town: t.slug }, `${up}${guidePath(lang, permitGuide)}#source-`)}`) : '', 'permits'),
+  ];
+  const techSec = `    <section class="tw__sec grid te te--tech" id="${TC.id}" aria-labelledby="${TC.id}-title">
+${headOf(TC)}      <div class="te__text te__text--wide">
+${para(TC.lead, '        ')}
+      </div>
+      <figure class="pmap te__pmap" data-pmap data-lng="${d.coords[0]}" data-lat="${d.coords[1]}" data-label="${esc(t.name)}" data-pin="exact">
+        <div class="pmap__canvas" role="img" aria-label="${esc(lang === 'en' ? `Map of ${t.name} and the coast around it` : `Mapa de ${t.name} y sus alrededores`)}"></div>
+        <figcaption class="pmap__cap label"><span>${esc(t.name)}</span><span class="pmap__note">${d.coords[1].toFixed(3)}° N, ${Math.abs(d.coords[0]).toFixed(3)}° ${lang === 'en' ? 'W' : 'O'}</span></figcaption>
+      </figure>
+      <dl class="sheet te__sheet">
+${[
+  fact(L.facts.canton, d.canton === d.province ? d.canton : L.facts.cantonV(d)),
+  fact(L.facts.permits, muni.replace(/^(the|la|el) /, '')),
+  fact(L.facts.elevation, L.facts.elevationV(d)),
+  fact(L.facts.rain, L.facts.rainV(c)),
+  fact(L.facts.dry, L.facts.dryV(c)),
+  fact(L.facts.lir, L.facts.road(d.roads.LIR)),
+  fact(L.facts.sjo, L.facts.road(d.roads.SJO)),
+  fact(L.facts.sun, L.facts.sunV(d)),
+  fact(L.facts.pv, L.facts.pvV(d)),
+].join('\n')}
+      </dl>
+      <ol class="tc" role="list">
+${entries.join('\n')}
+      </ol>
+      <p class="note te__sources">${esc(L.sources(fetchedLabel(lang), d.station))}</p>
+    </section>
+`;
+
+  // the questions: the town's, word for word, with the layer's own placed among them
+  const seen = new Set();
+  const faqItems = ED.faq.order.map((k) => {
+    if (typeof k === 'number') { if (!Q[k] || seen.has(k)) fail(`question ${k}`); seen.add(k); return Q[k]; }
+    return ED.faq.add[k] ?? fail(`no question "${k}"`);
+  });
+  if (seen.size !== Q.length) fail('the questions leave out one the structured data carries');
+
+  return head(lang, {
+    title: L.title(t), description: L.description(t, d, c, muni), paths,
+    image: `${imgBase(work[0].p.slug, 1)}-1600.webp`, up, script: ['project.js', 'climate-map.js', 'permit-flow.js'], jsonld: ld, css: 'town-editorial.css',
+  }) + `<div id="top"></div>
+${bar(lang, up, paths, 'towns')}
+<main class="page">
+  <article class="tw" aria-labelledby="tw-title">
+    <header class="proj__head cq">
+      <p class="label proj__crumb"><a class="ulink" href="../">${L.crumb}</a><span>(${regions[t.region][lang]})</span></p>
+      <h1 class="tw__title" id="tw-title"><span class="label tw__kicker">${L.kicker}</span> <span class="display">${esc(townArea(lang, t))}</span></h1>
+    </header>
+${townHero(lang, up, t, muni, waText, ED.pitch)}    <section class="tw__intro grid">
+      <div class="tw__lead">
+        <p class="tw__standfirst">${esc(ED.intro[0])}</p>
+${ED.intro.slice(1).map((y) => para(y, '        ')).join('\n')}
+        <p class="large">${esc(L.intro(t, d, c, muni)[1])}</p>
+      </div>
+    </section>
+${ED.sections.map((x) => section(x)).join('')}${projectsSec}${section(ED.studio)}${section(ED.abroad)}${servicesSec}${section(ED.lot)}${costsSec}${techSec}    <section class="tw__sec grid" aria-labelledby="faq-title">
+      <h2 class="label tw__label" id="faq-title">${LB.faq}</h2>
+      <div class="faq">
+${faqItems.map(([q, a]) => faqItem(q, esc(a))).join('\n')}
+      </div>
+    </section>
+    <nav class="tw__sec grid" aria-labelledby="near-title">
+      <h2 class="label tw__label" id="near-title">${LB.nearby}</h2>
+      <ul class="near">
+${others.map(({ o, km: dist }) => `        <li><a class="ulink" href="../${o.slug}/">${esc(o.name)}</a><span class="label">${L.nearby.km(Math.round(dist))}</span></li>`).join('\n')}
+        <li><a class="ulink near__all" href="../">${L.nearby.all} →</a></li>
+      </ul>
+    </nav>
+  </article>
+${contact(lang, waText, up, `?town=${t.slug}`).replace(UI[lang].reach.text, esc(L.reach(t)))}</main>
+${footer(lang, up, paths)}${waButton(lang, waText)}${end}`;
+}
+
 // ---------- /architects/ and /es/arquitectos/: where we work ----------
 // The services as cards, the heading in the first cell. On a town's page the lot study names the town and
 // the permits name its council.
+// a service's one line, said for a town: the lot study names the town, the permits its council
+const svcLocal = (lang, t, muni, s, txt) => {
+  if (!t) return txt;
+  if (s.slug.en === 'lot-study') return txt.replace(lang === 'en' ? /^Before you buy:/ : /^Antes de comprar:/, lang === 'en' ? `Before you buy in ${t.name}:` : `Antes de comprar en ${t.name}:`);
+  if (s.slug.en === 'permits') return txt.replace(lang === 'en' ? 'the municipality' : 'la municipalidad', muni);
+  return txt;
+};
 function serviceCards(lang, up, t = null, muni = null) {
   const S = SVT[lang];
-  const local = (s, txt) => {
-    if (!t) return txt;
-    if (s.slug.en === 'lot-study') return txt.replace(lang === 'en' ? /^Before you buy:/ : /^Antes de comprar:/, lang === 'en' ? `Before you buy in ${t.name}:` : `Antes de comprar en ${t.name}:`);
-    if (s.slug.en === 'permits') return txt.replace(lang === 'en' ? 'the municipality' : 'la municipalidad', muni);
-    return txt;
-  };
+  const local = (s, txt) => svcLocal(lang, t, muni, s, txt);
   return `    <section class="${t ? 'tw__sec ' : ''}sv${t ? '' : ' sv--page'}" aria-labelledby="sv-title">
       <div class="sv__intro">
         <h2 class="label" id="sv-title">${t ? S.here(esc(t.name)) : S.ours}</h2>

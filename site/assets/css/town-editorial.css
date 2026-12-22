@@ -1,0 +1,102 @@
+/* Studio CAVA: the editorial layer of a town page (scripts/town-editorial.mjs). Loaded only by the town
+   pages that have one (Uvita, December 2026), after site.css, so no other page changes.
+   Written sections sit on the town grid: the label and heading in the first four columns, the text in the
+   next four, a photo in the last four. The site data becomes one section of short numbered entries; the
+   charts and tools open beneath them with the native <details> the questions already use. */
+
+/* ---------- a written section ---------- */
+.te { row-gap: 1.25rem; }
+.te__head { grid-column: 1 / span 4; grid-row: 1; display: grid; gap: 0.75rem; align-content: start; justify-items: start; }
+.te__k { margin: 0; color: var(--dark-grey); }
+.te__h2 { margin: 0; max-width: 16ch; font-size: var(--f-h4); font-weight: var(--w-strong); letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+.te__text { grid-column: 5 / span 4; grid-row: 1; display: grid; gap: 1em; align-content: start; }
+.te__text > p { margin: 0; text-wrap: pretty; }
+.te--wide .te__text, .te__text--wide { grid-column: 5 / -1; max-width: 46rem; }
+.te__fig { grid-column: 9 / -1; grid-row: 1; margin: 0; }
+.te__fig img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--light-grey); }
+.te__cap { margin-top: 0.6rem; }
+.te__cap a { color: var(--dark-grey); }
+.te__links { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
+.te__links a { font-size: var(--f-main); }
+
+/* ---------- selected projects: photo and text side by side, one row each ---------- */
+.te-proj { grid-column: 5 / -1; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--grey); }
+.te-proj__item { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 1rem; align-items: start; padding: var(--s-2) 0; border-top: 1px solid var(--grey); }
+.te-proj__media { display: block; overflow: hidden; background: var(--light-grey); }
+.te-proj__media img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 1.2s var(--ease); }
+.te-proj__media:hover img { transform: scale(1.035); }
+.te-proj__body { display: grid; gap: 0.7rem; align-content: start; }
+.te-proj__h { margin: 0; font-size: var(--f-h4); font-weight: var(--w-strong); letter-spacing: -0.02em; line-height: 1.1; }
+.te-proj__place { margin: 0 0 0.2rem; color: var(--dark-grey); }
+.te-proj__body > p:not(.label) { margin: 0; max-width: 34rem; line-height: 1.35; text-wrap: pretty; }
+
+/* ---------- services: the home page's list, here beside its heading ---------- */
+.te__svc { grid-row: 1; }
+.te--svc .sv__all { margin-top: 0.4rem; }
+
+/* ---------- the site data: facts, then six numbered entries ---------- */
+.te__pmap { grid-column: 1 / span 3; grid-row: 2 / span 2; align-self: start; }
+.te__sheet { grid-column: 5 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+.te__sheet > div { padding: 0.65rem 0; grid-template-columns: minmax(6.5rem, 1fr) 1.6fr; }
+.te__sheet dd { font-size: var(--f-main); }
+.tc { grid-column: 5 / -1; grid-row: 3; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--grey); }
+.tc__item { display: grid; grid-template-columns: 2.6rem minmax(0, 11.5rem) minmax(0, 1fr); column-gap: var(--gap); align-items: start; padding: 1.35rem 0 1.5rem; border-top: 1px solid var(--grey); scroll-margin-top: 5rem; }
+.tc__n { grid-column: 1; padding-top: 0.3rem; color: var(--dark-grey); font-variant-numeric: tabular-nums; }
+.tc__h { grid-column: 2; margin: 0; font-size: var(--f-large); font-weight: var(--w-strong); letter-spacing: -0.015em; line-height: 1.15; text-wrap: balance; }
+.tc__body { grid-column: 3; display: grid; gap: 0.8em; max-width: 46rem; }
+.tc__body > p { margin: 0; text-wrap: pretty; }
+/* the town figures carry their place on the town grid (grid-column: 5 / -1); here they fill the entry */
+.tc__body > *, .tc__more-a > * { grid-column: 1 / -1; }
+.tc__body .rain { margin-top: 0.6rem; }
+.tc__body .tw__steps { grid-column: auto; }
+.tc__links { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+/* the detail behind each entry: a quiet row with the sign the questions use */
+.tc__more { grid-column: 2 / -1; margin-top: 1.1rem; border-top: 0; }
+.tc__more > .faq__q { padding: 0.75rem 0 0.7rem; border-top: 1px solid var(--grey); }
+.tc__more[open] > .faq__q { border-bottom: 0; }
+.tc__more-t { font-size: var(--f-small); font-weight: var(--w-strong); text-transform: uppercase; line-height: 1.25; letter-spacing: -0.01em; }
+.tc__more .faq__sign { font-size: var(--f-large); }
+.tc__more > .faq__q:hover .tc__more-t { color: var(--dark-grey); }
+.tc__more-a { display: grid; gap: var(--s-2); padding: 0.6rem 0 0.4rem; }
+.tc__more-a .tw__text { max-width: 46rem; }
+.tc__more-a .tw__fig { margin: 0; }
+.tc__more-a .sunpath svg { max-width: 22rem; }
+.tc__more-a .prh__how { max-width: 46rem; }
+.te__sources { grid-column: 5 / -1; grid-row: 4; max-width: 46rem; margin: 0.4rem 0 0; }
+
+/* ---------- a laptop and a tablet ---------- */
+@media (max-width: 1199px) {
+  .tc__item { grid-template-columns: 2.4rem minmax(0, 1fr); row-gap: 0.7rem; }
+  .tc__h { grid-column: 2; }
+  .tc__body { grid-column: 2; }
+  .tc__more { grid-column: 2; margin-top: 0.5rem; }
+}
+@media (max-width: 991px) {
+  .te__head { grid-column: 1 / -1; }
+  .te__text { grid-column: 1 / span 7; grid-row: 2; }
+  .te__fig { grid-column: 8 / -1; grid-row: 2; }
+  .te--wide .te__text, .te__text--wide { grid-column: 1 / -1; grid-row: 2; }
+  .te-proj { grid-column: 1 / -1; }
+  .te__svc { grid-row: 2; }
+  .te__pmap { grid-column: 1 / span 4; grid-row: 3; }
+  .te__sheet { grid-column: 5 / -1; grid-row: 3; grid-template-columns: minmax(0, 1fr); }
+  .tc { grid-column: 1 / -1; grid-row: 4; }
+  .te__sources { grid-column: 1 / -1; grid-row: 5; }
+}
+
+/* ---------- a phone: one column, the photo after the words ---------- */
+@media (max-width: 767px) {
+  .te__head, .te__text, .te__fig, .te--wide .te__text, .te__text--wide, .te__pmap, .te__sheet, .tc, .te__sources { grid-column: 1 / -1; grid-row: auto; }
+  .te__h2 { max-width: 22ch; }
+  .te__fig { margin-top: 0.4rem; }
+  .te-proj__item { grid-template-columns: minmax(0, 1fr); }
+  .te__svc { grid-row: auto; }
+  .te__sheet > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .tc__item { grid-template-columns: 2.2rem minmax(0, 1fr); padding: 1.1rem 0 1.2rem; }
+  .tc__body, .tc__more { grid-column: 1 / -1; }
+  .tc__body { margin-top: 0.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .te-proj__media img { transition: none; }
+}
