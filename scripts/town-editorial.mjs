@@ -163,7 +163,7 @@ export const EDITORIAL = {
           ],
           feature: {
             slug: 'santa-teresa-villas', n: 3, side: 'left', place: 'Santa Teresa, Puntarenas, Costa Rica',
-            p: 'Tres villas de arquitectura tropical contemporánea distribuidas a lo largo de un terreno arbolado con vista al Pacífico. Las estructuras livianas de acero permiten elevar las villas sobre la pendiente y reducir la intervención en el terreno. Los aleros amplios y las celosías corredizas de madera protegen los espacios interiores del sol de la tarde.',
+            p: 'Studio CAVA diseñó tres villas de arquitectura tropical contemporánea en un terreno arbolado con vista al Pacífico. Cada villa se apoya sobre una estructura liviana de acero con cimentación mínima, lo que permite reducir la intervención en el terreno. Los aleros amplios dan sombra a las terrazas, mientras que las celosías corredizas de madera filtran el sol de la tarde.',
           },
         },
         {
@@ -177,7 +177,7 @@ export const EDITORIAL = {
           fig: { proc: 'G5', cap: 'Estudio de orientación solar, ventilación natural e implantación de la vivienda en el terreno.' },
         },
         {
-          id: 'indoor-outdoor', k: '(Interior y exterior)', h2: 'La relación entre los espacios interiores y exteriores',
+          id: 'indoor-outdoor', k: '(Interior y exterior)', h2: 'La relación entre los espacios interiores y exteriores en Uvita',
           p: [
             'En el clima tropical de Uvita, las terrazas, los jardines y las áreas de piscina son una extensión de los espacios sociales de la casa.',
             'Diseñamos la sala, el comedor y la cocina en relación directa con las áreas exteriores, utilizando grandes ventanales corredizos, terrazas cubiertas y transiciones que permiten mantener una conexión visual y física con el paisaje.',
@@ -185,7 +185,7 @@ export const EDITORIAL = {
           ],
           feature: {
             slug: 'kauhane-house', n: 6, side: 'right', place: 'Playa Grande, Guanacaste, Costa Rica',
-            p: 'En esta residencia, la cocina, el comedor y la sala se abren hacia una terraza cubierta mediante grandes puertas corredizas de vidrio. La planta alta se extiende sobre la terraza y genera un área de sombra junto a la piscina, integrando los espacios sociales de la casa con el jardín.',
+            p: 'En Kauhane House, una residencia diseñada por Studio CAVA en Playa Grande, la cocina, el comedor y la sala se abren hacia una terraza cubierta mediante grandes puertas corredizas de vidrio. La planta alta se extiende sobre la terraza y genera un área de sombra junto a la piscina, integrando los espacios sociales de la casa con el jardín.',
           },
         },
       ],
@@ -196,7 +196,7 @@ export const EDITORIAL = {
         items: [
           {
             slug: 'green-city-amacor', n: 1, place: 'San Rafael, Alajuela, Costa Rica',
-            p: 'Residencia de 656 m² organizada alrededor de un patio interno que introduce vegetación y luz natural en el centro de la casa. La sala de doble altura, la escalera y la cocina se articulan alrededor de este espacio.',
+            p: 'Residencia de 656 m² con un patio interno que introduce vegetación y luz natural en el centro de la casa. Junto al patio se encuentran la sala de doble altura, la escalera y la cocina con mobiliario de madera.',
           },
           {
             slug: 'negra-mixed-use', n: 1, place: 'Playa Negra, Guanacaste, Costa Rica',
@@ -232,7 +232,7 @@ export const EDITORIAL = {
       },
       costs: {
         id: 'costs', k: '(Costos)', h2: '¿Cuánto cuesta construir una casa de lujo en Uvita?',
-        lead: (lo, hi) => `Una casa de 250 m² con piscina y acabados de alta gama en un terreno plano en Uvita tiene un costo estimado de entre ${lo} y ${hi}, según el estimador de Studio CAVA. Este monto incluye diseño, permisos e IVA.`,
+        lead: (lo, hi) => `Una casa de 250 m² con piscina y acabados de alta gama en un terreno plano en Uvita tiene un costo estimado de entre ${lo} y ${hi}, según el estimador de Studio CAVA. Este monto incluye diseño, permisos, IVA y una reserva para imprevistos de entre el 5% y el 10%.`,
         p: [
           'En terrenos con pendiente, el costo puede aumentar según las condiciones de acceso, las obras de contención, el tipo de cimentación y el manejo de las aguas pluviales.',
           'Desde las primeras etapas del diseño, preparamos un presupuesto preliminar para evaluar las decisiones arquitectónicas en función de la inversión prevista.',
@@ -241,8 +241,7 @@ export const EDITORIAL = {
       tech: {
         id: 'climate', k: '(Datos del sitio)', h2: 'Clima y condiciones del terreno en Uvita',
         lead: 'El clima y la topografía de Uvita influyen en la orientación de la casa, el diseño de las cubiertas, la ventilación natural y el sistema estructural. Estos factores también permiten anticipar algunas de las condiciones que afectarán la construcción.',
-        // the approved Spanish copy writes the thousands with a point and the per cent with a space
-        rainYear: (total, share, from, to) => `Uvita recibe aproximadamente ${String(total).replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')} mm de lluvia al año, de los cuales el ${share} % se concentra entre ${from} y ${to}.`,
+        rainYear: (total, share, from, to) => `Uvita recibe aproximadamente ${total} mm de lluvia al año, de los cuales el ${share}% se concentra entre ${from} y ${to}.`,
         rows: [
           { id: 'rain', title: 'Clima y precipitaciones', sum: 'Los aleros amplios, las terrazas cubiertas y un adecuado sistema de evacuación de aguas pluviales son especialmente importantes en esta región.', more: 'La lluvia mes a mes, la época seca y las temperaturas' },
           { id: 'sun', title: 'Orientación solar', sum: 'La protección solar de las fachadas y las cubiertas contribuye a reducir la ganancia de calor en los espacios interiores. Las fachadas orientadas hacia el oeste requieren especial atención por su exposición al sol de la tarde.', more: 'La trayectoria solar en 3D, la salida y la puesta del sol y la energía solar' },
