@@ -4,20 +4,24 @@
 // (towns-text.mjs): this file holds only the words around them.
 //
 // Uvita, December 2026: the first test of the layer. The page keeps its URL, title, description, H1,
-// structured data and links; the opening, the order and the written sections change, and the technical
-// data moves into one compact section with the detail behind <details>.
+// structured data, questions and links; the opening, the order and the written sections change, two
+// projects sit inside the sections they illustrate, and the technical data becomes one compact section
+// whose detail opens under <details>.
 //
 // Rules for the copy (they apply to any town added here):
 // - Every project keeps its real place. A project elsewhere is never presented as built or designed in
-//   the town. A project still being designed is described as being designed.
-// - Project facts come from data/projects.json and nothing else.
+//   the town, and a project still being designed is presented as a design.
+// - Project facts come from data/projects.json; what the studio does comes from the site's own pages
+//   (services.json, the town text). Nothing else.
 // - No long dashes. Spanish uses usted, as the rest of the site.
 //
-// Figures: `fig` is { project: slug, n } (a project image, captioned with its name and place) or
-// { proc: id, cap } (a studio drawing from data/process.json).
-// FAQ: `faq.add` holds new questions shown on the page only; the questions the build writes for every town
-// stay word for word, because the structured data repeats them. `faq.order` places both: a key of `add`,
-// or the index of a town question. The build stops if a town question is left out.
+// Shapes:
+// - `fig`: { project: slug, n } (a project image, captioned with its name and place) or { proc: id, cap }
+//   (a studio image from data/process.json).
+// - `feature`: a project shown inside a section, as an H3 with its photo; `side` puts the photo left or right.
+// - `tech.rows`: the six entries of the site data. Each shows its heading and one short conclusion; the
+//   rest opens under `more`. A conclusion is a string, or a function of the town's computed figures.
+// - The town's own questions (the structured data repeats them) are shown word for word and in order.
 
 export const EDITORIAL = {
   uvita: {
@@ -25,293 +29,225 @@ export const EDITORIAL = {
       pitch: {
         label: '(Studio CAVA)',
         title: 'Luxury tropical homes, private villas and boutique hospitality in Costa Rica',
-        text: 'Studio CAVA is a boutique architecture and interior design studio specializing in luxury residential architecture, bespoke tropical homes and boutique hospitality projects in Uvita and along Costa Rica’s South Pacific coast.',
+        text: 'Studio CAVA is a boutique architecture and interior design studio specializing in luxury residential architecture and bespoke tropical homes in Uvita, on Costa Rica’s South Pacific coast.',
       },
-      intro: [
-        'We work directly with local and international homeowners, from evaluating a property before purchase to architectural design, interior design, permitting and construction oversight.',
-        'Our approach combines contemporary tropical architecture, bioclimatic design and a close understanding of the landscape.',
-      ],
+      intro: 'We work directly with local and international homeowners, from evaluating a property before purchase to architectural design, permitting and construction oversight.',
       sections: [
         {
           id: 'luxury', k: '(Residences)', h2: 'Luxury residential architecture in Uvita',
           p: [
-            'Studio CAVA designs luxury homes in Uvita around the relationship between architecture, landscape and the everyday rituals of the people who live there.',
-            'A morning swim overlooking the Pacific. Breakfast beneath a generous timber roof. An outdoor shower enclosed by tropical vegetation. A bedroom that opens onto a private garden.',
-            'These moments inform the architecture from the earliest sketches. The proportions of a room, the texture of natural materials, the quality of daylight and the transition between interior and exterior spaces shape a personal expression of contemporary tropical luxury.',
+            'Studio CAVA designs luxury homes in Uvita around the everyday rituals of the people who live in them.',
+            'A morning swim facing the Pacific. Breakfast under a generous timber roof. An outdoor shower enclosed by tropical planting. A bedroom that opens onto a private garden.',
+            'Here luxury is understated. It comes from the proportions of a room, the texture of stone and timber, the quality of daylight and an easy passage between inside and out.',
           ],
-          fig: { project: 'kauhane-house', n: 6 },
+          fig: { project: 'casa-alcaravan', n: 3 },
         },
         {
           id: 'hillside', k: '(Hillside)', h2: 'Designing hillside homes with ocean views',
           p: [
-            'Designing a hillside home in Uvita begins with understanding the relationship between the natural topography, the forest canopy and the Pacific Ocean.',
-            'At Studio CAVA, we study the contours of the property through architectural sections, three-dimensional terrain models and site visits. These studies help determine where the house should sit, how it should approach the landscape and which spaces benefit most from the ocean views.',
-            'On steep properties, stepped floor levels, lightweight structures and elevated living spaces can reduce excavation, preserve existing vegetation and allow the architecture to follow the natural slope. The position of a single floor can change how the entire house experiences the landscape.',
+            'A hillside home in Uvita starts with the land: its natural topography, the forest canopy and the line of the Pacific.',
+            'Studio CAVA models the lot from its topographic survey and studies it in section and on site visits, to decide where the house sits, how it meets the slope and which rooms take the ocean view.',
+            'On steep lots, stepped floors and light structures on few footings reduce excavation and keep the existing trees. The position of a single floor can change how the whole house meets the landscape.',
           ],
-          fig: { project: 'santa-teresa-villas', n: 4 },
+          feature: {
+            slug: 'santa-teresa-villas', n: 3, side: 'left', place: 'Santa Teresa, Puntarenas, Costa Rica',
+            p: 'Santa Teresa Villas is Studio CAVA’s design for three contemporary tropical villas on a wooded hillside above the Pacific, in Santa Teresa. Each villa rests on a light steel frame with minimal footings, so the trees and the terrain stay in place. Deep roofs shade the terraces, and sliding timber screens filter the afternoon sun.',
+          },
         },
         {
-          id: 'bioclimatic', k: '(Climate)', h2: 'Bioclimatic design for the tropical climate of Uvita',
+          id: 'bioclimatic', k: '(Climate)', h2: 'Bioclimatic design for Uvita’s tropical climate',
           p: [
-            'Studio CAVA integrates passive design strategies into the architecture of tropical homes in Uvita, where high humidity, intense solar exposure and seasonal rainfall influence how a building performs throughout the year.',
-            'We study solar orientation, prevailing winds, rainfall and the surrounding vegetation before defining the building’s orientation and floor plan.',
-            'Cross ventilation allows air to move through living spaces. Deep roof overhangs protect glazing from direct sunlight and wind-driven rain. Ventilated roof assemblies and shaded façades can help reduce heat gain and dependence on mechanical cooling.',
-            'These architectural decisions contribute to thermal comfort while allowing the house to remain open to its surroundings.',
+            'Studio CAVA builds passive design strategies into tropical homes in Uvita, where humidity, strong sun and seasonal rain shape how a house performs through the year.',
+            'Every project starts with a site visit: we walk the lot in the morning and again in the afternoon, note where the sun lands and where the breeze comes from, and only then draw the plan.',
+            'Passive cooling starts with cross ventilation, which carries the breeze through the rooms. Deep roof overhangs keep direct sun and driven rain off the glass, and operable timber screens give shade, privacy and air.',
+            'Natural stone, exposed concrete and timber are chosen for their character and for how they age in humid, salty coastal air.',
           ],
           fig: { proc: 'G5', cap: 'A study model by Studio CAVA: the cross breeze, the afternoon sun and the view to the sea.' },
         },
         {
           id: 'indoor-outdoor', k: '(Indoor-outdoor)', h2: 'Indoor-outdoor living in Costa Rica',
           p: [
-            'Indoor-outdoor living is central to Studio CAVA’s approach to contemporary tropical architecture in Uvita.',
-            'Large sliding openings connect kitchens and living rooms to covered terraces, gardens and swimming pools. Continuous flooring, carefully proportioned roof extensions and integrated landscape design help soften the boundaries between interior and exterior spaces.',
-            'In Costa Rica’s South Pacific, a covered terrace can become the most frequently used room in the house. Its depth, orientation and relationship with the prevailing winds influence how comfortably a family can dine outdoors during the afternoon sun or a tropical downpour.',
+            'In a tropical home in Uvita, the covered terrace is often the room a family uses most.',
+            'Studio CAVA designs it as part of the house: large sliding doors open the kitchen and living room onto it, and the same floor runs from inside to the garden and the pool.',
+            'The roof is deep enough to stay at the table through an afternoon downpour. In the dry months life moves out to the garden, and when the rains come it moves under the eaves.',
           ],
-          fig: { project: 'kauhane-house', n: 13 },
-        },
-        {
-          id: 'materials', k: '(Materials)', h2: 'Materials and architecture in a tropical environment',
-          p: [
-            'The selection of materials for a coastal home in Uvita requires careful consideration of humidity, salt exposure, ultraviolet radiation and long-term maintenance.',
-            'Studio CAVA works with materials such as exposed concrete, natural stone, timber and steel, exploring how their textures and structural properties contribute to the character of each home.',
-            'Timber ceilings bring warmth to shaded outdoor spaces. Operable screens filter sunlight while allowing air to circulate through the building. The way these materials weather over time is part of the architectural design.',
-          ],
-          fig: { project: 'casa-alcaravan', n: 3 },
+          feature: {
+            slug: 'kauhane-house', n: 6, side: 'right', place: 'Playa Grande, Guanacaste, Costa Rica',
+            p: 'Kauhane House is a built home by Studio CAVA in Playa Grande, on the Guanacaste coast. The kitchen, dining room, living room and guest bedroom open through sliding glass doors onto a covered terrace, the lanai of the house. The terrace sits under the upper floor, beside the pool, so there is always shade by the water.',
+          },
         },
       ],
       projects: {
         id: 'projects', k: '(Projects)', h2: 'Selected architectural projects in Costa Rica',
-        intro: 'These projects by Studio CAVA are in other parts of Costa Rica. Each one shows a design decision that also applies to a home in Uvita.',
+        intro: 'These projects by Studio CAVA are in other parts of Costa Rica, not in Uvita.',
+        all: 'All projects by Studio CAVA',
         items: [
           {
-            slug: 'santa-teresa-villas', n: 1, place: 'Santa Teresa, Puntarenas, Costa Rica',
-            p: [
-              'Santa Teresa Villas is a contemporary tropical residential project that Studio CAVA is designing on a wooded hillside above the Pacific Ocean in Santa Teresa.',
-              'Instead of cutting into the slope, each of the three villas rests on a light steel frame with minimal footings, so the trees and the terrain stay in place. Deep roofs shade the terraces all day, and sliding timber screens filter the afternoon sun.',
-              'The project explores how hillside architecture can bring elevated living spaces close to the trees while opening them to distant ocean views.',
-            ],
-          },
-          {
             slug: 'green-city-amacor', n: 1, place: 'San Rafael, Alajuela, Costa Rica',
-            p: [
-              'Green City, Amacor is a private residence of 656 m² by Studio CAVA in San Rafael de Alajuela, in Costa Rica’s Central Valley.',
-              'A planted courtyard brings daylight and vegetation into the centre of the house. Beside it, a double-height living room holds the stair and opens to a timber kitchen with a long island.',
-              'The arrangement shows how a courtyard can carry daylight and views of the garden deep into a large home.',
-            ],
+            p: 'Green City, Amacor is a private residence of 656 m² designed by Studio CAVA in San Rafael de Alajuela, in Costa Rica’s Central Valley. A planted courtyard brings daylight and vegetation into the centre of the house. Beside it, a double-height living room holds the stair and opens to a timber kitchen with a long island.',
           },
           {
             slug: 'negra-mixed-use', n: 1, place: 'Playa Negra, Guanacaste, Costa Rica',
-            p: [
-              'Negra Mixed Use is a two-storey building of about 700 m² by Studio CAVA for Playa Negra, on the Pacific coast of Guanacaste, combining shops with outdoor space.',
-              'The glass ground floor opens to the street, with steps, gardens and boulders at the entrance. The upper floor sits behind timber panels, with terraces between them, under a single deep roof lined with timber.',
-              'The deep roof and the terraces beneath it give the upper floor shade and covered outdoor space in a coastal climate.',
-            ],
+            p: 'Negra Mixed Use is a two-storey building of about 700 m² designed by Studio CAVA for Playa Negra, on the Guanacaste coast, with shops on a glass ground floor. The upper floor sits behind timber panels, with terraces between them, under one deep roof lined with timber that gives shade and covered outdoor space.',
           },
         ],
       },
       studio: {
         id: 'studio', k: '(Studio)', h2: 'About Studio CAVA',
-        p: [
-          'Studio CAVA is a Costa Rican architecture and interior design studio specializing in bespoke residential architecture, luxury villas and boutique hospitality.',
-          'Led by architect Carlos Vinocour, the studio combines contemporary design, climate-responsive architecture and a personal approach to working with homeowners.',
-          'With offices in San José and Guanacaste, Studio CAVA works throughout Costa Rica, including Uvita, Dominical, Ojochal and the South Pacific region.',
-        ],
+        p: ['Studio CAVA is a Costa Rican architecture and interior design studio led by architect Carlos Vinocour. Based in San José and Guanacaste, the practice specializes in bespoke tropical homes, luxury residences and boutique hospitality projects throughout Costa Rica, including Uvita and the South Pacific.'],
         links: [['studio', 'The studio and how we work'], ['founder', 'Carlos Vinocour, architect and founder']],
       },
       abroad: {
         id: 'from-abroad', k: '(From abroad)', h2: 'Designing a home in Uvita from abroad',
         p: [
-          'Studio CAVA works with international clients who want to design and build a private home in Uvita while living abroad.',
-          'Homeowners work directly with their architect through virtual design meetings, three-dimensional presentations and architectural drawings. Each stage of the design ends with drawings they review and approve at a distance.',
-          'Studio CAVA walks the lot in Uvita and coordinates the engineering consultants, the permits and the construction oversight in Costa Rica.',
-          'Throughout construction, a report with photos after every site visit, the site logbook and payments checked against the work done let homeowners follow their project from wherever they live. Communication is in English or Spanish.',
+          'Studio CAVA designs private homes in Uvita for homeowners who live abroad.',
+          'You work directly with your architect in video meetings, review plans, sections and images of the house on its lot, and approve each stage at a distance.',
+          'Studio CAVA walks the lot, coordinates the engineers, the permits and the construction oversight, and sends a report with photos after every site visit. Communication is in English or Spanish.',
         ],
         links: [['intl', 'Architects in Costa Rica for international clients']],
+        fig: { proc: 'G7', cap: 'A plan under review at Studio CAVA: a longer island, a deeper roof and the December noon sun.' },
       },
       lot: {
         id: 'before-you-buy', k: '(Before you buy)', h2: 'Evaluating a property in Uvita before purchase',
         p: [
-          'Studio CAVA provides architectural site evaluations for clients considering the purchase of land in Uvita and the surrounding Costa Ballena region.',
-          'A property with panoramic ocean views may also involve steep access roads, complex foundations, drainage requirements or significant retaining structures.',
-          'Our initial site assessment considers topography, solar orientation, access, existing vegetation, preliminary development constraints and the relationship between the proposed home and the landscape. This early study helps homeowners understand what the property can accommodate before committing to a design.',
-          'The lot study takes 2 to 4 weeks, at a fixed fee.',
+          'Studio CAVA evaluates properties in Uvita before purchase, studying topography, access, drainage, development constraints and a preliminary construction cost.',
+          'On hillside lots these conditions can change where the house sits, how it is built and what it costs. The lot study takes 2 to 4 weeks, at a fixed fee.',
         ],
         links: [['service:lot-study', 'The lot study: what it covers and what you receive']],
-        fig: { proc: 'G1', cap: 'A lot study by Studio CAVA, drawn over a drone photo of the land.' },
       },
       costs: {
         id: 'costs', k: '(Costs)', h2: 'How much does it cost to build a luxury home in Uvita?',
-        lead: (lo, hi) => `As a reference, Studio CAVA’s cost estimator puts a 250 m² house with a pool in Uvita at about ${lo} to ${hi}, with a high finish, design, permits and VAT.`,
+        lead: (lo, hi) => `A 250 m² house with a pool on a flat lot in Uvita costs about ${lo} to ${hi}, with a high finish, design, permits and VAT, according to Studio CAVA’s cost estimator.`,
         p: [
-          'The final cost depends on the characteristics of the property, the complexity of the structure, the architectural finishes and the amount of outdoor living space.',
-          'Hillside properties often require additional consideration for access, foundations, retaining structures and stormwater management. Large roof spans, custom millwork, swimming pools and extensive glazing also influence the overall investment.',
-          'Studio CAVA develops preliminary construction cost ranges during the early design process to help homeowners align their architectural ambitions with their available budget.',
+          'A hillside lot adds access, foundations, retaining walls and stormwater work to the structure. Long roof spans, custom millwork and large glazing add to the finish. Studio CAVA prepares a preliminary cost range early in the design.',
         ],
       },
       tech: {
         id: 'climate', k: '(Site data)', h2: 'Climate and site conditions in Uvita',
-        lead: 'Studio CAVA studies the environmental conditions of each property in Uvita to inform the orientation, structure and material selection of the architecture. Rainfall patterns, solar exposure, prevailing winds and topography influence both the design of the home and the planning of its construction.',
-        titles: ['Climate and rainfall', 'Sun and solar orientation', 'Wind and natural ventilation', 'Construction season', 'Land and site conditions', 'Permits and municipal requirements'],
+        lead: 'Studio CAVA reads the climate and the land of each property in Uvita before placing the house. The rain sets the roof, the sun and the wind set the orientation, and the slope sets the structure and the building schedule.',
         rainYear: (total, share, from, to) => `A year in Uvita brings ${total} mm of rain, ${share}% of it from ${from} to ${to}.`,
-        rainMeans: 'For the architecture, the rain sets the roof: deep overhangs and covered connections keep a house open and usable through the rainy months.',
-        more: { sun: 'The sun path in 3D, sunrise, sunset and solar power', wind: 'Wind roses by season, and the wind and sun map' },
-      },
-      faq: {
-        add: {
-          luxury: ['Does Studio CAVA design luxury homes in Uvita?', 'Yes. Studio CAVA specializes in custom luxury homes, contemporary tropical villas and boutique hospitality projects throughout Costa Rica, including Uvita and the South Pacific coast.'],
-          hillside: ['Can Studio CAVA design a house on a steep hillside in Uvita?', 'Yes. Studio CAVA studies natural topography, access, drainage and ocean views to develop architectural solutions for sloping properties, including stepped layouts and elevated structures where appropriate.'],
-          sustainable: ['Does Studio CAVA specialize in sustainable tropical architecture?', 'Studio CAVA incorporates bioclimatic design principles, natural ventilation, passive solar protection and climate-responsive material selection into its architectural projects in Costa Rica.'],
-          usa: ['Can I work with Studio CAVA if I live in the United States or Canada?', 'Yes. Studio CAVA works with international homeowners through remote design meetings, digital presentations, local site visits and construction oversight in Costa Rica.'],
-          lot: ['Can you help me evaluate a lot before buying it?', 'Yes. Studio CAVA’s lot study is a preliminary architectural feasibility study: it shows what a property in Uvita can hold, its physical constraints and a preliminary construction cost, in 2 to 4 weeks at a fixed fee.'],
-        },
-        // town questions: 0 based, 1 abroad, 2 cost, 3 before buying, 4 best time, 5 permits, 6 beach, 7 heat, 8 airports
-        order: ['luxury', 0, 1, 'usa', 'hillside', 'sustainable', 2, 'lot', 3, 4, 5, 6, 7, 8],
+        rows: [
+          { id: 'rain', title: 'Climate and rainfall', sum: 'Deep overhangs and covered connections keep a house open and usable through the rainy months.', more: 'Rain by month, the dry season and temperatures' },
+          { id: 'sun', title: 'Solar orientation', sum: 'The noon sun is never far from overhead, so the roof does most of the shading. The low afternoon sun from the west needs the deepest eaves.', more: 'The sun path in 3D, sunrise, sunset and solar power' },
+          { id: 'wind', title: 'Wind and natural ventilation', more: 'Wind roses by season, and the wind and sun map' },
+          { id: 'build', title: 'Best time to build', more: 'How the start date changes the works' },
+          { id: 'site', title: 'Land and site conditions', more: 'The maritime zone, the map and the airports' },
+          { id: 'permits', title: 'Permits and municipal requirements', sum: (muni) => `${muni} issues the building permit in Uvita, the last of several approvals.`, more: 'Which permits you need, and in what order' },
+        ],
+        // the facts that leave the overview, and the entry they move to
+        facts: { sun: ['sun', 'pv'], site: ['lir', 'sjo'], permits: ['canton', 'permits'] },
       },
     },
     es: {
       pitch: {
         label: '(Studio CAVA)',
         title: 'Casas tropicales de lujo, villas privadas y hotelería boutique en Costa Rica',
-        text: 'Studio CAVA es un estudio boutique de arquitectura e interiores especializado en arquitectura residencial de lujo, casas tropicales a la medida y proyectos de hotelería boutique en Uvita y en el Pacífico Sur de Costa Rica.',
+        text: 'Studio CAVA es un estudio boutique de arquitectura e interiores especializado en arquitectura residencial de lujo y casas tropicales a la medida en Uvita, en el Pacífico Sur de Costa Rica.',
       },
-      intro: [
-        'Trabajamos directamente con propietarios locales y del extranjero, desde la evaluación de una propiedad antes de comprarla hasta el diseño arquitectónico, el diseño interior, los permisos y la supervisión de obra.',
-        'Nuestro enfoque une la arquitectura tropical contemporánea, el diseño bioclimático y una lectura atenta del paisaje.',
-      ],
+      intro: 'Trabajamos directamente con propietarios locales y del extranjero, desde la evaluación de una propiedad antes de comprarla hasta el diseño arquitectónico, los permisos y la supervisión de obra.',
       sections: [
         {
           id: 'luxury', k: '(Residencias)', h2: 'Arquitectura residencial de lujo en Uvita',
           p: [
-            'Studio CAVA diseña casas de lujo en Uvita a partir de la relación entre la arquitectura, el paisaje y los rituales cotidianos de quienes las habitan.',
-            'Un baño temprano en la piscina, con el Pacífico al frente. El desayuno bajo un techo amplio de madera. Una ducha exterior rodeada de vegetación tropical. Un dormitorio que se abre a un jardín privado.',
-            'Esos momentos orientan la arquitectura desde los primeros croquis. Las proporciones de cada espacio, la textura de los materiales naturales, la calidad de la luz y el paso entre interior y exterior dan forma a una expresión personal del lujo tropical contemporáneo.',
+            'Studio CAVA diseña casas de lujo en Uvita alrededor de los rituales cotidianos de quienes las habitan.',
+            'Un baño temprano frente al Pacífico. El desayuno bajo un techo amplio de madera. Una ducha exterior rodeada de vegetación tropical. Un dormitorio que se abre a un jardín privado.',
+            'Aquí el lujo es discreto. Está en las proporciones de cada espacio, la textura de la piedra y la madera, la calidad de la luz y un paso natural entre adentro y afuera.',
           ],
-          fig: { project: 'kauhane-house', n: 6 },
+          fig: { project: 'casa-alcaravan', n: 3 },
         },
         {
           id: 'hillside', k: '(Ladera)', h2: 'Casas en ladera con vista al mar',
           p: [
-            'Diseñar una casa en ladera en Uvita empieza por entender la relación entre la topografía natural, el dosel del bosque y el océano Pacífico.',
-            'En Studio CAVA estudiamos las curvas de nivel de la propiedad con secciones arquitectónicas, modelos tridimensionales del terreno y visitas al sitio. Esos estudios ayudan a definir dónde se ubica la casa, cómo se acerca al paisaje y qué espacios aprovechan mejor la vista al mar.',
-            'En terrenos de mucha pendiente, los niveles escalonados, las estructuras livianas y los espacios elevados pueden reducir la excavación, conservar la vegetación existente y dejar que la arquitectura siga la pendiente natural. La posición de un solo piso puede cambiar la forma en que toda la casa vive el paisaje.',
+            'Una casa en ladera en Uvita empieza por el terreno: su topografía natural, el dosel del bosque y la línea del Pacífico.',
+            'Studio CAVA modela el lote a partir de su levantamiento topográfico y lo estudia en cortes y en visitas al sitio, para definir dónde se ubica la casa, cómo se apoya en la pendiente y qué espacios reciben la vista al mar.',
+            'En terrenos de mucha pendiente, los niveles escalonados y las estructuras livianas sobre pocos apoyos reducen la excavación y conservan los árboles existentes. La posición de un solo piso puede cambiar la forma en que toda la casa se relaciona con el paisaje.',
           ],
-          fig: { project: 'santa-teresa-villas', n: 4 },
+          feature: {
+            slug: 'santa-teresa-villas', n: 3, side: 'left', place: 'Santa Teresa, Puntarenas, Costa Rica',
+            p: 'Santa Teresa Villas es el diseño de Studio CAVA para tres villas de arquitectura tropical contemporánea en una ladera arbolada sobre el Pacífico, en Santa Teresa. Cada villa descansa sobre un marco de acero liviano con cimientos mínimos, de modo que los árboles y el terreno se conservan. Los techos profundos dan sombra a las terrazas, y las celosías corredizas de madera filtran el sol de la tarde.',
+          },
         },
         {
           id: 'bioclimatic', k: '(Clima)', h2: 'Diseño bioclimático para el clima tropical de Uvita',
           p: [
-            'Studio CAVA integra estrategias pasivas de diseño en la arquitectura de casas tropicales en Uvita, donde la humedad alta, la radiación solar intensa y las lluvias de temporada influyen en el desempeño de un edificio a lo largo del año.',
-            'Estudiamos la orientación solar, los vientos predominantes, la lluvia y la vegetación del entorno antes de definir la orientación y la planta del edificio.',
-            'La ventilación cruzada permite que el aire recorra los espacios de estar. Los aleros profundos protegen el vidrio del sol directo y de la lluvia con viento. Los techos ventilados y las fachadas en sombra pueden ayudar a reducir la ganancia de calor y la dependencia del aire acondicionado.',
-            'Estas decisiones arquitectónicas contribuyen al confort térmico y permiten que la casa se mantenga abierta a su entorno.',
+            'Studio CAVA integra estrategias pasivas de diseño en las casas tropicales de Uvita, donde la humedad, el sol intenso y las lluvias de temporada definen cómo se comporta una casa a lo largo del año.',
+            'Cada proyecto empieza con una visita al lote: lo recorremos en la mañana y otra vez en la tarde, anotamos dónde pega el sol y de dónde viene la brisa, y solo entonces dibujamos la planta.',
+            'El enfriamiento pasivo empieza con la ventilación cruzada, que lleva la brisa a través de los espacios. Los aleros profundos protegen el vidrio del sol directo y de la lluvia con viento, y las celosías móviles de madera dan sombra, privacidad y ventilación.',
+            'La piedra natural, el concreto expuesto y la madera se eligen por su carácter y por cómo envejecen en el aire húmedo y salino de la costa.',
           ],
           fig: { proc: 'G5', cap: 'Una maqueta de estudio de Studio CAVA: la brisa cruzada, el sol de la tarde y la vista al mar.' },
         },
         {
           id: 'indoor-outdoor', k: '(Interior y exterior)', h2: 'Integración entre espacios interiores y exteriores en Costa Rica',
           p: [
-            'La integración entre espacios interiores y exteriores es central en la arquitectura tropical contemporánea que Studio CAVA diseña en Uvita.',
-            'Grandes puertas corredizas conectan la cocina y la sala con terrazas cubiertas, jardines y piscinas. Los pisos continuos, los aleros bien proporcionados y el paisajismo integrado suavizan el límite entre el interior y el exterior.',
-            'En el Pacífico Sur de Costa Rica, una terraza cubierta puede llegar a ser el espacio más usado de la casa. Su profundidad, su orientación y su relación con los vientos predominantes definen qué tan cómodo resulta comer afuera con el sol de la tarde o durante un aguacero.',
+            'En una casa tropical en Uvita, la terraza cubierta suele ser el espacio que más usa la familia.',
+            'Studio CAVA la diseña como parte de la casa: grandes puertas corredizas abren la cocina y la sala hacia ella, y el mismo piso sigue desde adentro hasta el jardín y la piscina.',
+            'El techo tiene la profundidad necesaria para seguir en la mesa durante un aguacero de la tarde. En los meses secos la vida sale al jardín, y cuando llegan las lluvias se pasa bajo los aleros.',
           ],
-          fig: { project: 'kauhane-house', n: 13 },
-        },
-        {
-          id: 'materials', k: '(Materiales)', h2: 'Materiales y arquitectura en un entorno tropical',
-          p: [
-            'Elegir los materiales de una casa costera en Uvita exige considerar la humedad, la salinidad, la radiación ultravioleta y el mantenimiento a largo plazo.',
-            'Studio CAVA trabaja con materiales como el concreto expuesto, la piedra natural, la madera y el acero, y explora cómo su textura y su comportamiento estructural aportan al carácter de cada casa.',
-            'Los cielos de madera dan calidez a los espacios exteriores en sombra. Las celosías móviles filtran el sol y dejan circular el aire por el edificio. La forma en que estos materiales envejecen también es parte del diseño arquitectónico.',
-          ],
-          fig: { project: 'casa-alcaravan', n: 3 },
+          feature: {
+            slug: 'kauhane-house', n: 6, side: 'right', place: 'Playa Grande, Guanacaste, Costa Rica',
+            p: 'Kauhane House es una casa construida de Studio CAVA en Playa Grande, en la costa de Guanacaste. La cocina, el comedor, la sala y el dormitorio de visitas se abren con puertas corredizas de vidrio a una terraza techada, el lanai de la casa. La terraza queda bajo la planta alta, junto a la piscina, y siempre hay sombra cerca del agua.',
+          },
         },
       ],
       projects: {
         id: 'projects', k: '(Proyectos)', h2: 'Proyectos de arquitectura seleccionados en Costa Rica',
-        intro: 'Estos proyectos de Studio CAVA están en otras zonas de Costa Rica. Cada uno muestra una decisión de diseño que también aplica a una casa en Uvita.',
+        intro: 'Estos proyectos de Studio CAVA están en otras zonas de Costa Rica, no en Uvita.',
+        all: 'Todos los proyectos de Studio CAVA',
         items: [
           {
-            slug: 'santa-teresa-villas', n: 1, place: 'Santa Teresa, Puntarenas, Costa Rica',
-            p: [
-              'Santa Teresa Villas es un proyecto residencial de arquitectura tropical contemporánea que Studio CAVA está diseñando en una ladera arbolada de Santa Teresa, con vista al océano Pacífico.',
-              'En lugar de cortar la pendiente, cada una de las tres villas descansa sobre un marco de acero liviano con cimientos mínimos, de modo que los árboles y el terreno se conservan. Los techos profundos dan sombra a las terrazas todo el día, y las celosías corredizas de madera filtran el sol de la tarde.',
-              'El proyecto explora cómo la arquitectura en ladera puede acercar los espacios elevados a los árboles y abrirlos a la vista lejana del mar.',
-            ],
-          },
-          {
             slug: 'green-city-amacor', n: 1, place: 'San Rafael, Alajuela, Costa Rica',
-            p: [
-              'Green City, Amacor es una residencia privada de 656 m² de Studio CAVA en San Rafael de Alajuela, en el Valle Central de Costa Rica.',
-              'Un patio con plantas lleva la luz del día y la vegetación hasta el centro de la casa. A su lado, una sala de doble altura, con la escalera, se abre a una cocina de madera con una isla larga.',
-              'La distribución muestra cómo un patio interior puede llevar la luz y la vista del jardín hasta el fondo de una casa grande.',
-            ],
+            p: 'Green City, Amacor es una residencia privada de 656 m² diseñada por Studio CAVA en San Rafael de Alajuela, en el Valle Central de Costa Rica. Un patio con plantas lleva la luz del día y la vegetación hasta el centro de la casa. A su lado, una sala de doble altura, con la escalera, se abre a una cocina de madera con una isla larga.',
           },
           {
             slug: 'negra-mixed-use', n: 1, place: 'Playa Negra, Guanacaste, Costa Rica',
-            p: [
-              'Negra Mixed Use es un edificio de dos pisos y unos 700 m² de Studio CAVA para Playa Negra, en la costa pacífica de Guanacaste, que combina locales comerciales con espacios exteriores.',
-              'La planta baja de vidrio se abre a la calle, con gradas, jardines y piedras en la entrada. El segundo piso queda detrás de paneles de madera, con terrazas entre ellos, bajo un solo techo profundo forrado de madera.',
-              'El techo profundo y las terrazas que cubre dan al segundo piso sombra y espacio exterior techado en un clima costero.',
-            ],
+            p: 'Negra Mixed Use es un edificio de dos pisos y unos 700 m² diseñado por Studio CAVA para Playa Negra, en la costa de Guanacaste, con locales comerciales en una planta baja de vidrio. El segundo piso queda detrás de paneles de madera, con terrazas entre ellos, bajo un solo techo profundo forrado de madera que da sombra y espacio exterior techado.',
           },
         ],
       },
       studio: {
         id: 'studio', k: '(Estudio)', h2: 'Sobre Studio CAVA',
-        p: [
-          'Studio CAVA es un estudio costarricense de arquitectura e interiores especializado en arquitectura residencial a la medida, villas de lujo y hotelería boutique.',
-          'Dirigido por el arquitecto Carlos Vinocour, el estudio combina diseño contemporáneo, arquitectura adaptada al clima y una relación cercana con cada propietario.',
-          'Con oficinas en San José y Guanacaste, Studio CAVA trabaja en todo Costa Rica, incluidos Uvita, Dominical, Ojochal y el Pacífico Sur.',
-        ],
+        p: ['Studio CAVA es un estudio costarricense de arquitectura e interiores dirigido por el arquitecto Carlos Vinocour. Con sede en San José y Guanacaste, se especializa en casas tropicales a la medida, residencias de lujo y proyectos de hotelería boutique en todo Costa Rica, incluidos Uvita y el Pacífico Sur.'],
         links: [['studio', 'El estudio y cómo trabajamos'], ['founder', 'Carlos Vinocour, arquitecto y fundador']],
       },
       abroad: {
         id: 'from-abroad', k: '(Desde el extranjero)', h2: 'Diseñar una casa en Uvita desde el extranjero',
         p: [
-          'Studio CAVA trabaja con clientes internacionales que quieren diseñar y construir una casa propia en Uvita mientras viven fuera del país.',
-          'Cada propietario trabaja directamente con su arquitecto por medio de reuniones virtuales de diseño, presentaciones tridimensionales y planos arquitectónicos. Cada etapa del diseño termina con planos que el propietario revisa y aprueba a distancia.',
-          'Studio CAVA recorre el lote en Uvita y coordina las ingenierías, los permisos y la supervisión de obra en Costa Rica.',
-          'Durante la construcción, un informe con fotos después de cada visita, la bitácora de obra y los pagos revisados contra el avance permiten seguir el proyecto desde cualquier lugar. La comunicación es en español o en inglés.',
+          'Studio CAVA diseña casas en Uvita para propietarios que viven fuera del país.',
+          'Usted trabaja directamente con su arquitecto en videollamadas, revisa plantas, cortes e imágenes de la casa en su lote, y aprueba cada etapa a distancia.',
+          'Studio CAVA recorre el lote, coordina las ingenierías, los permisos y la supervisión de obra, y le envía un informe con fotos después de cada visita. La comunicación es en español o en inglés.',
         ],
         links: [['intl', 'Arquitectos en Costa Rica para clientes internacionales']],
+        fig: { proc: 'G7', cap: 'Una planta en revisión en Studio CAVA: una isla más larga, un alero más profundo y el sol del mediodía en diciembre.' },
       },
       lot: {
         id: 'before-you-buy', k: '(Antes de comprar)', h2: 'Evaluar una propiedad en Uvita antes de comprarla',
         p: [
-          'Studio CAVA hace evaluaciones arquitectónicas de terrenos para clientes que consideran comprar en Uvita y en la zona de Costa Ballena.',
-          'Una propiedad con vista panorámica al mar también puede implicar caminos de acceso empinados, fundaciones complejas, requisitos de drenaje o muros de contención importantes.',
-          'La evaluación inicial considera la topografía, la orientación solar, el acceso, la vegetación existente, las restricciones preliminares de desarrollo y la relación entre la casa propuesta y el paisaje. Este estudio temprano ayuda a entender qué admite la propiedad antes de comprometerse con un diseño.',
-          'El estudio de lote toma de 2 a 4 semanas, por un monto fijo.',
+          'Studio CAVA evalúa propiedades en Uvita antes de la compra: estudia la topografía, el acceso, el drenaje, las restricciones de desarrollo y un costo preliminar de construcción.',
+          'En terrenos en ladera, estas condiciones pueden cambiar dónde se ubica la casa, cómo se construye y cuánto cuesta. El estudio de lote toma de 2 a 4 semanas, por un monto fijo.',
         ],
         links: [['service:lot-study', 'El estudio de lote: qué incluye y qué recibe']],
-        fig: { proc: 'G1', cap: 'Un estudio de lote de Studio CAVA, dibujado sobre una foto de dron del terreno.' },
       },
       costs: {
         id: 'costs', k: '(Costos)', h2: '¿Cuánto cuesta construir una casa de lujo en Uvita?',
-        lead: (lo, hi) => `Como referencia, el estimador de costos de Studio CAVA sitúa una casa de 250 m² con piscina en Uvita en unos ${lo} a ${hi}, con acabado alto, diseño, permisos e IVA.`,
+        lead: (lo, hi) => `Una casa de 250 m² con piscina en un lote plano en Uvita cuesta unos ${lo} a ${hi}, con acabado alto, diseño, permisos e IVA, según el estimador de costos de Studio CAVA.`,
         p: [
-          'El costo final depende de las condiciones de la propiedad, la complejidad de la estructura, los acabados arquitectónicos y la cantidad de espacio exterior.',
-          'Los terrenos en ladera suelen requerir atención adicional en accesos, fundaciones, muros de contención y manejo de aguas pluviales. Las luces grandes de techo, la ebanistería a la medida, las piscinas y las superficies amplias de vidrio también influyen en la inversión.',
-          'Studio CAVA prepara rangos preliminares de costo de construcción desde las primeras etapas del diseño, para alinear la ambición arquitectónica de cada propietario con su presupuesto.',
+          'Un lote en ladera suma a la estructura el acceso, las fundaciones, los muros de contención y el manejo pluvial. Las luces grandes de techo, la ebanistería a la medida y las superficies amplias de vidrio suman a los acabados. Studio CAVA prepara un rango preliminar de costo desde el inicio del diseño.',
         ],
       },
       tech: {
         id: 'climate', k: '(Datos del sitio)', h2: 'Clima y condiciones del sitio en Uvita',
-        lead: 'Studio CAVA estudia las condiciones ambientales de cada propiedad en Uvita para orientar la implantación, la estructura y los materiales de la arquitectura. La lluvia, la radiación solar, los vientos predominantes y la topografía influyen tanto en el diseño de la casa como en la planificación de la obra.',
-        titles: ['Clima y lluvia', 'Sol y orientación solar', 'Viento y ventilación natural', 'Época para construir', 'El terreno y su entorno', 'Permisos y trámites municipales'],
+        lead: 'Studio CAVA lee el clima y el terreno de cada propiedad en Uvita antes de ubicar la casa. La lluvia define el techo, el sol y el viento definen la orientación, y la pendiente define la estructura y el calendario de obra.',
         rainYear: (total, share, from, to) => `Al año caen en Uvita ${total} mm de lluvia, el ${share}% de ${from} a ${to}.`,
-        rainMeans: 'Para la arquitectura, la lluvia define el techo: los aleros profundos y los pasos cubiertos mantienen la casa abierta y habitable en los meses de lluvia.',
-        more: { sun: 'El recorrido del sol en 3D, la salida, la puesta y la energía solar', wind: 'Rosas de los vientos por época, y el mapa de viento y sol' },
-      },
-      faq: {
-        add: {
-          luxury: ['¿Studio CAVA diseña casas de lujo en Uvita?', 'Sí. Studio CAVA se especializa en casas de lujo a la medida, villas tropicales contemporáneas y proyectos de hotelería boutique en todo Costa Rica, incluidos Uvita y la costa del Pacífico Sur.'],
-          hillside: ['¿Studio CAVA puede diseñar una casa en una ladera empinada en Uvita?', 'Sí. Studio CAVA estudia la topografía natural, el acceso, el drenaje y la vista al mar para desarrollar soluciones arquitectónicas en terrenos con pendiente, incluidas plantas escalonadas y estructuras elevadas cuando conviene.'],
-          sustainable: ['¿Studio CAVA se especializa en arquitectura tropical sostenible?', 'Studio CAVA incorpora principios de diseño bioclimático, ventilación natural, protección solar pasiva y una selección de materiales adaptada al clima en sus proyectos de arquitectura en Costa Rica.'],
-          usa: ['¿Puedo trabajar con Studio CAVA si vivo en Estados Unidos o Canadá?', 'Sí. Studio CAVA trabaja con propietarios internacionales por medio de reuniones de diseño a distancia, presentaciones digitales, visitas al sitio y supervisión de obra en Costa Rica.'],
-          lot: ['¿Pueden ayudarme a evaluar un lote antes de comprarlo?', 'Sí. El estudio de lote de Studio CAVA es un estudio preliminar de viabilidad arquitectónica: muestra lo que admite una propiedad en Uvita, sus limitaciones físicas y un costo preliminar de construcción, en 2 a 4 semanas y por un monto fijo.'],
-        },
-        order: ['luxury', 0, 1, 'usa', 'hillside', 'sustainable', 2, 'lot', 3, 4, 5, 6, 7, 8],
+        rows: [
+          { id: 'rain', title: 'Clima y lluvia', sum: 'Los aleros profundos y los pasos cubiertos mantienen la casa abierta y habitable en los meses de lluvia.', more: 'La lluvia de cada mes, la época seca y las temperaturas' },
+          { id: 'sun', title: 'Orientación solar', sum: 'El sol del mediodía pasa casi encima, así que el techo hace la mayor parte de la sombra. El sol bajo de la tarde, desde el oeste, pide los aleros más profundos.', more: 'El recorrido del sol en 3D, la salida, la puesta y la energía solar' },
+          { id: 'wind', title: 'Viento y ventilación natural', more: 'Rosas de los vientos por época, y el mapa de viento y sol' },
+          { id: 'build', title: 'Mejor época para construir', more: 'Cómo cambia la obra según el mes de inicio' },
+          { id: 'site', title: 'El terreno y su entorno', more: 'La zona marítimo terrestre, el mapa y los aeropuertos' },
+          { id: 'permits', title: 'Permisos y trámites municipales', sum: (muni) => `${muni} da el permiso de construcción en Uvita, el último de varios trámites.`, more: 'Qué permisos necesita y en qué orden' },
+        ],
+        facts: { sun: ['sun', 'pv'], site: ['lir', 'sjo'], permits: ['canton', 'permits'] },
       },
     },
   },

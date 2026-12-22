@@ -1985,17 +1985,18 @@ ${(Array.isArray(x.sources) ? x.sources : t.extra[x.sources].sources).map((s, k)
 }
 
 // A town page with an editorial layer (scripts/town-editorial.mjs). Same head, structured data, photo,
-// buttons, figures and tools as townPage(); the order changes: who we are and what we design there first,
-// then written sections that each stand on their own, our projects (with their real places), the studio,
-// working from abroad, the services, the lot and the cost, and the site data last, in one compact section
-// whose charts and tools open under <details>. Every town question stays word for word (the structured
-// data repeats them); the layer only adds its own.
+// buttons, services, figures, tools and questions as townPage(); the order and the words change: who we are
+// and what we design there first, then written sections that each stand on their own (two of them with the
+// project that shows them), more of our projects (in their real places), the studio, working from abroad,
+// the services, the lot and the cost side by side, the site data in one compact section whose detail opens
+// under <details>, and the town's questions word for word (the structured data repeats them).
 function editorialTownPage(lang, t, { L, d, c, s, muni, P, paths, up, waText, LB, work, est, Q, others, ld, fact }) {
   const ED = EDITORIAL[t.slug][lang];
   const fail = (m) => { throw new Error(`editorial ${t.slug} (${lang}): ${m}`); };
   if (t.extra) fail('the layer does not set out a town\'s own permits section (data/towns.json "extra") yet');
   const pr = (slug) => projects.find((p) => p.slug === slug) ?? fail(`no project ${slug}`);
-  const para = (x, ind) => `${ind}<p class="large">${esc(x)}</p>`;
+  const para = (x, ind, cls = 'large') => `${ind}<p${cls ? ` class="${cls}"` : ''}>${esc(x)}</p>`;
+  const cap1 = (x) => x.charAt(0).toUpperCase() + x.slice(1);
   const linkTo = (key) => {
     if (key === 'studio') return studioPath(lang);
     if (key === 'founder') return founderPath(lang);
@@ -2007,6 +2008,7 @@ function editorialTownPage(lang, t, { L, d, c, s, muni, P, paths, up, waText, LB
 ${items.map(([href, txt]) => `${ind}  <li><a class="ulink" href="${href}">${esc(txt)} →</a></li>`).join('\n')}
 ${ind}</ul>
 ` : '');
+  const ownLinks = (x) => (x.links ?? []).map(([k, txt]) => [up + linkTo(k), txt]);
   const figure = (f) => {
     if (!f) return '';
     const sz = '(min-width: 992px) 30vw, (min-width: 768px) 38vw, 92vw';
@@ -2024,145 +2026,155 @@ ${ind}</ul>
       </figure>
 `;
   };
-  const headOf = (x) => `      <div class="te__head">
+  const headOf = (x, cls = 'te__head') => `      <div class="${cls}">
         <p class="label te__k">${esc(x.k)}</p>
         <h2 class="te__h2" id="${x.id}-title">${esc(x.h2)}</h2>
       </div>
 `;
-  // a written section: heading, paragraphs, links, and a photo when it has one
-  const section = (x, { p = x.p, links = (x.links ?? []).map(([k, txt]) => [up + linkTo(k), txt]) } = {}) => `    <section class="tw__sec grid te${x.fig ? '' : ' te--wide'}" id="${x.id}" aria-labelledby="${x.id}-title">
+  // a project inside the section it shows: a large photo and a short text, the photo left or right
+  const feature = (f) => {
+    const p = pr(f.slug);
+    const href = up + projectPath(lang, p.slug);
+    return `      <div class="te-feat te-feat--${f.side === 'right' ? 'right' : 'left'}">
+        <a class="te-feat__media" href="${href}" tabindex="-1" aria-hidden="true">${picture(up, p.slug, f.n, altOf(lang, p, f.n), '(min-width: 992px) 62vw, 92vw')}</a>
+        <div class="te-feat__body">
+          <h3 class="te-feat__h"><a class="ulink" href="${href}">${esc(p.name)}</a></h3>
+          <p class="label te-feat__place">${esc(f.place)}</p>
+          <p>${esc(f.p)}</p>
+        </div>
+      </div>
+`;
+  };
+  // a written section: heading, paragraphs, links, and a photo or a project when it has one
+  const section = (x, { p = x.p, links = ownLinks(x) } = {}) => `    <section class="tw__sec grid te${x.fig ? '' : ' te--wide'}${x.feature ? ' te--feat' : ''}" id="${x.id}" aria-labelledby="${x.id}-title">
 ${headOf(x)}      <div class="te__text">
 ${p.map((y) => para(y, '        ')).join('\n')}
 ${linkList(links)}      </div>
-${figure(x.fig)}    </section>
+${figure(x.fig)}${x.feature ? feature(x.feature) : ''}    </section>
+`;
+  // half of a pair: two short sections side by side on a wide screen
+  const half = (x, { p = x.p, links = ownLinks(x) } = {}) => `      <section class="te-half" id="${x.id}" aria-labelledby="${x.id}-title">
+        <div class="te__head">
+          <p class="label te__k">${esc(x.k)}</p>
+          <h2 class="te__h2" id="${x.id}-title">${esc(x.h2)}</h2>
+        </div>
+        <div class="te__text">
+${p.map((y) => para(y, '          ')).join('\n')}
+${linkList(links, 'te__links', '          ')}        </div>
+      </section>
 `;
 
-  // our projects, each in its own place
+  // more projects, each in its own place
   const PJ = ED.projects;
   const projectsSec = `    <section class="tw__sec grid te te--projects" id="${PJ.id}" aria-labelledby="${PJ.id}-title">
 ${headOf(PJ)}      <div class="te__text te__text--wide">
 ${para(PJ.intro, '        ')}
-      </div>
-      <ol class="te-proj" role="list">
-${PJ.items.map((it) => { const p = pr(it.slug); const href = up + projectPath(lang, p.slug); return `        <li class="te-proj__item">
-          <a class="te-proj__media" href="${href}" tabindex="-1" aria-hidden="true">${picture(up, p.slug, it.n, altOf(lang, p, it.n), '(min-width: 992px) 30vw, (min-width: 768px) 46vw, 92vw')}</a>
-          <div class="te-proj__body">
-            <h3 class="te-proj__h"><a class="ulink" href="${href}">${esc(p.name)}</a></h3>
-            <p class="label te-proj__place">${esc(it.place)}</p>
-${it.p.map((y) => `            <p>${esc(y)}</p>`).join('\n')}
-          </div>
+${linkList([[up + projectsPath(lang), PJ.all]])}      </div>
+      <ol class="te-sel" role="list">
+${PJ.items.map((it) => { const p = pr(it.slug); const href = up + projectPath(lang, p.slug); return `        <li class="te-sel__item">
+          <a class="te-sel__media" href="${href}" tabindex="-1" aria-hidden="true">${picture(up, p.slug, it.n, altOf(lang, p, it.n), '(min-width: 992px) 30vw, (min-width: 768px) 46vw, 92vw')}</a>
+          <h3 class="te-feat__h"><a class="ulink" href="${href}">${esc(p.name)}</a></h3>
+          <p class="label te-feat__place">${esc(it.place)}</p>
+          <p class="te-sel__text">${esc(it.p)}</p>
         </li>`; }).join('\n')}
       </ol>
     </section>
 `;
 
-  // the services, as the home page lists them
-  const S = SVT[lang];
-  const servicesSec = services.length ? `    <section class="tw__sec grid te te--svc" aria-labelledby="sv-title">
-      <div class="te__head sv__intro">
-        <h2 class="label" id="sv-title">${S.here(esc(t.name))}</h2>
-        <p class="sv__lead">${esc(S.lead)}</p>
-        <p class="sv__text">${esc(S.leadText)}</p>
-        <a class="label ulink sv__all" href="${up}${servicesPath(lang)}">${S.allSvc} →</a>
-      </div>
-      <ol class="svc-home__list te__svc">
-${services.map((x, i) => { const T = x[lang]; return `        <li><a class="svc-home__row" href="${up}${servicePath(lang, x)}"><span class="label">(${pad(i + 1)})</span><span class="svc-home__name">${esc(T.name)}</span><span class="svc-home__card">${esc(svcLocal(lang, t, muni, x, plain(T.card)))}</span><span class="svc-home__meta label">${esc(T.time)} · ${esc(T.fee)}</span><span class="svc-home__go" aria-hidden="true">→</span></a></li>`; }).join('\n')}
-      </ol>
-    </section>
-` : '';
-
-  // the cost: the estimator's figure first, the links the building section had
+  // the lot and the cost, side by side; the cost opens on the estimator's figure
   const CO = ED.costs;
   const costLinks = [
     ...(costs ? [[up + townCostPath(lang, t.slug), ET[lang].town(t.name)]] : []),
     ...(land?.towns[t.slug] ? [[up + landTownPath(lang, t.slug), LT[lang].town(t.name)]] : []),
   ];
-  const costsSec = section(CO, { p: [...(est ? [CO.lead(usdK(est.total[0]), usdK(est.total[2]))] : []), ...CO.p], links: costLinks });
+  const pairSec = `    <div class="tw__sec grid te-pair">
+${half(ED.lot)}${half(CO, { p: [...(est ? [CO.lead(usdK(est.total[0]), usdK(est.total[2]))] : []), ...CO.p], links: costLinks })}    </div>
+`;
 
-  // the site data: the facts, then six entries; the charts and the permit tool open under <details>
+  // the site data: three figures, then six entries; each shows its heading and conclusion, and opens on
+  // the rest (the paragraphs, charts, maps, figures and the permit tool) under <details>
   const TC = ED.tech;
   const M = MONTHS[lang];
-  const pl = (xs) => xs.filter(Boolean).map((y) => para(y, '            ')).join('\n');
-  const more = (label, inner) => `
-          <details class="faq__item tc__more">
-            <summary class="faq__q"><span class="tc__more-t">${esc(label)}</span><span class="faq__sign" aria-hidden="true"></span></summary>
-            <div class="faq__a tc__more-a">
-${inner}            </div>
-          </details>`;
-  const entry = (i, body, after = '', id = '') => `        <li class="tc__item"${id ? ` id="${id}"` : ''}>
-          <span class="label tc__n" aria-hidden="true">(${pad(i + 1)})</span>
-          <h3 class="tc__h">${esc(TC.titles[i])}</h3>
-          <div class="tc__body">
-${body}
-          </div>${after}
-        </li>`;
+  const FACT = {
+    canton: () => fact(L.facts.canton, d.canton === d.province ? d.canton : L.facts.cantonV(d)),
+    permits: () => fact(L.facts.permits, muni.replace(/^(the|la|el) /, '')),
+    elevation: () => fact(L.facts.elevation, L.facts.elevationV(d)),
+    rain: () => fact(L.facts.rain, L.facts.rainV(c)),
+    dry: () => fact(L.facts.dry, L.facts.dryV(c)),
+    lir: () => fact(L.facts.lir, L.facts.road(d.roads.LIR)),
+    sjo: () => fact(L.facts.sjo, L.facts.road(d.roads.SJO)),
+    sun: () => fact(L.facts.sun, L.facts.sunV(d)),
+    pv: () => fact(L.facts.pv, L.facts.pvV(d)),
+  };
+  const facts = (keys, cls) => `<dl class="sheet ${cls}">
+${keys.map((k) => FACT[k]()).join('\n')}
+      </dl>
+`;
+  const placed = new Set(['elevation', 'rain', 'dry', ...Object.values(TC.facts).flat()]);
+  if (Object.keys(FACT).some((k) => !placed.has(k))) fail('a fact of the sheet has no place');
+  const ind = (html, by) => html.replace(/^(?=.)/gm, ' '.repeat(by));
+  const pl = (xs, f = esc, x = '              ') => xs.filter(Boolean).map((y) => `${x}<p>${f(y)}</p>`).join('\n');
   const rainYear = c.wet ? TC.rainYear(num(lang, c.total), c.wetShare, M[c.wet.start], M[(c.wet.start + c.wet.n - 1) % 12]) : null;
   const tool = permitGuide && TOWN_MUNI[t.slug];
   const PRL = PR[lang];
   const guideLinks = guides.map((g) => [up + guidePath(lang, g), g[lang].link]);
-  const entries = [
-    entry(0, `${pl([[rainYear, P.year[0]].filter(Boolean).join(' '), ...P.year.slice(1), TC.rainMeans])}
-${rainChart(lang, t, d, c).replace(/\n$/, '')}`),
-    entry(1, pl(P.sun.slice(0, 2)), more(TC.more.sun, `${sunDiagram(lang, t, d)}      <div class="tw__text">
-${P.sun.slice(2).map((y) => para(y, '        ')).join('\n')}
-      </div>
-`)),
-    entry(2, pl(P.wind), d.station.windOk ? more(TC.more.wind, `${windRoses(lang, t, d, c)}${climateMap(lang, { center: d.coords, zoom: 8.2, where: t.name, pins: towns.map((o) => ({ n: o.name, c: townData.towns[o.slug].coords, h: o.slug === t.slug ? '' : `../${o.slug}/`, here: o.slug === t.slug })) })}`) : ''),
-    entry(3, pl(P.build)),
-    entry(4, [P.note, P.zmt].filter(Boolean).map((y) => `            <p class="large">${cite(y)}</p>`).join('\n')),
-    entry(5, tool
-      ? `${pl([PRL.hereText(t.name, muni)])}
-${linkList(guideLinks, 'tc__links', '            ').replace(/\n$/, '')}`
-      : `${pl([PRL.farText(t.name, muni)])}
-            <ol class="tw__steps">
-${P.steps.map(([h, x], i) => `              <li><span class="label">(${pad(i + 1)})</span><h4>${esc(h)}</h4><p>${esc(x)}</p></li>`).join('\n')}
-            </ol>
-${linkList(guideLinks, 'tc__links', '            ').replace(/\n$/, '')}`,
-    tool ? more(PRL.hereTitle(t.name), `              <p class="label prh__tool">${PRL.tool}</p>
+  const wind = d.station.windOk ? P.wind : [];
+  const R = Object.fromEntries(TC.rows.map((r) => [r.id, r]));
+  const need = ['rain', 'sun', 'wind', 'build', 'site', 'permits'];
+  if (need.some((k) => !R[k])) fail('the site data needs its six rows');
+  // each row: [what shows, what opens]
+  const rows = {
+    rain: [[rainYear, R.rain.sum], `${pl(P.year)}
+${ind(rainChart(lang, t, d, c), 8)}`],
+    sun: [[R.sun.sum], `${pl(P.sun)}
+${ind(sunDiagram(lang, t, d), 8)}              ${facts(TC.facts.sun, 'te__sheet')}`],
+    wind: [[wind.at(-1)], wind.length ? `${pl(wind.slice(0, -1))}
+${ind(windRoses(lang, t, d, c), 8)}${ind(climateMap(lang, { center: d.coords, zoom: 8.2, where: t.name, pins: towns.map((o) => ({ n: o.name, c: townData.towns[o.slug].coords, h: o.slug === t.slug ? '' : `../${o.slug}/`, here: o.slug === t.slug })) }), 8)}` : ''],
+    build: [[P.build[0]], pl(P.build.slice(1))],
+    site: [[P.note ?? R.site.sum], `${pl([P.zmt], cite)}
+              <figure class="pmap te__pmap" data-pmap data-lng="${d.coords[0]}" data-lat="${d.coords[1]}" data-label="${esc(t.name)}" data-pin="exact">
+                <div class="pmap__canvas" role="img" aria-label="${esc(lang === 'en' ? `Map of ${t.name} and the coast around it` : `Mapa de ${t.name} y sus alrededores`)}"></div>
+                <figcaption class="pmap__cap label"><span>${esc(t.name)}</span><span class="pmap__note">${d.coords[1].toFixed(3)}° N, ${Math.abs(d.coords[0]).toFixed(3)}° ${lang === 'en' ? 'W' : 'O'}</span></figcaption>
+              </figure>
+              ${facts(TC.facts.site, 'te__sheet')}`],
+    permits: [[R.permits.sum(cap1(muni))], `${pl([tool ? PRL.hereText(t.name, muni) : PRL.farText(t.name, muni)])}
+${linkList(guideLinks, 'tc__links', '              ')}              ${facts(TC.facts.permits, 'te__sheet')}${tool ? `              <p class="label prh__tool">${PRL.tool}</p>
               <ol class="prh__how">
 ${PRL.how.map((x, i) => `                <li><span class="label">(${i + 1})</span><span>${esc(x)}</span></li>`).join('\n')}
               </ol>
-${permitWidget(lang, up, { town: t.slug }, `${up}${guidePath(lang, permitGuide)}#source-`)}`) : '', 'permits'),
-  ];
+${ind(permitWidget(lang, up, { town: t.slug }, `${up}${guidePath(lang, permitGuide)}#source-`), 8)}` : `              <ol class="tw__steps">
+${P.steps.map(([h, x], i) => `                <li><span class="label">(${pad(i + 1)})</span><h4>${esc(h)}</h4><p>${esc(x)}</p></li>`).join('\n')}
+              </ol>
+`}`],
+  };
+  const entry = (k, i) => {
+    const [shown, opens] = rows[k];
+    return `        <li class="tc__item" id="${k}">
+          <span class="label tc__n" aria-hidden="true">(${pad(i + 1)})</span>
+          <h3 class="tc__h">${esc(R[k].title)}</h3>
+          <p class="tc__sum">${shown.filter(Boolean).map((y) => (k === 'site' ? cite(y) : esc(y))).join(' ')}</p>${opens ? `
+          <details class="faq__item tc__more">
+            <summary class="faq__q"><span class="tc__more-t">${esc(R[k].more)}</span><span class="faq__sign" aria-hidden="true"></span></summary>
+            <div class="faq__a tc__more-a">
+${opens.replace(/\n$/, '')}
+            </div>
+          </details>` : ''}
+        </li>`;
+  };
   const techSec = `    <section class="tw__sec grid te te--tech" id="${TC.id}" aria-labelledby="${TC.id}-title">
 ${headOf(TC)}      <div class="te__text te__text--wide">
 ${para(TC.lead, '        ')}
       </div>
-      <figure class="pmap te__pmap" data-pmap data-lng="${d.coords[0]}" data-lat="${d.coords[1]}" data-label="${esc(t.name)}" data-pin="exact">
-        <div class="pmap__canvas" role="img" aria-label="${esc(lang === 'en' ? `Map of ${t.name} and the coast around it` : `Mapa de ${t.name} y sus alrededores`)}"></div>
-        <figcaption class="pmap__cap label"><span>${esc(t.name)}</span><span class="pmap__note">${d.coords[1].toFixed(3)}° N, ${Math.abs(d.coords[0]).toFixed(3)}° ${lang === 'en' ? 'W' : 'O'}</span></figcaption>
-      </figure>
-      <dl class="sheet te__sheet">
-${[
-  fact(L.facts.canton, d.canton === d.province ? d.canton : L.facts.cantonV(d)),
-  fact(L.facts.permits, muni.replace(/^(the|la|el) /, '')),
-  fact(L.facts.elevation, L.facts.elevationV(d)),
-  fact(L.facts.rain, L.facts.rainV(c)),
-  fact(L.facts.dry, L.facts.dryV(c)),
-  fact(L.facts.lir, L.facts.road(d.roads.LIR)),
-  fact(L.facts.sjo, L.facts.road(d.roads.SJO)),
-  fact(L.facts.sun, L.facts.sunV(d)),
-  fact(L.facts.pv, L.facts.pvV(d)),
-].join('\n')}
-      </dl>
-      <ol class="tc" role="list">
-${entries.join('\n')}
+      ${facts(['rain', 'dry', 'elevation'], 'te__glance')}      <ol class="tc" role="list">
+${need.map(entry).join('\n')}
       </ol>
       <p class="note te__sources">${esc(L.sources(fetchedLabel(lang), d.station))}</p>
     </section>
 `;
 
-  // the questions: the town's, word for word, with the layer's own placed among them
-  const seen = new Set();
-  const faqItems = ED.faq.order.map((k) => {
-    if (typeof k === 'number') { if (!Q[k] || seen.has(k)) fail(`question ${k}`); seen.add(k); return Q[k]; }
-    return ED.faq.add[k] ?? fail(`no question "${k}"`);
-  });
-  if (seen.size !== Q.length) fail('the questions leave out one the structured data carries');
-
   return head(lang, {
     title: L.title(t), description: L.description(t, d, c, muni), paths,
-    image: `${imgBase(work[0].p.slug, 1)}-1600.webp`, up, script: ['project.js', 'climate-map.js', 'permit-flow.js'], jsonld: ld, css: 'town-editorial.css',
+    image: `${imgBase(work[0].p.slug, 1)}-1600.webp`, up, script: ['project.js', 'climate-map.js', 'permit-flow.js', 'town-editorial.js'], jsonld: ld, css: 'town-editorial.css',
   }) + `<div id="top"></div>
 ${bar(lang, up, paths, 'towns')}
 <main class="page">
@@ -2173,15 +2185,13 @@ ${bar(lang, up, paths, 'towns')}
     </header>
 ${townHero(lang, up, t, muni, waText, ED.pitch)}    <section class="tw__intro grid">
       <div class="tw__lead">
-        <p class="tw__standfirst">${esc(ED.intro[0])}</p>
-${ED.intro.slice(1).map((y) => para(y, '        ')).join('\n')}
-        <p class="large">${esc(L.intro(t, d, c, muni)[1])}</p>
+        <p class="tw__standfirst">${esc(ED.intro)}</p>
       </div>
     </section>
-${ED.sections.map((x) => section(x)).join('')}${projectsSec}${section(ED.studio)}${section(ED.abroad)}${servicesSec}${section(ED.lot)}${costsSec}${techSec}    <section class="tw__sec grid" aria-labelledby="faq-title">
+${ED.sections.map((x) => section(x)).join('')}${projectsSec}${section(ED.studio)}${section(ED.abroad)}${serviceCards(lang, up, t, muni)}${pairSec}${techSec}    <section class="tw__sec grid" aria-labelledby="faq-title">
       <h2 class="label tw__label" id="faq-title">${LB.faq}</h2>
       <div class="faq">
-${faqItems.map(([q, a]) => faqItem(q, esc(a))).join('\n')}
+${Q.map(([q, a]) => faqItem(q, esc(a))).join('\n')}
       </div>
     </section>
     <nav class="tw__sec grid" aria-labelledby="near-title">
